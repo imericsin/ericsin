@@ -17,7 +17,7 @@ const SOCIAL_LINKS = [
   { icon: threadsIcon, label: 'Threads', href: 'https://www.threads.com/@imericsin' },
   { icon: instagramIcon, label: 'Instagram', href: 'https://www.instagram.com/imericsin' },
   { icon: linkedinIcon, label: 'LinkedIn', href: 'https://linkedin.com/in/quickfox' },
-  { icon: youtubeIcon, label: 'YouTube', href: 'https://www.youtube.com' },
+  { icon: youtubeIcon, label: 'YouTube', href: 'https://www.youtube.com/@ericysin' },
 ]
 
 // Baked in at build time (see vite.config.ts) from Vercel's own
