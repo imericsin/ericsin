@@ -12,7 +12,7 @@ const SOCIAL = {
   threads: { label: 'Threads', href: 'https://www.threads.com/@imericsin' },
   instagram: { label: 'Instagram', href: 'https://www.instagram.com/imericsin' },
   linkedin: { label: 'LinkedIn', href: 'https://linkedin.com/in/quickfox' },
-  youtube: { label: 'YouTube', href: 'https://www.youtube.com' },
+  youtube: { label: 'YouTube', href: 'https://www.youtube.com/@ericysin' },
 }
 
 export const SOCIAL_ICONS = [
