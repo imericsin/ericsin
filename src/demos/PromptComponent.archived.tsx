@@ -1,6 +1,15 @@
+// ARCHIVED — retired from the live site when CMD+K moved to
+// CommandPalette (a cmdk command-palette dialog with a built-in chat
+// mode, see src/components/CommandPalette.tsx). Kept here, wired to the
+// /prompt-demo route, for a future visual component repo — not used by
+// anything live. Its styling (docking, resize-drag, shared-element morph)
+// lives in the co-located PromptComponent.archived.css rather than the
+// shared stylesheets, so this pair is self-contained and safe to move or
+// delete independently of the rest of the site.
+import './PromptComponent.archived.css'
 import { useEffect, useRef, useState } from 'react'
-import Message from './Message'
-import ContactForm from './ContactForm'
+import Message from '../components/Message'
+import ContactForm from '../components/ContactForm'
 import { askEric, extractUrls, splitIntoMessages, type ChatMessage } from '../lib/askEric'
 import dockIcon from '../assets/icons/dock.svg'
 import sendActive from '../assets/icons/send-active.svg'
@@ -27,7 +36,7 @@ const MESSAGE_GAP_MS = 420
 const MESSAGE_SOFT_LIMIT = 40
 
 const ZERO_STATE_MESSAGE = 'Hi, nice to meet you.\nHow can I help you?'
-export const PROMPT_STORAGE_KEY = 'prompt-chat-state'
+export const PROMPT_STORAGE_KEY = 'prompt-chat-state-archived-demo'
 const STORAGE_KEY = PROMPT_STORAGE_KEY
 
 /** Dock state at first paint, so the app shell can reserve the gutter
