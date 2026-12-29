@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import IconCmdk from './IconCmdk'
+import Logo from './Logo'
 
 export interface TabDef {
   label: string
@@ -46,15 +47,8 @@ export default function NavbarV2({
   return (
     <div className="navbar-v2">
       <div className="navbar-v2__left">
-        <Link to="/" className="nav-identity" aria-label="Home">
-          {/* v6.5's mark — a plain square now (was a dot), shown alongside
-              the "Eric Sin" name per node 3583:39446's updated logo
-              (3633:108547/3633:108544) instead of replacing it. */}
-          <svg className="nav-identity__mark" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="10" height="10" fill="currentColor" />
-          </svg>
-          <span className="nav-identity__name">Eric Sin</span>
-          <span className="nav-identity__title">Brand &amp; Product</span>
+        <Link to="/" className="nav-identity" aria-label="Eric Sin, home">
+          <Logo className="nav-identity__logo" />
         </Link>
       </div>
 

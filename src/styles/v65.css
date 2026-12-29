@@ -173,78 +173,21 @@ html.v65 .archive-overlay-wrap {
 }
 
 /* ─── Header row ─────────────────────────────────── */
-/* Logo is a small square (was a plain dot) shown alongside the "Eric Sin"
-   name, per node 3583:39446's updated header — previously the name was
-   hidden entirely in favor of just the mark; now both render together,
-   matching the design's "■ Eric Sin" lockup. .nav-identity__title
-   ("Brand & Product") still isn't part of that lockup, so it stays
-   hidden. Mark still uses --system-hero-primary via currentColor so it
-   tracks whatever theme a case study sets. */
-html.v65 .nav-identity {
-  display: flex;
-  /* main's own unscoped .nav-identity (globals.css) sets flex-direction:
-     column, for its own stacked "Eric Sin / Brand & Product" wordmark —
-     left unset here, that leaked through and stacked the square and name
-     vertically instead of the intended horizontal row. */
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-}
-html.v65 .nav-identity__title { display: none; }
-html.v65 .nav-identity__mark {
-  display: block;
-  width: 10px;
-  height: 10px;
-  color: var(--system-hero-primary);
-}
-html.v65 .nav-identity__name {
-  /* Switched to Geist Mono Medium per node 3625:108109's latest pass —
-     was SF Pro Display Semibold 14px, matching every other LabelMono nav
-     element's family/weight now (tabs, breadcrumbs) instead of standing
-     out as the one nav text still in the site's body font at a heavier
-     weight. */
-  font-family: var(--type-label-mono-font);
-  font-size: 12px;
-  font-weight: var(--type-label-mono-weight);
-  line-height: 16px;
-  letter-spacing: var(--type-label-mono-ls);
-  text-transform: uppercase;
-  color: var(--system-hero-primary);
-}
-/* Same "■ Eric Sin" lockup as desktop's .nav-identity — separate
-   component from NavbarV2, so it needs its own copy of the layout fix.
-   .nav-mobile-title ("Brand & Product") still isn't part of that lockup,
-   so it stays hidden. */
+/* The ES27 wordmark (Logo.tsx), same on desktop and mobile. currentColor, so
+   it tracks whatever theme a case study sets. */
+html.v65 .nav-identity,
 html.v65 .nav-mobile-identity {
   display: flex;
-  /* main's own unscoped .nav-mobile-identity (globals.css) sets
-     flex-direction: column for its own stacked wordmark — left unset
-     here, that leaked through and stacked the square above the name
-     instead of the intended horizontal row (same bug as desktop's
-     .nav-identity, see above). */
   flex-direction: row;
   align-items: center;
-  gap: 8px;
-}
-html.v65 .nav-mobile-title {
-  display: none;
-}
-html.v65 .nav-mobile-name {
-  /* Same Geist Mono Medium switch as desktop's .nav-identity__name — see
-     there for why. */
-  font-family: var(--type-label-mono-font);
-  font-size: 12px;
-  font-weight: var(--type-label-mono-weight);
-  line-height: 16px;
-  letter-spacing: var(--type-label-mono-ls);
-  text-transform: uppercase;
+  position: relative;
+  flex-shrink: 0;
   color: var(--system-hero-primary);
 }
-html.v65 .nav-mobile-identity__mark {
+html.v65 .nav-identity__logo {
   display: block;
-  width: 10px;
-  height: 10px;
-  color: var(--system-hero-primary);
+  width: 68px;
+  height: 16px;
 }
 /* .nav-mobile-inner now always carries the identity mark (see
    NavMobile.tsx) plus, on case-study/Archives pages, a breadcrumb/label
