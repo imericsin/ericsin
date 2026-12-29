@@ -62,7 +62,9 @@ Both read the same content: `public/work`, `public/archives`,
   page load and when the menu opens (black wipes down from the top). The menu closes
   with a 200ms blur and fade. A colour ripple was tried and dropped. ⌘K is instant.
 - `Gradient.tsx` animates `gradient.webp` in a small canvas; the image is the
-  fallback. The menu is dark by overriding the colour tokens on `.menu`, so use
+  fallback. It follows the cursor and surges on scroll. Its top must always fade to
+  zero, or a hard line shows across the page. The menu is dark by overriding the colour tokens on `.menu`, so use
   tokens, not hex values, for anything placed in it.
 - Work strip: card images sit on the window's vertical centre line (`.work` grid).
-  `useSway.ts` leans and spreads the cards with scroll speed and maps the wheel.
+  `useSway.ts` bows the image edges inward a few px with scroll speed (keep it
+  barely visible) and maps the wheel.

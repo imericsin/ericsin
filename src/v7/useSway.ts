@@ -2,12 +2,13 @@ import { useEffect, type RefObject } from 'react'
 import { reducedMotion } from './shared'
 
 const FULL_SPEED = 3 // px per ms at which the effect tops out
-const TILT = 5 // degrees
-const SPREAD = 36 // px the furthest card trails by
+const BOW = 0.016 // how far the top and bottom edges dip at full speed, of the image's height
+const SPREAD = 10 // px the furthest card trails by
 
-/* The work cards hang from their top edge. Scrolling drags them: images lean
-   behind the movement, gaps open up on the side that is being pulled in, and
-   each card settles on its own spring, so they come to rest one after another. */
+/* Scrolling pulls on the work cards: the top and bottom edges of each image
+   bow inward a few pixels, corners pinned, and the gaps give slightly on the
+   side being pulled in. Each card relaxes on its own spring. Barely there on
+   purpose; Eric found a 5 degree lean with 36px of spread far too much. */
 export function useSway(strip: RefObject<HTMLElement | null>, count: number) {
   useEffect(() => {
     const el = strip.current
@@ -17,15 +18,15 @@ export function useSway(strip: RefObject<HTMLElement | null>, count: number) {
     let frame = 0, last = 0, pos = 0, speed = 0, still = 0
     let glide: number | null = null // where the wheel has asked the strip to go
     let at = 0
-    let cards: { card: HTMLElement; media: HTMLElement; mid: number; x: number; v: number }[] = []
+    let cards: { card: HTMLElement; media: HTMLElement; w: number; h: number; mid: number; x: number; v: number }[] = []
 
     function start() {
       if (frame) return
       last = performance.now()
       pos = el!.scrollLeft
       speed = still = 0
-      cards = [...el!.querySelectorAll<HTMLElement>('.card')].map(card => ({
-        card, media: card.firstElementChild as HTMLElement, mid: card.offsetLeft + card.offsetWidth / 2, x: 0, v: 0,
+      cards = [...el!.querySelectorAll<HTMLElement>('.card')].map(card => ({ card, media: card.firstElementChild as HTMLElement })).map(({ card, media }) => ({
+        card, media, w: media.offsetWidth, h: media.offsetHeight, mid: card.offsetLeft + card.offsetWidth / 2, x: 0, v: 0,
       }))
       frame = requestAnimationFrame(tick)
     }
@@ -48,7 +49,7 @@ export function useSway(strip: RefObject<HTMLElement | null>, count: number) {
         const across = Math.max(0, Math.min(1, (c.mid - left) / width))
         const trail = pull < 0 ? 1 - across : across
         // Further from the pull means a looser spring. Stepped finely for stability.
-        const k = 190 - 90 * trail, damp = 1.5 * Math.sqrt(k), h = dt / 4000
+        const k = 190 - 90 * trail, damp = 2 * Math.sqrt(k), h = dt / 4000
         for (let i = 0; i < 4; i++) {
           c.v += (k * (pull - c.x) - damp * c.v) * h
           c.x += c.v * h
@@ -56,12 +57,16 @@ export function useSway(strip: RefObject<HTMLElement | null>, count: number) {
         if (Math.abs(c.x) > 0.002 || Math.abs(c.v) > 0.02) moving = true
         const lag = c.x * SPREAD * (c.x < 0 ? 1 - across : across)
         c.card.style.transform = `translateX(${lag.toFixed(2)}px)`
-        c.media.style.transform = `skewX(${(c.x * TILT).toFixed(3)}deg)`
+        // A quadratic curve reaches half way to its control point. The deepest
+        // point sits a little behind the movement.
+        const dip = (2 * BOW * c.h * Math.min(1, Math.abs(c.x))).toFixed(2)
+        const at = (c.w * (0.5 + 0.12 * c.x)).toFixed(1)
+        c.media.style.clipPath = `path("M0 0Q${at} ${dip} ${c.w} 0V${c.h}Q${at} ${(c.h - Number(dip)).toFixed(2)} 0 ${c.h}Z")`
       }
       still = moving ? 0 : still + 1
       if (still < 4) { frame = requestAnimationFrame(tick); return }
       frame = 0
-      for (const c of cards) c.card.style.transform = c.media.style.transform = ''
+      for (const c of cards) c.card.style.transform = c.media.style.clipPath = ''
     }
 
     // The desktop page has no vertical scroll of its own, so an ordinary mouse

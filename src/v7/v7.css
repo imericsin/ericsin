@@ -100,8 +100,9 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
   pointer-events: none;
 }
 /* Gradient.tsx draws the same artwork, moving, and takes over once it runs */
+:is(.backdrop, .menu__glow):not([data-live]) { mask: linear-gradient(transparent, #000 45%); }
 :is(.backdrop, .menu__glow)[data-live] { background: none; }
-:is(.backdrop, .menu__glow) canvas { display: block; width: 100%; height: 100%; }
+:is(.backdrop, .menu__glow) canvas { position: absolute; bottom: 0; width: 100%; height: 100vh; }
 .backdrop[data-page="home"] { transform: translateX(-36.06vw); }
 .backdrop[data-page="about"] { transform: translateX(-27vw); }
 .backdrop[data-page="archives"] { transform: translateX(-18vw); }
@@ -169,8 +170,8 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
 /* Height term keeps the card, its caption and the footer inside one screen. */
 .card { flex: none; width: min(38.94vw, calc((100svh - 400px) * 1.573)); min-width: 300px; min-height: 0; aspect-ratio: 623 / 396; }
 .card:focus-visible { outline-offset: -2px; }
-/* Swayed by useSway.ts while the strip scrolls */
-.card__media { transform-origin: 50% 0; aspect-ratio: 623 / 396; overflow: hidden; border-radius: 4px; background: #ececec; }
+/* Edges bowed by useSway.ts while the strip scrolls */
+.card__media { aspect-ratio: 623 / 396; overflow: hidden; border-radius: 4px; background: #ececec; }
 .card__media > * { width: 100%; height: 100%; object-fit: cover; transition: transform 250ms var(--ease-out); }
 .card__title { margin-top: 16px; font-size: inherit; font-weight: 600; line-height: 24px; color: #000; text-wrap: pretty; }
 .card__meta { display: flex; align-items: center; gap: 6px; line-height: 24px; color: var(--ink-meta); }
