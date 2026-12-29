@@ -47,12 +47,3 @@ asset renders half-width against an empty text column.
 400/500/600/700, Latin subset). Do not point `@font-face` at `SFNS.ttf` — that
 is macOS's system font (internal name `.SF NS`) and renders as a different
 typeface even though it declares the SF Pro Display family.
-
-## Page transitions
-
-`src/lib/transitions.ts` holds one setting, `STYLE`: `'kei'` (pages dissolve and
-images clear out of fog, after kei-inc.jp) or `'standard'` (a short fade and the
-original load-in). `?transitions=standard` or `?transitions=kei` on any URL
-overrides it for that tab, for comparing. All KEI CSS is in
-`src/styles/transitions.css` under `[data-transitions="kei"]`. To give an image
-the reveal, put `ref={fog}` on its wrapper.

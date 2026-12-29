@@ -1,6 +1,5 @@
 import { useRef, type CSSProperties } from 'react'
 import { useAutoplay } from '../hooks/useAutoplay'
-import { fog } from '../lib/transitions'
 import type { AssetFile } from '../types/work'
 
 interface Props {
@@ -44,6 +43,6 @@ export default function MediaAsset({ asset, className, noClip, vtName }: Props) 
     />
   )
 
-  if (noClip) return <div ref={fog}>{media}</div>
-  return <div ref={fog} className="clip-reveal">{media}</div>
+  if (noClip) return media
+  return <div className="clip-reveal">{media}</div>
 }

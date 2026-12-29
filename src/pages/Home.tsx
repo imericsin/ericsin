@@ -78,11 +78,7 @@ export default function Home({ cards: allCards, tabs, totalCount = 0, activeTab 
   // Brief flash when the filtered set changes (tab click) so the swap to a
   // different card list reads as a deliberate update, not a static jump.
   // Keyed on the tab, not the list, so the first load doesn't flash too.
-  const initialTab = useRef(activeTab)
   const [flash, setFlash] = useState(false)
-  // Once filtered, cards just swap; a full reveal on every tab press would drag.
-  const [filtered, setFiltered] = useState(false)
-  if (!filtered && activeTab !== initialTab.current) setFiltered(true)
   const isFirstRender = useRef(true)
   useEffect(() => {
     if (isFirstRender.current) { isFirstRender.current = false; return }
@@ -195,7 +191,7 @@ export default function Home({ cards: allCards, tabs, totalCount = 0, activeTab 
             ))}
           </div>
         )}
-        <div className={`home-cards${flash ? ' home-cards--flash' : ''}`} data-enter={filtered ? 'none' : undefined}>
+        <div className={`home-cards${flash ? ' home-cards--flash' : ''}`}>
           {renderCardColumn('left')}
           {renderCardColumn('right')}
         </div>
