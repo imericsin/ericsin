@@ -53,7 +53,7 @@ Both read the same content: `public/work`, `public/archives`,
 
 - One 10-column grid, from the Figma frames at 1600 × 900: rail in 1–3, main
   content from 4, supporting copy from 7. Stacks below 768px.
-- `--display` scales with the viewport and the headline box is set in em, so
+- `--display` scales with the viewport, capped at 96px, and the headline box is set in em, so
   line breaks hold until the stack.
 - `public/v7/gradient.webp` is one wide gradient; each route shows a different
   slice of it (`.backdrop[data-page]`).

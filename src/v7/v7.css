@@ -29,7 +29,7 @@
   /* 76px at 1600 wide. The height term keeps short windows from being all
      headline. The headline box is set in em, so its line breaks hold while it
      scales; only the stacked layout re-wraps it. */
-  --display: clamp(34px, min(4.75vw, 9.6svh), 120px);
+  --display: clamp(34px, min(4.75vw, 9.6svh), 96px);
   --body: clamp(15px, 0.94vw, 19px);
   --section: clamp(72px, 8vw, 160px);
   /* Left edge of column 4 */
