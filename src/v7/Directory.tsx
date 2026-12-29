@@ -6,7 +6,7 @@ import Gradient from './Gradient'
 import { closeNow, ms, reducedMotion, stage } from './motion'
 import { dates, EMAIL, Socials } from './shared'
 
-const PAGES = [
+export const PAGES = [
   { label: 'Home', to: '/' },
   { label: 'Work', to: '/work' },
   { label: 'Archives', to: '/archives' },
@@ -16,6 +16,8 @@ const PAGES = [
 interface Props {
   cards: WorkCard[]
   onChat: () => void
+  pages?: typeof PAGES
+  glow?: boolean
 }
 
 /** When line i of n starts to rise. The list's length never makes it slower. */
@@ -30,7 +32,7 @@ const Logo = () => <img src="/v7/logo.svg" width={68} height={16} alt="" />
  * picks the menu up from wherever it had faded to. Closed before the wipe is
  * done, it goes back the way it came instead.
  */
-export default function Directory({ cards, onChat }: Props) {
+export default function Directory({ cards, onChat, pages = PAGES, glow = true }: Props) {
   const { pathname, key } = useLocation()
   const dialog = useRef<HTMLDialogElement>(null)
   const sheet = useRef<HTMLDivElement>(null)
@@ -97,16 +99,16 @@ export default function Directory({ cards, onChat }: Props) {
         }}
       >
         <div ref={sheet} className="menu__sheet" onAnimationEnd={e => { if (e.target === sheet.current) stage.covered = dialog.current!.open }}>
-          <div className="menu__glow" aria-hidden><Gradient /></div>
+          {glow && <div className="menu__glow" aria-hidden><Gradient /></div>}
           <div className="grid menu__inner">
             <button type="button" className="directory directory--close" onClick={() => { stay(); close() }}>
               Directory <img src="/v7/plus.svg" width={12} height={12} alt="" />
               <span className="sr-only">, close</span>
             </button>
             <nav className="menu__pages display" aria-label="Pages">
-              {PAGES.map((p, i) => (
+              {pages.map((p, i) => (
                 <Go key={p.to} {...current(p.to)}>
-                  <span className="menu__line" style={at(40, i, PAGES.length)}>{p.label}</span>
+                  <span className="menu__line" style={at(40, i, pages.length)}>{p.label}</span>
                 </Go>
               ))}
             </nav>

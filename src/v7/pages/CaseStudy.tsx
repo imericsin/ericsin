@@ -36,7 +36,7 @@ function split(text = '') {
   return { label: m?.[1], body: m ? clean.slice(m[0].length).trim() : clean }
 }
 
-function Prose({ children }: { children: string }) {
+export function Prose({ children }: { children: string }) {
   return (
     <div className="copy prose">
       <ReactMarkdown
@@ -64,7 +64,7 @@ function Text({ text }: { text?: string }) {
   )
 }
 
-function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
+export function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
   const { type, text, assets } = block
   switch (type) {
     case 'OVERVIEW': {

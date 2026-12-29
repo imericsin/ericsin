@@ -4,7 +4,8 @@
  *   src/v7/media.json      [width, height] of every case study asset and archive
  *                          video, so pages hold their shape while media arrives
  *   public/v7/posters/     a small still for each case study hero and each video
- *                          thumbnail, shown until the real thing has a frame
+ *                          thumbnail, shown until the real thing has a frame;
+ *                          and large covers for the new Home (src/v8)
  *
  * Run it after adding or replacing case study assets or archive videos:
  *   npm run media
@@ -20,6 +21,8 @@ const root = path.resolve(import.meta.dirname, '..')
 const work = path.join(root, 'public/work')
 const archives = path.join(root, 'public/archives')
 const posters = path.join(root, 'public/v7/posters')
+// The two extra images per project on the new Home (src/v8)
+const pairs = JSON.parse(fs.readFileSync(path.join(root, 'src/v8/projects.json'), 'utf8'))
 const MEDIA = /\.(jpe?g|png|webp|gif|mp4|webm|mov)$/i
 const VIDEO = /\.(mp4|webm|mov)$/i
 
@@ -43,6 +46,8 @@ for (const slug of fs.readdirSync(work).sort()) {
   for (const f of files) media[`/work/${slug}/assets/${f}`] = size(path.join(dir, f))
   const hero = files.find(f => /^01_/.test(f))
   if (hero) still(path.join(dir, hero), `${slug}-hero.webp`, 1200)
+  if (hero && !VIDEO.test(hero)) still(path.join(dir, hero), `${slug}-cover.webp`, 1880)
+  pairs[slug]?.pair.forEach((f, i) => still(path.join(dir, f), `${slug}-pair-${i + 1}.webp`, 1000))
   if (files.includes('thumbnail.mp4')) still(path.join(dir, 'thumbnail.mp4'), `${slug}-thumb.webp`, 1000)
 }
 for (const f of fs.readdirSync(archives).filter(f => VIDEO.test(f)).sort()) {

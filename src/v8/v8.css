@@ -1,0 +1,172 @@
+/* v8: the new layout, after helioteles.com. Loaded on top of v7.css, whose
+   motion, menu and archive viewer it keeps. Drawn at 1600 × 900: a fixed left
+   side (copy at --two, the index below it) and the work from --x.
+   One typeface, one size, one weight, black or gray. The only accent is the
+   small square beside the project in view. */
+
+:root {
+  --bg: #fff;
+  --ink: #111;
+  --ink-80: var(--ink);
+  --ink-2: #808080;
+  --ink-meta: var(--ink-2);
+  --line: #dcdcdc;
+  --body: clamp(14px, 0.875vw, 19px);
+  --display: var(--body);
+  --margin: clamp(20px, 1.875vw, 48px);
+  --gap: clamp(12px, 0.875vw, 22px);
+  --foot: var(--margin);
+  --two: 19vw;
+  --x: 40vw;
+  --head: calc(var(--margin) + 5em);     /* labels, then where the images start */
+  --space: clamp(48px, 5vw, 120px);      /* between projects */
+  --section: var(--space);
+}
+body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
+:is(.head, .index, .label, .display, .directory, .socials, .tile__name) { line-height: 1.286; }
+.label, .display { font-size: inherit; font-weight: 500; letter-spacing: inherit; }
+.quiet { color: var(--ink-2); }
+.dot { display: inline-block; width: 8px; height: 8px; margin-left: 9px; background: var(--accent); }
+
+/* ── The left side: fixed ── */
+.bar { z-index: 11; }
+.directory { gap: 7px; font-weight: 500; letter-spacing: inherit; }
+.directory img { width: 8px; height: 8px; }
+.bar .directory { left: var(--margin); top: var(--margin); }
+.side { position: fixed; z-index: 5; inset: 0 auto 0 0; width: var(--x); pointer-events: none; }
+.side > * { pointer-events: auto; }
+.side__copy { position: absolute; left: var(--two); right: calc(var(--gap) * 2); top: calc(var(--margin) + 4.7em); animation: fade var(--t-swap) ease; }
+.side__contact { margin-top: 1.4em; color: var(--ink-2); }
+.socials { gap: 0; line-height: inherit; color: inherit; }
+.socials .slash { display: none; }
+.socials a:not(:last-child)::after { content: ",\00a0"; }
+.side .index { position: absolute; left: var(--margin); right: calc(var(--gap) * 1.5); bottom: calc(var(--foot) + 4em); }
+
+.index { display: flex; flex-direction: column; color: var(--ink-2); border-top: 1px solid var(--line); }
+.index a { display: grid; grid-template-columns: 3.1em calc(var(--two) - var(--margin) - 3.1em) 1fr auto; padding-block: 0.25em; border-bottom: 1px solid var(--line); transition: color var(--t-press) ease; }
+.index .dot { opacity: 0; }
+.index [data-active] { color: var(--ink); }
+.index [data-active] .dot { opacity: 1; }
+
+/* ── The right side: the work ── */
+main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
+.head {
+  position: sticky; z-index: 2; top: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap);
+  height: var(--head); padding-top: var(--margin);
+  background: var(--bg);
+}
+.head > div { grid-column: span 2; }
+.head > .head__role { grid-column: 4; }
+.head .dot, .head__year { display: none; }
+.feed { display: flex; flex-direction: column; gap: calc(var(--space) - var(--margin)); }
+.piece > a { display: block; }
+.cover { position: relative; overflow: hidden; }
+.cover > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: var(--gap); }
+.pair .cover { aspect-ratio: 3 / 2; }
+.stacked-copy { display: none; }
+
+.study { display: flex; flex-direction: column; gap: var(--gap); }
+.study > .head { margin-bottom: calc(var(--gap) * -1); }
+.hero, .media { border-radius: 0; }
+.hero { clip-path: none; }
+.study__text { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: calc(var(--space) * 0.6); }
+.study__text > .label { color: var(--ink-2); line-height: inherit; }
+.study__text > .prose { grid-column: 2 / -1; max-width: 38em; }
+.study__caption { padding-top: 0.2em; max-width: 26em; }
+.study__caption .label { color: var(--ink-2); }
+.study__next { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gap); padding-block: var(--space) calc(var(--space) * 0.5); }
+.study__next > :first-child { color: var(--ink-2); }
+
+/* ── Archives and About ── */
+.page { display: block; padding-top: var(--margin); }
+.page .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 0; }
+.page > header { padding-top: 0; }
+.page h1.display, h1.display:has(+ .page-copy) { grid-column: 1; max-width: none; }
+.page-copy { grid-column: 2 / -1; padding: 0; color: var(--ink-2); }
+.page > .footer { display: none; }
+.page .at-main, .page .at-copy, .page .year__cols { grid-column: 2 / -1; }
+.about h1.display { grid-column: 1 / -1; max-width: 38em; line-height: inherit; }
+.year { margin-top: var(--space); }
+.year__label { grid-column: 1; top: var(--margin); color: var(--ink-2); }
+.tile__media { border-radius: 0; background: #f3f3f3; }
+.about__photo { grid-column: 2 / span 2; border-radius: 0; }
+.about .row > .label { grid-column: 1; color: var(--ink-2); }
+.about .row:has(.about__photo) .at-copy { grid-column: 2 / -1; max-width: 38em; margin-top: 1.4em; }
+.job__row { grid-template-columns: 1fr 1.4fr 6.5em 10px; padding-block: 0.6em; }
+.row > .label:has(+ .jobs) { padding-top: 0.6em; }
+.job__more .prose { margin-left: 0; }
+.about__skills { grid-column: 2; }
+.about .row:has(.about__skills) .at-copy { grid-column: 3 / -1; }
+.logos img { height: 24px; }
+.viewer__stage > * { border-radius: 0; }
+
+/* ── Directory: the same one size, on black ── */
+.menu { --bg: #0a0a0a; --ink: #fafafa; --ink-80: #fafafa; --ink-2: #8c8c8c; }
+.menu__inner { display: block; }
+.menu__inner > * { position: absolute; padding: 0; line-height: 1.286; }
+.menu__inner > .directory { left: var(--margin); top: var(--margin); }
+.menu__pages { left: var(--two); top: var(--margin); }
+.menu__work { left: var(--x); top: var(--margin); width: min(32em, calc(100vw - var(--x) - var(--margin))); }
+.menu__pages a, .menu__work a { padding-block: 0 0.5em; }
+.menu__contact { left: var(--two); bottom: var(--foot); }
+.menu__socials { left: var(--x); bottom: var(--foot); }
+
+@media (hover: hover) and (pointer: fine) {
+  .index a:hover, .side__contact a:hover, .study__next:hover > :first-child { color: var(--ink); }
+  .tile:hover .tile__media > * { transform: none; }
+}
+
+/* Short windows: rows tighten so the list stays clear of the copy above it */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .index a { padding-block: 0.08em; }
+  .side .index { bottom: calc(var(--foot) + 3em); }
+}
+/* Shorter or narrower still: the copy moves under Directory, where it can be wider */
+@media (min-width: 1024px) and (max-height: 720px), (min-width: 1024px) and (max-width: 1279px) {
+  .side__copy { left: var(--margin); max-width: 32em; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .index a { grid-template-columns: 3.1em 1fr auto; }
+  .index__type { display: none; }
+}
+
+/* ── Tablet and phone: one column; the list lives in the Directory ── */
+@media (max-width: 1023px) {
+  :root { --margin: 24px; --x: var(--margin); --two: var(--margin); --bar: 56px; --head: 64px; --space: 56px; }
+  .bar { inset: 0 0 auto; height: var(--bar); }
+  .bar::before { content: ""; position: absolute; inset: 0; background: var(--bg); backdrop-filter: none; mask: none; }
+  .bar .directory, .menu__inner > .directory { top: 19px; }
+  :is(.bar, .menu) .logo { left: auto; right: var(--margin); top: 20px; bottom: auto; }
+  .side { display: none; }
+  main, .page { padding-top: var(--bar); }
+  .page > header { padding-top: 16px; }
+  .stacked-copy { display: block; max-width: 34em; padding-block: 12px 28px; }
+  .study > .stacked-copy { padding-top: 0; }
+  .feed { gap: 0; }
+  .piece { padding-bottom: calc(var(--space) - 20px); }
+  .head { top: var(--bar); height: auto; padding-block: 12px 14px; grid-template-columns: 3.1em 1fr auto; }
+  .head > div { grid-column: auto; }
+  .head .head__role { display: none; }
+  .head .dot { display: inline-block; }
+  .head__year { display: block; }
+  .year__label { top: var(--bar); background: var(--bg); }
+  .menu__inner { display: flex; flex-direction: column; gap: 40px; padding: 80px var(--margin) 20px; }
+  .menu__inner > :not(.directory) { position: static; width: auto; justify-self: start; }
+  .menu__socials { align-self: flex-start; }
+  .menu__pages a, .menu__work a { padding-block: 0.35em; }
+  .menu__contact { margin-top: auto; }
+}
+
+@media (max-width: 767px) {
+  :root { --margin: 16px; --gap: 9px; }
+  .pair .cover { aspect-ratio: 7 / 8; }
+  .study__text { grid-template-columns: 1fr; gap: 4px; padding-block: 28px; }
+  .study__text > .prose { grid-column: 1; }
+  .study__pair { row-gap: 9px; }
+  .study__next { grid-template-columns: 3.1em 1fr; }
+  .page .grid { row-gap: 14px; }
+  .page .grid > *, .page h1.display, .about h1.display, .page .year__cols, .about .row > *, .about .row:has(.about__photo) .at-copy, .about .row:has(.about__skills) .at-copy { grid-column: 1 / -1; }
+  .job__row { grid-template-columns: 1fr 10px; }
+}

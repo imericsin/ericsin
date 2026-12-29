@@ -87,3 +87,20 @@ Both read the same content: `public/work`, `public/archives`,
   `useStrip.ts` is input (mouse wheel, mouse drag, arrow keys; trackpad and touch momentum
   are left native, nothing snaps). `useSway.ts` only bows the image edges inward a few px
   with scroll speed; keep it barely visible.
+
+## New layout (`src/v8`), served at `/new`
+
+A second version for Eric to compare with v7, after helioteles.com. `main.tsx` picks one by
+path; v8 runs under the router basename `/new`. It loads `v7.css` and then `v8.css`, and
+reuses v7's motion, `Go`, Directory, Archives, About and case study blocks, so check both
+versions after changing any of those.
+
+- Fixed left side (copy, numbered index) and the work on the right. The left side sits outside
+  `main`, so page changes only dissolve the work.
+- PP Neue Montreal 500 at one size for everything; black and gray only, plus one small square in
+  the project's colour. Mono, all caps, rulers and an archive mix on Home were tried and dropped.
+- `projects.json` holds each project's colour and the two images under its hero on Home. Run
+  `npm run media` after changing it, and restart Vite if new stills don't show.
+- The overview goes in the left copy. Past about 480 characters (`ROOM` in `Copy.tsx`) its
+  later paragraphs move to the right, so the copy never runs into the index.
+- Below 1024px it is one column, and the list lives in the Directory.

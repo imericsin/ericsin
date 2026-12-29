@@ -1,0 +1,15 @@
+{
+  "VICTORY-PLUS": { "accent": "#1f8f5f", "pair": ["06_2COLTEXT_Image-01.jpg", "06_2COLTEXT_Image-02.jpg"] },
+  "You": { "accent": "#7a4df0", "pair": ["05_FULL_Image.jpg", "11_FULL_Image.jpg"] },
+  "APMC": { "accent": "#2fa3c7", "pair": ["07_2COL_Image-01.jpg", "07_2COL_Image-02.jpg"] },
+  "ProducerAI": { "accent": "#f05a22", "pair": ["07_2COLTEXT_Image-01.jpg", "07_2COLTEXT_Image-02.jpg"] },
+  "LilyLink": { "accent": "#4f7d5f", "pair": ["04_FULL_Image.jpg", "06_FULL_Image.jpg"] },
+  "REVOPS": { "accent": "#1257ea", "pair": ["04_2COL_Image-02.jpg", "09_FULL_Image.jpg"] },
+  "Mosaic Finance": { "accent": "#3f86d6", "pair": ["08_FULL_Image.jpg", "09_FULL_Image.jpg"] },
+  "Teladerma": { "accent": "#00533f", "pair": ["04_2COL_Image-02.jpg", "06_FULL_Image.jpg"] },
+  "Sage Dermatology": { "accent": "#c98a45", "pair": ["04_2COL_Image-01.jpg", "08_FULL_Image.jpg"] },
+  "Auditboard": { "accent": "#3a56c5", "pair": ["04_FULL_Image.jpg", "08_FULL_Image.jpg"] },
+  "Domain Money": { "accent": "#1d6b55", "pair": ["04_2COL_Image-01.jpg", "07_2COL_Image-02.jpg"] },
+  "Lime": { "accent": "#00c853", "pair": ["05_2COL_Image-01.jpg", "05_2COL_Image-02.jpg"] },
+  "OMOMO": { "accent": "#8a5a3c", "pair": ["06_2COL_Image-01.jpg", "06_2COL_Image-02.jpg"] }
+}

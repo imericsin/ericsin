@@ -1,4 +1,4 @@
-import { Link, useNavigate, type LinkProps } from 'react-router-dom'
+import { Link, useLocation, useNavigate, type LinkProps } from 'react-router-dom'
 import { prepare } from './content'
 import { leave, unleave } from './motion'
 
@@ -21,6 +21,7 @@ interface Props extends Omit<LinkProps, 'to'> {
  */
 export default function Go({ to, onClick, ...rest }: Props) {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const warm = () => { void prepare(to) }
   return (
     <Link
@@ -35,7 +36,7 @@ export default function Go({ to, onClick, ...rest }: Props) {
         const mine = ++latest
         await Promise.race([prepare(to), new Promise(r => setTimeout(r, PATIENCE))])
         if (mine !== latest) return
-        const same = to === window.location.pathname
+        const same = to === pathname
         if (!same) await leave()
         if (mine === latest) navigate(to, { replace: same })
       }}
