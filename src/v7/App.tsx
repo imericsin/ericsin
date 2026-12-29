@@ -5,7 +5,7 @@ import { usePageContext } from '../hooks/usePageContext'
 import { useWorkIndex } from '../hooks/useWorkIndex'
 import Directory from './Directory'
 import Gradient from './Gradient'
-import { routeCommitted, warmUp } from './ripple'
+import { warmUp } from './ripple'
 import { sortFeatured } from './shared'
 import Home from './pages/Home'
 import Work from './pages/Work'
@@ -57,11 +57,10 @@ export default function App() {
     return () => clearTimeout(id)
   }, [])
 
-  // Before paint, so the ripple reveals the new page already at its top.
+  // Before paint, so a new page is never seen at the old scroll position.
   useLayoutEffect(() => {
     if (navType !== 'POP') window.scrollTo(0, 0)
     if (TITLES[pathname]) document.title = TITLES[pathname]
-    routeCommitted()
   }, [pathname, navType])
 
   return (

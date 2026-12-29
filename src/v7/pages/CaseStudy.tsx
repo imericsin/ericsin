@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkBreaks from 'remark-breaks'
 import { BeforeAfter } from 'react-simple-before-after'
 import type { WorkCard } from '../../hooks/useWorkIndex'
 import { parseLayout, resolveAssets } from '../../lib/parseLayout'
 import type { AssetFile, LayoutBlock, WorkMeta } from '../../types/work'
-import { RippleLink } from '../ripple'
 import { dates, Footer, LoopVideo } from '../shared'
 
 function Media({ asset, eager }: { asset: AssetFile; eager?: boolean }) {
@@ -123,12 +122,12 @@ export default function CaseStudy({ cards }: { cards: WorkCard[] }) {
     return (
       <main className="page">
         <div className="grid">
-          <h1 className="display at-main">Not found. <RippleLink to="/work"><span>Back to work</span></RippleLink></h1>
+          <h1 className="display at-main">Not found. <Link to="/work"><span>Back to work</span></Link></h1>
         </div>
       </main>
     )
   }
-  if (!study) return <main className="page" data-loading />
+  if (!study) return <main className="page" />
 
   const { meta, blocks } = study
   const role = lines(meta.role)
@@ -160,10 +159,10 @@ export default function CaseStudy({ cards }: { cards: WorkCard[] }) {
         </div>
       </div>
       {next && next.slug !== slug && (
-        <RippleLink to={`/work/${next.slug}`} className="grid next">
+        <Link to={`/work/${next.slug}`} className="grid next">
           <span className="label">Next</span>
           <span className="display at-main">{next.name}</span>
-        </RippleLink>
+        </Link>
       )}
       <Footer />
     </main>

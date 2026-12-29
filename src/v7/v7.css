@@ -97,7 +97,6 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
   width: 136.06vw;
   height: 69.34vh;
   background: url("/v7/gradient.webp") 0 0 / 100% 100%;
-  transition: transform 900ms var(--ease-in-out);
   pointer-events: none;
 }
 /* Gradient.tsx draws the same artwork, moving, and takes over once it runs */
@@ -273,26 +272,8 @@ dialog::backdrop { background: none; }
 .menu .logo { position: fixed; z-index: 1; left: var(--margin); }
 
 /* ── Ripple ── */
-.ripple { position: fixed; z-index: 100; inset: 0; width: 100%; height: 100%; pointer-events: none; view-transition-name: ripple; }
-.menu .ripple { view-transition-name: none; }
-::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
-::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
-/* Hidden until the script starts the wave, so the new page never flashes */
-::view-transition-new(root) { clip-path: circle(0 at 0 0); }
-/* The wave is the entrance; content does not also rise */
-[data-ripple] .enter { animation: none; }
-/* The new slice of gradient arrives with the page instead of sliding on after it */
-[data-ripple] .backdrop { transition: none; }
+.ripple { position: fixed; z-index: 100; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-.menu__inner { position: relative; min-height: 100%; grid-template-rows: 1fr auto; row-gap: 48px; padding-block: var(--margin) var(--foot); }
-.menu__inner > .directory { grid-column: 1 / 4; justify-self: start; align-self: start; }
-.menu__pages { grid-column: 4 / 7; display: flex; flex-direction: column; align-items: flex-start; }
-.menu__pages a { color: var(--ink-2); transition: color 150ms ease; }
-.menu__pages a[aria-current] { color: var(--ink); }
-.menu__work { grid-column: 7 / -1; padding-top: 9px; display: flex; flex-direction: column; }
-.menu__work a { display: flex; justify-content: space-between; gap: 16px; padding-block: 5px; transition: color 150ms ease; }
-.menu__contact { grid-column: 4 / 7; grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; line-height: 24px; color: var(--ink-80); }
-.menu__socials { grid-column: 7 / -1; grid-row: 2; align-self: end; }
 /* ── Archive viewer ── */
 .viewer {
   position: fixed;
@@ -313,8 +294,8 @@ dialog::backdrop { background: none; }
 .viewer__stage > * { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 4px; }
 
 /* ── Entrance, once per page ── */
-.enter { animation: rise 500ms var(--ease-out) backwards; }
-.enter--2 { animation-delay: 70ms; }
+.enter { animation: rise 240ms var(--ease-out) backwards; }
+.enter--2 { animation-delay: 40ms; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 @keyframes fade { from { opacity: 0; } }
 
@@ -394,7 +375,6 @@ dialog::backdrop { background: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .backdrop { transition: none; }
   .enter { animation-name: fade; }
   .menu { opacity: 0; transition: opacity 180ms var(--ease-out), overlay 180ms allow-discrete, display 180ms allow-discrete; }
   .menu[open] { opacity: 1; transition-duration: 220ms; }
