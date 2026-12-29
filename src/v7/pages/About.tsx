@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { companies, logoRows } from '../../lib/aboutData'
-import { dates, Footer } from '../shared'
+import { dates, Footer, Reveal } from '../shared'
 
 const SKILLS = ['Brand Design', 'Product Design', 'Brand Strategy', 'Marketing', 'Web Design', 'Front End Development', 'Design Systems']
 
@@ -32,18 +32,18 @@ function Job({ job }: { job: (typeof companies)[number] }) {
 export default function About() {
   return (
     <main className="page about">
-      <header className="grid enter">
-        <h1 className="display at-main">
+      <header className="grid">
+        <Reveal as="h1" className="display at-main">
           <span>I’m a</span> multidisciplinary designer <span>that’s been working to help businesses</span> scale and build brand and product systems <span>since 2006.</span>
-        </h1>
+        </Reveal>
       </header>
 
-      <section className="grid row enter enter--2">
+      <section className="grid row">
         <h2 className="label">About</h2>
-        <img className="about__photo" src="/about/photo.jpg" width={730} height={730} alt="Eric Sin" />
+        <img className="about__photo wipe" src="/about/photo.jpg" width={730} height={730} alt="Eric Sin" />
         <div className="at-copy copy prose">
-          <p>I’ve been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</p>
-          <p>My philosophy for design has always the same no matter the medium or discipline—problem solving at its core with uncompromising craft. This is the way I’ve been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I’ve gone.</p>
+          <Reveal as="p" delay={140}>I’ve been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</Reveal>
+          <Reveal as="p" delay={220}>My philosophy for design has always the same no matter the medium or discipline—problem solving at its core with uncompromising craft. This is the way I’ve been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I’ve gone.</Reveal>
         </div>
       </section>
 

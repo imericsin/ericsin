@@ -6,7 +6,7 @@ import { BeforeAfter } from 'react-simple-before-after'
 import type { WorkCard } from '../../hooks/useWorkIndex'
 import { parseLayout, resolveAssets } from '../../lib/parseLayout'
 import type { AssetFile, LayoutBlock, WorkMeta } from '../../types/work'
-import { dates, Footer, LoopVideo } from '../shared'
+import { dates, Footer, LoopVideo, Reveal } from '../shared'
 
 function Media({ asset, eager }: { asset: AssetFile; eager?: boolean }) {
   return asset.kind === 'Video'
@@ -142,8 +142,8 @@ export default function CaseStudy({ cards }: { cards: WorkCard[] }) {
 
   return (
     <main className="page study">
-      <header className="grid enter">
-        <h1 className="display at-main">{meta.headliner ?? meta.title}</h1>
+      <header className="grid">
+        <Reveal as="h1" className="display at-main">{meta.headliner ?? meta.title}</Reveal>
       </header>
       <div className="grid study__body enter enter--2">
         <dl className="study__rail">

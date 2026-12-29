@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import type { WorkCard } from '../hooks/useWorkIndex'
 import Gradient from './Gradient'
-import { openMotion, Trial, useTrialKeys, type Kind } from './menuMotion'
-import { dates, EMAIL, reducedMotion, Socials } from './shared'
+import { dates, EMAIL, holdReveals, reducedMotion, Socials } from './shared'
 
 const PAGES = [
   { label: 'Home', to: '/' },
@@ -17,21 +16,18 @@ interface Props {
   onChat: () => void
 }
 
+/** When a line of the menu starts to rise, ms after opening. */
+const at = (ms: number) => ({ '--at': `${ms}ms` }) as CSSProperties
+
 const Logo = () => <img src="/v7/logo.svg" width={68} height={16} alt="" />
 
 export default function Directory({ cards, onChat }: Props) {
   const { pathname } = useLocation()
   const dialog = useRef<HTMLDialogElement>(null)
-  const [kind, setKind] = useState<Kind>('Focus')
   const fade = useRef<{ animation: Animation; closing: boolean } | null>(null)
 
-  function open(next = kind) {
-    if (!dialog.current!.open) dialog.current!.showModal()
-    reset()
-    setKind(next)
-    if (!reducedMotion()) openMotion(next, dialog.current!)
-  }
-  useTrialKeys(open)
+  // Opening is all in the stylesheet: a wipe from the top, then masked text.
+  const open = () => dialog.current!.showModal()
 
   /** Blurs and fades away, over the new page if a link was pressed. */
   function close() {
@@ -39,6 +35,7 @@ export default function Directory({ cards, onChat }: Props) {
     if (!el.open || fade.current?.closing) return
     if (reducedMotion()) return el.close() // the stylesheet has a plain fade
     if (fade.current) return turn(true)
+    holdReveals()
     const animation = el.animate(
       { opacity: [1, 0], filter: ['blur(0)', 'blur(12px)'] },
       { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' }, // --ease-out
@@ -68,11 +65,10 @@ export default function Directory({ cards, onChat }: Props) {
   return (
     <>
       <header className="bar">
-        <button type="button" className="directory" aria-haspopup="dialog" onClick={() => open()}>
+        <button type="button" className="directory" aria-haspopup="dialog" onClick={open}>
           Directory <img src="/v7/plus.svg" width={12} height={12} alt="" />
         </button>
         <Link to="/" className="logo" aria-label="Eric Sin, home"><Logo /></Link>
-        <Trial kind={kind} onPick={open} />
       </header>
 
       <dialog
@@ -90,15 +86,15 @@ export default function Directory({ cards, onChat }: Props) {
               <span className="sr-only">, close</span>
             </button>
             <nav className="menu__pages display" aria-label="Pages">
-              {PAGES.map(p => (
-                <Link key={p.to} to={p.to} onClick={close} aria-current={pathname === p.to ? 'page' : undefined}>
+              {PAGES.map((p, i) => (
+                <Link key={p.to} style={at(80 + i * 45)} to={p.to} onClick={close} aria-current={pathname === p.to ? 'page' : undefined}>
                   {p.label}
                 </Link>
               ))}
             </nav>
             <nav className="menu__work" aria-label="Projects">
-              {cards.map(c => (
-                <Link key={c.slug} to={`/work/${c.slug}`} onClick={close}>
+              {cards.map((c, i) => (
+                <Link key={c.slug} style={at(120 + i * 16)} to={`/work/${c.slug}`} onClick={close}>
                   <span>{c.name}</span>
                   <span className="muted">{dates(c.dateRange)}</span>
                 </Link>
@@ -112,7 +108,6 @@ export default function Directory({ cards, onChat }: Props) {
           </div>
           <Link to="/" className="logo" aria-label="Eric Sin, home" onClick={close}><Logo /></Link>
         </div>
-        <Trial kind={kind} onPick={open} />
       </dialog>
     </>
   )

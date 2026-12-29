@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef } from 'react'
+import { Children, cloneElement, Fragment, isValidElement, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import type { WorkCard } from '../hooks/useWorkIndex'
 
 export const EMAIL = 'hello@ericsin.com'
@@ -65,4 +65,38 @@ export function Thumb({ card }: { card: WorkCard }) {
   return card.thumbType === 'video'
     ? <LoopVideo src={card.thumb} />
     : <img src={card.thumb} alt="" decoding="async" />
+}
+
+let heldUntil = 0
+/** The closing menu covers a new page's first moments, so its text waits. */
+export const holdReveals = () => { heldUntil = performance.now() + 110 }
+
+/** Wraps each word for the mask; a no-break space holds two together. Links stay whole, to keep their underline. */
+function words(node: ReactNode): ReactNode {
+  return Children.map(node, child => {
+    if (typeof child === 'string') {
+      return child.split(/([ \n]+)/).map((w, i) => (w.trim() ? <span key={i} className="mask">{w}</span> : w))
+    }
+    if (!isValidElement<{ children?: ReactNode }>(child)) return child
+    if (child.type !== 'span') return <span className="mask">{child}</span>
+    return cloneElement(child, undefined, words(child.props.children))
+  })
+}
+
+/** Text that rises out of a mask, line by line as it happens to be wrapped. */
+export function Reveal({ as: Tag, className, delay = 0, children }: {
+  as: 'h1' | 'p'; className?: string; delay?: number; children: ReactNode
+}) {
+  const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null)
+  useLayoutEffect(() => {
+    const start = delay + Math.max(0, heldUntil - performance.now())
+    let line = -1, top = -Infinity
+    ref.current?.querySelectorAll<HTMLElement>('.mask').forEach(w => {
+      if (w.offsetTop > top + 4) { line++; top = w.offsetTop }
+      w.style.setProperty('--at', `${Math.round(start + line * 55)}ms`)
+    })
+    // Set once, on arrival: re-wrapping later must not replay it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return <Tag ref={ref} className={className}>{words(children)}</Tag>
 }

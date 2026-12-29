@@ -1,20 +1,20 @@
-import { Socials } from '../shared'
+import { Reveal, Socials } from '../shared'
 
 export default function Home() {
   return (
     <main className="home">
       <div className="grid">
-        <h1 className="display at-main enter">
+        <Reveal as="h1" className="display at-main">
           Hello, I’m Eric Sin. <span>I’m a</span> designer &amp; creator <span>currently working at</span> Netflix.
-        </h1>
+        </Reveal>
       </div>
-      <section className="grid home__intro enter enter--2">
+      <section className="grid home__intro">
         <h2 className="label">Intro</h2>
-        <img className="home__portrait" src="/v7/portrait.webp" width={696} height={696} alt="Eric Sin in profile" />
+        <img className="home__portrait wipe" src="/v7/portrait.webp" width={696} height={696} alt="Eric Sin in profile" />
         <div className="at-copy home__copy">
-          <p className="copy">
+          <Reveal as="p" className="copy" delay={140}>
             I’m currently working at Netflix as a Staff Product Designer on the NCXD during the day. I’ve been doing this design thing for about 20 years now, working on products across industries like GRC, finance, AI, and now streaming services.
-          </p>
+          </Reveal>
           <Socials />
         </div>
       </section>

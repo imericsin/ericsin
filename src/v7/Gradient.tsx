@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { compile } from './ripple'
 import { reducedMotion } from './shared'
 
 // The gradient artwork itself, sampled through a slow swell: colours lean
@@ -20,6 +19,28 @@ void main() {
   float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
   gl_FragColor = c + grain / 255. * c.a;
 }`
+
+/** Full-canvas fragment shader program, bound and ready to draw. */
+function compile(gl: WebGLRenderingContext, frag: string) {
+  const program = gl.createProgram()!
+  for (const [type, src] of [
+    [gl.VERTEX_SHADER, 'attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }'],
+    [gl.FRAGMENT_SHADER, frag],
+  ] as const) {
+    const shader = gl.createShader(type)!
+    gl.shaderSource(shader, src)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+  }
+  gl.linkProgram(program)
+  gl.useProgram(program)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  const p = gl.getAttribLocation(program, 'p')
+  gl.enableVertexAttribArray(p)
+  gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0)
+  return program
+}
 
 /** Moving version of /v7/gradient.webp. The still image shows until it runs,
     and stays for anyone who prefers reduced motion or has no WebGL. */

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useColumns } from '../../hooks/useColumns'
-import { Footer, LoopVideo } from '../shared'
+import { Footer, LoopVideo, Reveal } from '../shared'
 
 interface Item {
   filename: string
@@ -58,9 +58,9 @@ export default function Archives() {
 
   return (
     <main className="page archives">
-      <header className="grid enter">
-        <h1 className="display at-main">Archives</h1>
-        <p className="copy at-copy page-copy">20 years of ideas, snippets, and small projects that left a trail of my work.</p>
+      <header className="grid">
+        <Reveal as="h1" className="display at-main">Archives</Reveal>
+        <Reveal as="p" className="copy at-copy page-copy" delay={60}>20 years of ideas, snippets, and small projects that left a trail of my work.</Reveal>
       </header>
 
       <div className="enter enter--2">
