@@ -9,6 +9,8 @@ import { AVATAR_SRC } from './Message'
 interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
+  /** Skips the open and close animation, for the keyboard shortcut. */
+  instant?: boolean
   cards: WorkCard[]
   /** Extra page/case-study content to ground answers in, if any. */
   pageContext?: string
@@ -52,7 +54,10 @@ function MessageText({ text }: { text: string }) {
 
   return (
     <>
-      <span style={{ whiteSpace: 'pre-wrap' }} dangerouslySetInnerHTML={{ __html: clean.replace(/\*([^*]+)\*/g, '<i>$1</i>') }} />
+      {/* *italics* only. Built as elements, so markup in a reply stays text. */}
+      <span style={{ whiteSpace: 'pre-wrap' }}>
+        {clean.split(/\*([^*]+)\*/g).map((part, i) => (i % 2 ? <i key={i}>{part}</i> : part))}
+      </span>
       {urls.length > 0 && (
         <div className="cmdk-chat__link-cards">
           {urls.map((url, i) => {
@@ -85,7 +90,7 @@ function MessageText({ text }: { text: string }) {
 // useChat — shared with nothing else now that PromptComponent's outer
 // shell (docking, resize, morph animation) has been retired in favor of
 // this single dialog owning the whole CMD+K experience.
-export default function CommandPalette({ open, onOpenChange, cards, pageContext, initialMode = 'search', onModeChange }: Props) {
+export default function CommandPalette({ open, onOpenChange, instant, cards, pageContext, initialMode = 'search', onModeChange }: Props) {
   const navigate = useNavigate()
   const [mode, setModeState] = useState<'search' | 'chat'>(initialMode)
 
@@ -206,6 +211,8 @@ export default function CommandPalette({ open, onOpenChange, cards, pageContext,
       onOpenChange={o => (o ? onOpenChange(true) : close())}
       label="Site search"
       className="cmdk"
+      overlayClassName={instant ? 'cmdk-instant' : undefined}
+      contentClassName={instant ? 'cmdk-instant' : undefined}
       shouldFilter={mode === 'search'}
       onKeyDown={e => {
         if (mode !== 'search') return

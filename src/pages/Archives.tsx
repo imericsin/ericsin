@@ -1,7 +1,8 @@
-import { useEffect, useState, useCallback, useContext } from 'react'
+import { useEffect, useRef, useState, useCallback, useContext } from 'react'
 import { createPortal } from 'react-dom'
 import PageFooter from '../components/PageFooter'
 import { CardTooltipContext } from '../App'
+import { useAutoplay } from '../hooks/useAutoplay'
 import { useColumns } from '../hooks/useColumns'
 import { delayAt } from '../lib/revealDelay'
 
@@ -11,6 +12,8 @@ interface ArchiveItem {
   size: number
   width?: number
   height?: number
+  /** Small webp for the grid, relative to /archives */
+  thumb?: string
 }
 
 const VIDEO_RE = /\.mp4$/i
@@ -25,6 +28,9 @@ const ARCHIVES_BREAKPOINTS = [
   { maxWidth: 719, columns: 2 },
   { maxWidth: 1199, columns: 3 },
 ]
+
+/** Matches the closing transition on .archive-overlay-wrap in v65.css. */
+const OVERLAY_EXIT_MS = 180
 
 function isVideo(filename: string) {
   return VIDEO_RE.test(filename)
@@ -54,9 +60,12 @@ function ArchiveCard({ item, onClick, onEnter, onLeave, delay }: ArchiveCardProp
   const src = `/archives/${item.filename}`
   const video = isVideo(item.filename)
   const inlinePlay = video && item.size <= INLINE_VIDEO_MAX_BYTES
+  const videoRef = useRef<HTMLVideoElement>(null)
+  useAutoplay(videoRef, inlinePlay)
 
   return (
-    <div
+    <button
+      type="button"
       className="archive-card anim"
       style={{ animationDelay: delay }}
       onClick={onClick}
@@ -72,18 +81,18 @@ function ArchiveCard({ item, onClick, onEnter, onLeave, delay }: ArchiveCardProp
       >
         {video ? (
           <video
+            ref={videoRef}
             src={src}
             muted
             playsInline
             loop
-            autoPlay={inlinePlay}
-            preload={inlinePlay ? 'auto' : 'metadata'}
+            preload="metadata"
             controls={false}
             className="archive-card__media"
           />
         ) : (
           <img
-            src={src}
+            src={item.thumb ? `/archives/${item.thumb}` : src}
             alt={item.filename}
             className="archive-card__media"
             loading="lazy"
@@ -97,7 +106,7 @@ function ArchiveCard({ item, onClick, onEnter, onLeave, delay }: ArchiveCardProp
         <span className="archive-card__name">{item.filename}</span>
         <span className="archive-card__year">{item.date}</span>
       </div>
-    </div>
+    </button>
   )
 }
 
@@ -112,6 +121,14 @@ function Overlay({ items, index, onClose, onNav }: OverlayProps) {
   const item = items[index]
   const src = `/archives/${item.filename}`
   const video = isVideo(item.filename)
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  // Focus moves into the viewer, and back to the card it came from on close.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null
+    closeRef.current?.focus({ preventScroll: true })
+    return () => opener?.focus({ preventScroll: true })
+  }, [])
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -124,14 +141,14 @@ function Overlay({ items, index, onClose, onNav }: OverlayProps) {
   }, [index, items.length, onClose, onNav])
 
   return (
-    <div className="archive-overlay" onClick={onClose}>
+    <div className="archive-overlay" role="dialog" aria-modal="true" aria-label={item.filename} onClick={onClose}>
       {/* InfoController */}
       <div className="archive-overlay__info" onClick={e => e.stopPropagation()}>
         <div className="archive-overlay__meta">
           <span className="archive-overlay__meta-name">{item.filename}</span>
           <span className="archive-overlay__meta-year">{item.date}</span>
         </div>
-        <button className="archive-overlay__close" onClick={onClose} aria-label="Close">
+        <button ref={closeRef} type="button" className="archive-overlay__close" onClick={onClose} aria-label="Close">
           <span className="archive-overlay__close-label">ESC TO CLOSE</span>
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <line x1="8.5" y1="8.5" x2="19.5" y2="19.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
@@ -209,14 +226,18 @@ export default function Archives() {
     }
   }, [activeIndex])
 
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(closeTimer.current), [])
+
   const openOverlay = useCallback((i: number) => {
+    clearTimeout(closeTimer.current) // reopened while the last one was fading
     setActiveIndex(i)
     requestAnimationFrame(() => requestAnimationFrame(() => setOverlayVisible(true)))
   }, [])
 
   const closeOverlay = useCallback(() => {
     setOverlayVisible(false)
-    setTimeout(() => setActiveIndex(null), 350)
+    closeTimer.current = setTimeout(() => setActiveIndex(null), OVERLAY_EXIT_MS)
   }, [])
 
   const navOverlay = useCallback((i: number) => {

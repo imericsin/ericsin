@@ -81,6 +81,7 @@ export default function NavbarV2({
               <button
                 type="button"
                 className={`nav-tabs-mono__item${activeTab === null ? ' nav-tabs-mono__item--active' : ''}`}
+                aria-pressed={activeTab === null}
                 onClick={() => onTabChange?.(null)}
               >
                 All
@@ -90,6 +91,7 @@ export default function NavbarV2({
                   key={label}
                   type="button"
                   className={`nav-tabs-mono__item${activeTab === label ? ' nav-tabs-mono__item--active' : ''}`}
+                  aria-pressed={activeTab === label}
                   onClick={() => onTabChange?.(label)}
                 >
                   {label}
