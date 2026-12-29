@@ -79,7 +79,14 @@ export function useStrip(strip: RefObject<HTMLElement | null>, count: number) {
       // With a card focused, arrows walk the cards; otherwise they move the strip.
       if (current < 0) return glide(from + way * (cards[1].offsetLeft - cards[0].offsetLeft), WHEEL)
       const card = cards[Math.max(0, Math.min(cards.length - 1, current + way))]
-      card.focus({ preventScroll: true })
+      card.focus({ preventScroll: true }) // onFocus brings it into view
+    }
+
+    // Tab and arrows alike: a focused card is shown whole, moving no further than that takes.
+    function onFocus(e: FocusEvent) {
+      const card = e.target as HTMLElement
+      if (!card.matches('.card:focus-visible') || end() <= 0) return
+      const from = frame ? to : el!.scrollLeft
       const left = card.offsetLeft - parseFloat(getComputedStyle(el!).scrollPaddingLeft)
       const right = card.offsetLeft + card.offsetWidth + EDGE - el!.clientWidth
       glide(from > left ? left : Math.max(from, right), WHEEL)
@@ -120,7 +127,11 @@ export function useStrip(strip: RefObject<HTMLElement | null>, count: number) {
       delete el!.dataset.dragging
       const [first] = trail, final = trail[trail.length - 1]
       const speed = first && final.t > first.t && e.timeStamp - final.t < 60 ? (final.x - first.x) / (final.t - first.t) : 0
-      if (!plain && e.type === 'pointerup' && Math.abs(speed) > 0.05) glide(el!.scrollLeft - speed * THROW, THROW)
+      if (!plain && e.type === 'pointerup' && Math.abs(speed) > 0.05) {
+        // A flick carries at most one window's width, so it never skips cards unseen.
+        const coast = Math.max(-el!.clientWidth, Math.min(el!.clientWidth, speed * THROW))
+        glide(el!.scrollLeft - coast, THROW)
+      }
     }
     function onClick(e: MouseEvent) {
       if (!swallow || e.detail === 0) return // 0 is the keyboard
@@ -136,6 +147,7 @@ export function useStrip(strip: RefObject<HTMLElement | null>, count: number) {
     window.addEventListener('pointerup', onUp)
     window.addEventListener('pointercancel', onUp)
     el.addEventListener('pointerdown', onDown)
+    el.addEventListener('focusin', onFocus)
     el.addEventListener('click', onClick, { capture: true })
     el.addEventListener('dragstart', onDragStart)
     return () => {
@@ -146,6 +158,7 @@ export function useStrip(strip: RefObject<HTMLElement | null>, count: number) {
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onUp)
       el.removeEventListener('pointerdown', onDown)
+      el.removeEventListener('focusin', onFocus)
       el.removeEventListener('click', onClick, { capture: true })
       el.removeEventListener('dragstart', onDragStart)
     }
