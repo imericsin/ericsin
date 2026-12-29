@@ -58,7 +58,8 @@ Both read the same content: `public/work`, `public/archives`,
 - `public/v7/gradient.webp` is one wide gradient; each route shows a different
   slice of it (`.backdrop[data-page]`).
 - Fonts are PP Neue Montreal Medium (500) and SemiBold (600), Latin subset.
-- Motion language: type reveals, images travel, navigation reveals and conceals, the grid
+- Motion language, after kei-inc.jp (Eric's reference): type lifts and fades in, images clear
+  out of fog, pages dissolve bottom to top, navigation reveals and conceals, the grid
   never moves. Durations and curves are the `--t-*` and `--ease-*` tokens in `v7.css`;
   `motion.ts` reads them for anything animated from script. Don't hard-code new ones.
   ⌘K is instant. A colour ripple and a leaning card strip were tried and dropped.
@@ -69,7 +70,11 @@ Both read the same content: `public/work`, `public/archives`,
 - The Directory closes when the new page has committed, not on click. The dialog really
   closes at once and its exit is CSS transitions, so the page is usable underneath and the
   menu can be reopened mid-fade. Closed mid-wipe, it retracts instead.
-- Case study heroes: the clicked thumbnail travels into place and dissolves (`Hero`).
+- Fog is one mask, `public/v7/fog.webp` (our own, not KEI's file): five times as tall as what
+  it covers, sliding past. To give any image the reveal: `ref={fog} data-fog=""`. `leave()`
+  uses it inverted on `main`; `Go` calls it. Directory, logo and gradient stay outside.
+  Neither depends on the layout, so both can move to a new one. The thumbnail-to-hero move
+  was removed in favour of this.
 - Media sizes and stills come from `npm run media` (needs ffmpeg; output is committed).
   **Run it after adding or replacing case study assets or archive videos.** Without it
   they still load, but shift the layout and have no still.

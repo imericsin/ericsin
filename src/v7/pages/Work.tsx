@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { useNavigationType } from 'react-router-dom'
 import type { WorkCard } from '../../hooks/useWorkIndex'
 import Go from '../Go'
-import { cameFrom, carry, place, remember, useEntrance } from '../motion'
+import { cameFrom, fog, place, remember, useEntrance } from '../motion'
 import { useStrip } from '../useStrip'
 import { useSway } from '../useSway'
 import { dates, EMAIL, Footer, Reveal, Slash, Thumb } from '../shared'
@@ -37,7 +37,7 @@ export default function Work({ cards }: { cards: WorkCard[] }) {
     <main className="work" data-enter={entrance}>
       <header className="grid">
         <Reveal as="h1" className="display at-main">Work</Reveal>
-        <Reveal as="p" className="copy at-copy page-copy" delay={20} spread={40}>
+        <Reveal as="p" className="copy at-copy page-copy" delay={80}>
           I’ve gotten to work across the industry over the past 15+ years. These are some small snapshots of my work. If you’re interested in working together, <a className="link" href={`mailto:${EMAIL}`}>contact me</a>.
         </Reveal>
       </header>
@@ -50,13 +50,9 @@ export default function Work({ cards }: { cards: WorkCard[] }) {
               to={`/work/${card.slug}`}
               className="card"
               draggable={false}
-              style={{ '--at': `${20 + i * 20}ms` } as CSSProperties}
-              onLeave={() => {
-                const media = strip.current?.querySelectorAll<HTMLElement>('.card__media')[i]
-                if (media) carry(card.slug, media)
-              }}
+              style={{ '--at': `${i * 80}ms` } as CSSProperties}
             >
-              <div className={`card__media${on ? ' wipe' : ''}`}><Thumb card={card} /></div>
+              <div className="card__media" {...(on && { ref: fog, 'data-fog': '' })}><Thumb card={card} /></div>
               <h2 className="card__title"><span className={on ? 'mask' : undefined}>{card.headliner}</span></h2>
               <p className={`card__meta${on ? ' mask' : ''}`}>
                 <span>{card.name}</span><Slash /><span>{dates(card.dateRange)}</span>

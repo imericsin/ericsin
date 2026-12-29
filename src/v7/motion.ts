@@ -99,25 +99,57 @@ export function useScrollMemory() {
   useEffect(() => { loaded = true; last = pathname; seen.add(pathname) }, [pathname])
 }
 
-/* ── A thumbnail on its way to being a hero ── */
+/* ── Fog: how pages leave and images arrive ──
+   A tall soft-edged mask (public/v7/fog.webp) slides past: clear at the top,
+   solid at the bottom, with an uneven edge. Modelled on kei-inc.jp. */
 
-let carried: { slug: string; box: DOMRect; picture: HTMLElement; at: number } | null = null
+let leaving: Animation | null = null
 
-/** Called as a card is left: remembers where its picture was, as it looked. */
-export function carry(slug: string, media: HTMLElement) {
-  const video = media.querySelector('video')
-  let picture: HTMLElement | undefined
-  if (video && video.readyState >= 2) {
-    const still = document.createElement('canvas')
-    still.width = media.offsetWidth * 2
-    still.height = Math.round((still.width * video.videoHeight) / video.videoWidth)
-    still.getContext('2d')?.drawImage(video, 0, 0, still.width, still.height)
-    picture = still
-  } else {
-    picture = media.querySelector('img')?.cloneNode() as HTMLElement | undefined
+/** Dissolves the page, bottom to top, into the background. Resolves when it has all
+    but gone, so the next page starts to appear in the tail of this one. */
+export async function leave() {
+  const main = document.querySelector('main')
+  if (!main || document.querySelector('.menu[open]')) return // the menu already hides it
+  if (!leaving) {
+    const options = { duration: ms('leave'), easing: ease('lift'), fill: 'forwards' } as const
+    if (reducedMotion()) leaving = main.animate({ opacity: [1, 0] }, options)
+    else {
+      // Sized to the window, not the page, and starting from where it is scrolled to.
+      const top = window.scrollY, tall = window.innerHeight
+      main.classList.add('leaving')
+      leaving = main.animate({ maskPosition: [`0 0, 0 ${top - tall * 0.4}px`, `0 0, 0 ${top - tall * 3.2}px`] }, options)
+    }
   }
-  if (picture) carried = { slug, box: media.getBoundingClientRect(), picture, at: performance.now() }
+  await new Promise(r => setTimeout(r, ms('leave') * 0.62))
 }
 
-/** The picture for this case study, unless it was picked up too long ago. */
-export const pickUp = (slug: string) => (carried?.slug === slug && performance.now() - carried.at < 1500 ? carried : null)
+/** The page is staying after all, or its replacement has arrived. */
+export function unleave() {
+  leaving?.cancel()
+  leaving = null
+  document.querySelector('main.leaving')?.classList.remove('leaving')
+}
+
+const arrivals = new IntersectionObserver(entries => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue
+    arrivals.unobserve(target)
+    void arrive(target as HTMLElement)
+  }
+}, { rootMargin: '0px 0px -6% 0px' })
+
+/** Waits for the picture, so the fog clears onto it and not onto an empty box. */
+async function arrive(el: HTMLElement) {
+  const img = el.matches('img') ? (el as HTMLImageElement) : el.querySelector('img')
+  if (img && !img.complete) await Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 1200))])
+  el.onanimationend = e => { if (e.target === el) el.dataset.fog = 'done' }
+  el.dataset.fog = 'in'
+}
+
+/** ref for anything with data-fog: it appears out of the fog, once, when scrolled to. */
+export function fog(el: HTMLElement | null) {
+  if (!el || el.dataset.fog) return
+  if (el.closest<HTMLElement>('main')?.dataset.enter === 'none') { el.dataset.fog = 'done'; return }
+  arrivals.observe(el)
+  return () => arrivals.unobserve(el)
+}

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useColumns } from '../../hooks/useColumns'
 import { archives, type ArchiveItem as Item } from '../content'
-import { useEntrance } from '../motion'
+import { fog, useEntrance } from '../motion'
 import { Footer, LoopVideo, Reveal, sizeOf } from '../shared'
 
 // Videos up to this size loop inline; larger ones only play once opened.
@@ -26,7 +26,7 @@ function Tile({ item, onOpen }: { item: Item; onOpen: () => void }) {
   const { width, height } = boxOf(item)
   return (
     <button type="button" className="tile" onClick={onOpen}>
-      <span className="tile__media" style={width ? { aspectRatio: `${width} / ${height}` } : undefined}>
+      <span className="tile__media" ref={fog} data-fog="" style={width ? { aspectRatio: `${width} / ${height}` } : undefined}>
         {!isVideo(item.filename)
           ? <img src={src} alt="" width={width} height={height} loading="lazy" decoding="async" />
           : item.size <= INLINE_VIDEO_MAX_BYTES
@@ -93,7 +93,7 @@ export default function Archives() {
     <main className="page archives" data-enter={entrance}>
       <header className="grid">
         <Reveal as="h1" className="display at-main">Archives</Reveal>
-        <Reveal as="p" className="copy at-copy page-copy" delay={20} spread={40}>20 years of ideas, snippets, and small projects that left a trail of my work.</Reveal>
+        <Reveal as="p" className="copy at-copy page-copy" delay={80}>20 years of ideas, snippets, and small projects that left a trail of my work.</Reveal>
       </header>
 
       <div className="enter">

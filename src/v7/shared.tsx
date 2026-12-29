@@ -91,11 +91,11 @@ function words(node: ReactNode): ReactNode {
   })
 }
 
-const STEP = 45 // ms between lines
+const STEP = 70 // ms between lines
 
 /** Text that rises out of a mask, line by line as it happens to be wrapped.
     However many lines there are, the last starts within `spread` of the first. */
-export function Reveal({ as: Tag, className, delay = 0, spread = 120, children }: {
+export function Reveal({ as: Tag, className, delay = 0, spread = 210, children }: {
   as: 'h1' | 'p'; className?: string; delay?: number; spread?: number; children: ReactNode
 }) {
   const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null)

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkBreaks from 'remark-breaks'
@@ -7,7 +7,7 @@ import type { WorkCard } from '../../hooks/useWorkIndex'
 import type { AssetFile, LayoutBlock } from '../../types/work'
 import { heroStill, studies } from '../content'
 import Go from '../Go'
-import { ease, ms, pickUp, reducedMotion, useEntrance } from '../motion'
+import { fog, useEntrance } from '../motion'
 import { dates, Footer, LoopVideo, Reveal, sizeOf } from '../shared'
 
 function Media({ asset, eager }: { asset: AssetFile; eager?: boolean }) {
@@ -16,51 +16,13 @@ function Media({ asset, eager }: { asset: AssetFile; eager?: boolean }) {
     : <img className="media" src={asset.src} {...sizeOf(asset.src)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
 }
 
-/**
- * The opening image. Arriving from its card, the thumbnail travels here and
- * dissolves into the hero as it goes: where the two match that is invisible,
- * and where they differ it is a crossfade inside one moving frame. It runs on
- * the page itself, so scrolling, clicking and leaving all work throughout.
- */
+const Figure = ({ asset }: { asset: AssetFile }) => <div ref={fog} data-fog=""><Media asset={asset} /></div>
+
+/** The opening image, over a small still that is there before it. */
 function Hero({ slug, asset }: { slug: string; asset: AssetFile }) {
-  const frame = useRef<HTMLDivElement>(null)
-  const [from] = useState(() => pickUp(slug))
   const { width, height } = sizeOf(asset.src)
-
-  useLayoutEffect(() => {
-    const el = frame.current!
-    if (!from) return
-    const { box, picture } = from
-    const to = el.getBoundingClientRect()
-    if (!to.height) return // no size on record, so nowhere to travel to
-    // The hero shrunk until it just covers the thumbnail's box, trimmed to it.
-    const scale = Math.max(box.width / to.width, box.height / to.height)
-    const w = box.width / scale, h = box.height / scale
-    const x = box.x + box.width / 2 - (to.x + to.width / 2)
-    const y = box.y + box.height / 2 - (to.y + window.scrollY + to.height / 2) // the page is about to open at the top
-    const inset = `inset(${(to.height - h) / 2}px ${(to.width - w) / 2}px round ${4 / scale}px)`
-    const travel = reducedMotion() ? null : el.animate(
-      { transform: [`translate(${x}px, ${y}px) scale(${scale})`, 'none'], clipPath: [inset, 'inset(0 round 4px)'] },
-      { duration: ms('travel'), easing: ease('drawer') },
-    )
-
-    const thumb = document.createElement('div')
-    thumb.className = 'hero__thumb'
-    thumb.style.width = `${w}px`
-    thumb.style.height = `${h}px`
-    thumb.append(picture)
-    el.append(thumb)
-    let live = true
-    const still = el.querySelector('img')!
-    void Promise.race([still.decode().catch(() => {}), new Promise(r => setTimeout(r, 600))]).then(() => {
-      if (!live) return
-      thumb.animate({ opacity: [1, 0] }, { duration: ms('swap'), easing: ease('out'), fill: 'forwards' }).onfinish = () => thumb.remove()
-    })
-    return () => { live = false; travel?.cancel(); thumb.remove() }
-  }, [from])
-
   return (
-    <div ref={frame} className={`hero${from ? '' : ' wipe'}`} style={width ? { aspectRatio: `${width} / ${height}` } : undefined}>
+    <div ref={fog} data-fog="" className="hero" style={width ? { aspectRatio: `${width} / ${height}` } : undefined}>
       <img className="hero__still" src={heroStill(slug)} alt="" onError={e => { e.currentTarget.hidden = true }} />
       <Media asset={asset} eager />
     </div>
@@ -118,9 +80,9 @@ function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
       const [first, ...rest] = assets
       return (
         <section className="study__pair">
-          <div>{first && <Media asset={first} />}</div>
+          <div>{first && <Figure asset={first} />}</div>
           <div>
-            {rest.map(a => <Media key={a.src} asset={a} />)}
+            {rest.map(a => <Figure key={a.src} asset={a} />)}
             {(label || body) && (
               <div className="study__caption">
                 {label && <h2 className="label">{label}</h2>}
@@ -143,7 +105,7 @@ function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
     }
     default:
       if (!assets[0]) return null
-      return hero ? <Hero slug={hero} asset={assets[0]} /> : <Media asset={assets[0]} />
+      return hero ? <Hero slug={hero} asset={assets[0]} /> : <Figure asset={assets[0]} />
   }
 }
 
