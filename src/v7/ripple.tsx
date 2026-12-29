@@ -11,7 +11,7 @@ import { reducedMotion } from './shared'
 // A stronger curve covers it in a frame or two and the colour is never seen.
 // Eric's limit for the whole wave is 250ms.
 const EASE = 'cubic-bezier(0.37, 0, 0.63, 1)'
-const BAND = 300 // widest the colour gets, px
+const BAND = 400 // widest the colour gets, px
 
 const FRAG = `
 precision highp float;
@@ -29,14 +29,14 @@ vec3 ramp(float x) {
 void main() {
   vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) - at;
   float d = length(p), a = atan(p.y, p.x);
-  float sway = sin(a * 5. + t * 2.1) * .6 + sin(a * 9. - t * 1.7) * .4;
+  float sway = sin(a * 3. + t * 2.1) * .7 + sin(a * 5. - t * 1.7) * .3;
   float s = (d - r) / band;                 // < 0 is already revealed
-  float lead = 1. - smoothstep(.05, .34 + .08 * sway, s);
-  float tail = smoothstep(-.95 - .2 * sway, -.06, s);
+  float lead = 1. - smoothstep(0., .58 + .05 * sway, s);
+  float tail = smoothstep(-1. - .1 * sway, -.02, s);
   float k = lead * tail * tail;
   vec3 c = ramp(a * .477465 + // three turns of the ramp, so it meets itself
-     s * .42 + .06 * sway - t * .12 + .15);
-  c += .22 * exp(-pow(s * 9., 2.));         // bright crest on the edge itself
+     s * .14 + .06 * sway - t * .12 + .15);
+  c += .18 * exp(-pow(s * 5., 2.));         // bright crest on the edge itself
   gl_FragColor = vec4(min(c, 1.) * k, k);
 }`
 
@@ -126,7 +126,7 @@ export function wave(
       gl.uniform2f(uniforms.at, at.x / 2, at.y / 2)
       gl.uniform1f(uniforms.r, r / 2)
       // Starts as thin as the button and swells as it travels.
-      gl.uniform1f(uniforms.band, (30 + (Math.min(BAND, innerWidth * 0.45) - 30) * Math.min(1, r / 500)) / 2)
+      gl.uniform1f(uniforms.band, (60 + (Math.min(BAND, innerWidth * 0.55) - 60) * Math.min(1, r / 500)) / 2)
       gl.uniform1f(uniforms.t, performance.now() / 1000 % 1000)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
