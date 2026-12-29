@@ -38,10 +38,8 @@ export function useScrollMemory() {
     if (!target) return
 
     const events = ['wheel', 'touchstart', 'keydown', 'pointerdown']
-    const watch = new ResizeObserver(() => {
-      window.scrollTo(0, target)
-      if (Math.abs(window.scrollY - target) <= 1) stop.current()
-    })
+    // Not done on first arrival: images above can still load and push it away.
+    const watch = new ResizeObserver(() => window.scrollTo(0, target))
     const timer = setTimeout(() => stop.current(), GIVE_UP_MS)
     stop.current = () => {
       watch.disconnect()
