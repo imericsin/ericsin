@@ -5,13 +5,13 @@ import { fog, useEntrance } from '../motion'
 import { Footer, LoopVideo, Reveal, sizeOf } from '../shared'
 
 // Videos up to this size loop inline; larger ones only play once opened.
-const INLINE_VIDEO_MAX_BYTES = 2 * 1024 * 1024
+export const INLINE_VIDEO_MAX_BYTES = 2 * 1024 * 1024
 const COLUMNS = [{ maxWidth: 1199, columns: 2 }]
 
-const isVideo = (f: string) => /\.mp4$/i.test(f)
-const srcOf = (f: string) => `/archives/${encodeURI(f)}`
-const nameOf = (f: string) => f.replace(/\.\w+$/, '')
-const boxOf = (item: Item) => (item.width ? { width: item.width, height: item.height } : sizeOf(`/archives/${item.filename}`))
+export const isVideo = (f: string) => /\.mp4$/i.test(f)
+export const srcOf = (f: string) => `/archives/${encodeURI(f)}`
+export const nameOf = (f: string) => f.replace(/\.\w+$/, '')
+export const boxOf = (item: Item) => (item.width ? { width: item.width, height: item.height } : sizeOf(`/archives/${item.filename}`))
 
 /** Resolves once an element has something to show, or has had long enough. */
 function shown(el: HTMLImageElement | HTMLVideoElement) {
@@ -38,8 +38,8 @@ function Tile({ item, onOpen }: { item: Item; onOpen: () => void }) {
   )
 }
 
-export default function Archives() {
-  const [items, setItems] = useState(() => archives.peek() ?? [])
+/** The full-size viewer: `open(i)` shows a piece, `viewer` goes at the end of the page. */
+export function useViewer(items: Item[]) {
   // What the viewer shows, and what has been asked for. They differ only while
   // the next file is getting ready, so title, counter and media change as one.
   const [active, setActive] = useState<number | null>(null)
@@ -47,10 +47,6 @@ export default function Archives() {
   const [visits, setVisits] = useState(0) // reopening the same file starts it again
   const dialog = useRef<HTMLDialogElement>(null)
   const media = useRef(new Map<number, HTMLImageElement | HTMLVideoElement>())
-  const entrance = useEntrance()
-  const cols = useColumns(COLUMNS, 3)
-
-  useEffect(() => { archives.load().then(setItems).catch(() => {}) }, [])
 
   useEffect(() => {
     const el = media.current.get(wanted)
@@ -68,15 +64,6 @@ export default function Archives() {
     })
   }, [active, visits])
 
-  const years = useMemo(() => {
-    const map = new Map<string, { item: Item; index: number }[]>()
-    items.forEach((item, index) => {
-      const year = item.date.slice(-4)
-      map.set(year, [...(map.get(year) ?? []), { item, index }])
-    })
-    return [...map]
-  }, [items])
-
   const item = active === null ? null : items[active]
   const step = (d: number) => setWanted(i => Math.max(0, Math.min(items.length - 1, i + d)))
   const nearby = active === null ? [] : [...new Set([active - 1, active, active + 1, wanted])].filter(i => items[i]).sort((a, b) => a - b)
@@ -88,6 +75,69 @@ export default function Archives() {
     dialog.current!.removeAttribute('data-instant')
     dialog.current!.showModal()
   }
+
+  const viewer = (
+    <dialog
+      ref={dialog}
+      className="viewer"
+      aria-label="Archive viewer"
+      onClose={() => media.current.forEach(el => { if (el instanceof HTMLVideoElement) el.pause() })}
+      onClick={e => { if (!(e.target as HTMLElement).closest('button, img, video')) dialog.current?.close() }}
+      onKeyDown={e => {
+        if (e.key === 'ArrowLeft') step(-1)
+        if (e.key === 'ArrowRight') step(1)
+      }}
+    >
+      {item && active !== null && (
+        <div className="viewer__inner">
+          <div className="viewer__bar">
+            <p><span className="label">{nameOf(item.filename)}</span> <span className="muted">{item.date}</span></p>
+            <button type="button" className="directory directory--close" onClick={() => dialog.current?.close()}>
+              Close <img src="/v7/plus.svg" width={12} height={12} alt="" />
+            </button>
+          </div>
+          <div className="viewer__stage">
+            {nearby.map(i => {
+              const { filename } = items[i]
+              const ref = (el: HTMLImageElement | HTMLVideoElement | null) => { if (el) media.current.set(i, el); else media.current.delete(i) }
+              const props = { src: srcOf(filename), 'data-waiting': i === active ? undefined : '' }
+              return isVideo(filename)
+                ? <video key={filename} ref={ref} {...props} controls muted playsInline preload="auto" />
+                : <img key={filename} ref={ref} {...props} alt={i === active ? nameOf(filename) : ''} />
+            })}
+          </div>
+          <div className="viewer__bar">
+            <button type="button" onClick={() => step(-1)} disabled={wanted === 0}>Previous</button>
+            <span className="muted">{active + 1} of {items.length}</span>
+            <button type="button" onClick={() => step(1)} disabled={wanted === items.length - 1}>Next</button>
+          </div>
+        </div>
+      )}
+    </dialog>
+  )
+  return { open, viewer }
+}
+
+export function useArchives() {
+  const [items, setItems] = useState(() => archives.peek() ?? [])
+  useEffect(() => { archives.load().then(setItems).catch(() => {}) }, [])
+  return items
+}
+
+export default function Archives() {
+  const items = useArchives()
+  const { open, viewer } = useViewer(items)
+  const entrance = useEntrance()
+  const cols = useColumns(COLUMNS, 3)
+
+  const years = useMemo(() => {
+    const map = new Map<string, { item: Item; index: number }[]>()
+    items.forEach((item, index) => {
+      const year = item.date.slice(-4)
+      map.set(year, [...(map.get(year) ?? []), { item, index }])
+    })
+    return [...map]
+  }, [items])
 
   return (
     <main className="page archives" data-enter={entrance}>
@@ -114,43 +164,7 @@ export default function Archives() {
       </div>
       {items.length > 0 && <Footer />}
 
-      <dialog
-        ref={dialog}
-        className="viewer"
-        aria-label="Archive viewer"
-        onClose={() => media.current.forEach(el => { if (el instanceof HTMLVideoElement) el.pause() })}
-        onClick={e => { if (!(e.target as HTMLElement).closest('button, img, video')) dialog.current?.close() }}
-        onKeyDown={e => {
-          if (e.key === 'ArrowLeft') step(-1)
-          if (e.key === 'ArrowRight') step(1)
-        }}
-      >
-        {item && active !== null && (
-          <div className="viewer__inner">
-            <div className="viewer__bar">
-              <p><span className="label">{nameOf(item.filename)}</span> <span className="muted">{item.date}</span></p>
-              <button type="button" className="directory directory--close" onClick={() => dialog.current?.close()}>
-                Close <img src="/v7/plus.svg" width={12} height={12} alt="" />
-              </button>
-            </div>
-            <div className="viewer__stage">
-              {nearby.map(i => {
-                const { filename } = items[i]
-                const ref = (el: HTMLImageElement | HTMLVideoElement | null) => { if (el) media.current.set(i, el); else media.current.delete(i) }
-                const props = { src: srcOf(filename), 'data-waiting': i === active ? undefined : '' }
-                return isVideo(filename)
-                  ? <video key={filename} ref={ref} {...props} controls muted playsInline preload="auto" />
-                  : <img key={filename} ref={ref} {...props} alt={i === active ? nameOf(filename) : ''} />
-              })}
-            </div>
-            <div className="viewer__bar">
-              <button type="button" onClick={() => step(-1)} disabled={wanted === 0}>Previous</button>
-              <span className="muted">{active + 1} of {items.length}</span>
-              <button type="button" onClick={() => step(1)} disabled={wanted === items.length - 1}>Next</button>
-            </div>
-          </div>
-        )}
-      </dialog>
+      {viewer}
     </main>
   )
 }

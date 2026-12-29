@@ -7,9 +7,9 @@ import { prepare } from '../v7/content'
 import Directory from '../v7/Directory'
 import { stay } from '../v7/Go'
 import { closeNow, useScrollMemory } from '../v7/motion'
-import About from '../v7/pages/About'
-import Archives from '../v7/pages/Archives'
-import { Bio, Overview } from './Copy'
+import About from './About'
+import Archives from './Archives'
+import { AboutCopy, ArchivesCopy, Bio, Overview } from './Copy'
 import Home from './Home'
 import Index from './Index'
 import { ordered } from './projects'
@@ -57,7 +57,9 @@ export default function App() {
     <>
       <Directory cards={cards} pages={PAGES} glow={false} />
       <aside className="side">
-        <div className="side__copy" key={slug}>{slug ? study && <Overview study={study} /> : <Bio />}</div>
+        <div className="side__copy" key={pathname}>
+          {slug ? study && <Overview study={study} /> : pathname === '/about' ? <AboutCopy /> : pathname === '/archives' ? <ArchivesCopy /> : <Bio />}
+        </div>
         <Index cards={cards} active={active} />
       </aside>
       <Routes>

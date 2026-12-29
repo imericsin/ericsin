@@ -92,7 +92,7 @@ Both read the same content: `public/work`, `public/archives`,
 
 A second version for Eric to compare with v7, after helioteles.com. `main.tsx` picks one by
 path; v8 runs under the router basename `/new`. It loads `v7.css` and then `v8.css`, and
-reuses v7's motion, `Go`, Directory, Archives, About and case study blocks, so check both
+reuses v7's motion, `Go`, Directory, archive viewer, `Job` rows and case study blocks, so check both
 versions after changing any of those.
 
 - Fixed left side (copy, numbered index) and the work on the right. The left side sits outside
@@ -104,3 +104,7 @@ versions after changing any of those.
 - The overview goes in the left copy. Past about 480 characters (`ROOM` in `Copy.tsx`) its
   later paragraphs move to the right, so the copy never runs into the index.
 - Below 1024px it is one column, and the list lives in the Directory.
+- About and Archives use the same frame as a project page: label row, left copy, one lead on the
+  right. Archives is equal squares, two to a row on the halves of Home's image pairs, each piece
+  whole inside. `public/v7/portrait.webp` is cut from `public/about/photo-mobile.jpg`.
+- The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.

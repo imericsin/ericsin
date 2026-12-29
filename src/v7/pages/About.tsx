@@ -3,9 +3,9 @@ import { companies, logoRows } from '../../lib/aboutData'
 import { fog, useEntrance } from '../motion'
 import { dates, Footer, Reveal } from '../shared'
 
-const SKILLS = ['Brand Design', 'Product Design', 'Brand Strategy', 'Marketing', 'Web Design', 'Front End Development', 'Design Systems']
+export const SKILLS = ['Brand Design', 'Product Design', 'Brand Strategy', 'Marketing', 'Web Design', 'Front End Development', 'Design Systems']
 
-function Job({ job }: { job: (typeof companies)[number] }) {
+export function Job({ job }: { job: (typeof companies)[number] }) {
   const [open, setOpen] = useState(false)
   const summary = (
     <>
