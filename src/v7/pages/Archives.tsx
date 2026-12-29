@@ -93,7 +93,7 @@ export default function Archives() {
     <main className="page archives" data-enter={entrance}>
       <header className="grid">
         <Reveal as="h1" className="display at-main">Archives</Reveal>
-        <Reveal as="p" className="copy at-copy page-copy" delay={40} spread={60}>20 years of ideas, snippets, and small projects that left a trail of my work.</Reveal>
+        <Reveal as="p" className="copy at-copy page-copy" delay={20} spread={40}>20 years of ideas, snippets, and small projects that left a trail of my work.</Reveal>
       </header>
 
       <div className="enter">

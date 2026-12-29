@@ -37,7 +37,7 @@ export default function Work({ cards }: { cards: WorkCard[] }) {
     <main className="work" data-enter={entrance}>
       <header className="grid">
         <Reveal as="h1" className="display at-main">Work</Reveal>
-        <Reveal as="p" className="copy at-copy page-copy" delay={40} spread={60}>
+        <Reveal as="p" className="copy at-copy page-copy" delay={20} spread={40}>
           I’ve gotten to work across the industry over the past 15+ years. These are some small snapshots of my work. If you’re interested in working together, <a className="link" href={`mailto:${EMAIL}`}>contact me</a>.
         </Reveal>
       </header>
