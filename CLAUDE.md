@@ -105,8 +105,11 @@ versions after changing any of those.
 - The overview goes in the left copy. Past about 480 characters (`ROOM` in `Copy.tsx`) its
   later paragraphs move to the right, so the copy never runs into the index.
 - Below 1024px it is one column, and the list lives in the Directory.
-- About and Archives use the same frame as a project page: label row, left copy, one lead on the
-  right. Archives is equal squares, two to a row on the halves of Home's image pairs, each piece
+- The Home bio stays on the left everywhere except project pages, which show their overview (Eric:
+  "keep the text from the home persistent").
+- About: portrait beside the words, then the résumé and short lists, all on the four label columns.
+  `WORK` in `About.tsx` links jobs to projects.
+- Archives is equal squares, two to a row on the halves of Home's image pairs, each piece
   whole inside. `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`.
 - The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.
 - The left copy starts on Directory's baseline and YT / LI / TH / IG sit on the logo's (Eric's pick). The

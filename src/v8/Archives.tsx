@@ -3,7 +3,6 @@ import type { ArchiveItem } from '../v7/content'
 import { fog, useEntrance } from '../v7/motion'
 import { boxOf, INLINE_VIDEO_MAX_BYTES, isVideo, nameOf, srcOf, useArchives, useViewer } from '../v7/pages/Archives'
 import { LoopVideo } from '../v7/shared'
-import { ArchivesCopy } from './Copy'
 
 /** "within-logo-animation" reads "Within logo animation". */
 const title = (file: string) => nameOf(file).replace(/[-_\s]+/g, ' ').replace(/^./, c => c.toUpperCase())
@@ -64,7 +63,6 @@ export default function Archives() {
         <div><h1 className="label">Archives</h1></div>
         {items.length > 0 && <div className="head__role"><p>{items.length} pieces</p><p className="quiet">{yearOf(items[items.length - 1])}—{yearOf(items[0])}</p></div>}
       </header>
-      <div className="stacked-copy"><ArchivesCopy /></div>
       <div className="archives__grid">
         {items.map((item, i) => <Piece key={item.filename} item={item} onOpen={() => open(i)} />)}
       </div>
