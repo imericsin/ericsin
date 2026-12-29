@@ -188,8 +188,9 @@ html.v65 .nav-mobile-identity {
 }
 html.v65 .nav-identity__logo {
   display: block;
-  width: 68px;
-  height: 16px;
+  /* 68:16 artwork at 14px tall */
+  width: auto;
+  height: 14px;
 }
 /* .nav-mobile-inner now always carries the identity mark (see
    NavMobile.tsx) plus, on case-study/Archives pages, a breadcrumb/label
