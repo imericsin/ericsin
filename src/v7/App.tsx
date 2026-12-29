@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import CommandPalette from '../components/CommandPalette'
 import { usePageContext } from '../hooks/usePageContext'
 import { useWorkIndex } from '../hooks/useWorkIndex'
 import Directory from './Directory'
+import Gradient from './Gradient'
+import { routeCommitted } from './ripple'
 import { sortFeatured } from './shared'
 import Home from './pages/Home'
 import Work from './pages/Work'
@@ -50,14 +52,16 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  useEffect(() => {
+  // Before paint, so the ripple reveals the new page already at its top.
+  useLayoutEffect(() => {
     if (navType !== 'POP') window.scrollTo(0, 0)
     if (TITLES[pathname]) document.title = TITLES[pathname]
+    routeCommitted()
   }, [pathname, navType])
 
   return (
     <>
-      <div className="backdrop" data-page={backdropFor(pathname)} aria-hidden />
+      <div className="backdrop" data-page={backdropFor(pathname)} aria-hidden><Gradient /></div>
       <Directory cards={cards} onChat={openChat} />
       <Routes>
         <Route path="/" element={<Home />} />

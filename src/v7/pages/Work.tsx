@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { Link, useNavigationType } from 'react-router-dom'
+import { useNavigationType } from 'react-router-dom'
 import type { WorkCard } from '../../hooks/useWorkIndex'
+import { RippleLink } from '../ripple'
 import { dates, EMAIL, Footer, Slash, Thumb } from '../shared'
 
 // Where the strip was left, so Back from a case study returns to that card.
@@ -43,13 +44,13 @@ export default function Work({ cards }: { cards: WorkCard[] }) {
       </header>
       <div className="strip enter enter--2" ref={strip} onScroll={e => { lastScroll = e.currentTarget.scrollLeft }}>
         {cards.map(card => (
-          <Link key={card.slug} to={`/work/${card.slug}`} className="card">
+          <RippleLink key={card.slug} to={`/work/${card.slug}`} className="card">
             <div className="card__media"><Thumb card={card} /></div>
             <h2 className="card__title">{card.headliner}</h2>
             <p className="card__meta">
               <span>{card.name}</span><Slash /><span>{dates(card.dateRange)}</span>
             </p>
-          </Link>
+          </RippleLink>
         ))}
       </div>
       <div className="edge-blur" aria-hidden><i /><i /><i /></div>

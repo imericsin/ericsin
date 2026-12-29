@@ -43,7 +43,7 @@ export function Footer() {
   )
 }
 
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Muted loop that only loads and plays while it is near the viewport. */
 export function LoopVideo({ src, poster, className }: { src: string; poster?: string; className?: string }) {

@@ -57,7 +57,7 @@ export default function Archives() {
   const step = (d: number) => setActive(i => (i === null ? i : Math.max(0, Math.min(items.length - 1, i + d))))
 
   return (
-    <main className="page archives">
+    <main className="page archives" data-loading={items.length ? undefined : ''}>
       <header className="grid enter">
         <h1 className="display at-main">Archives</h1>
         <p className="copy at-copy page-copy">20 years of ideas, snippets, and small projects that left a trail of my work.</p>
