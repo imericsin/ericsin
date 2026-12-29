@@ -1,5 +1,6 @@
 import PageFooter from '../components/PageFooter'
 import ExperienceCard from '../components/ExperienceCard'
+import { fog } from '../lib/transitions'
 import { delayAt } from '../lib/revealDelay'
 
 const logoRows = [
@@ -119,7 +120,7 @@ export default function About() {
         <section className="v65-about__section">
           <div className="v65-about__col-3col">
             <div className="v65-about__photo-wrap anim" style={{ animationDelay: '0.1s' }}>
-              <img src="/about/photo.jpg" alt="Eric Sin" className="v65-about__photo" />
+              <img ref={fog} src="/about/photo.jpg" alt="Eric Sin" className="v65-about__photo" />
             </div>
           </div>
           <div className="v65-about__spacer" />

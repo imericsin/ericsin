@@ -4,6 +4,7 @@ import PageFooter from '../components/PageFooter'
 import { CardTooltipContext } from '../App'
 import { useAutoplay } from '../hooks/useAutoplay'
 import { useColumns } from '../hooks/useColumns'
+import { fog } from '../lib/transitions'
 import { delayAt } from '../lib/revealDelay'
 
 interface ArchiveItem {
@@ -76,6 +77,7 @@ function ArchiveCard({ item, onClick, onEnter, onLeave, delay }: ArchiveCardProp
           Without them every card is zero-height on first paint, the grid
           collapses into the viewport, and loading="lazy" fetches everything. */}
       <div
+        ref={fog}
         className="archive-card__asset"
         style={item.width && item.height ? { aspectRatio: `${item.width} / ${item.height}` } : undefined}
       >

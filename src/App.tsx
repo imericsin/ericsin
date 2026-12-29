@@ -13,6 +13,7 @@ import CommandPalette from './components/CommandPalette'
 import { useWorkIndex } from './hooks/useWorkIndex'
 import { usePageContext } from './hooks/usePageContext'
 import { useScrollMemory } from './hooks/useScrollMemory'
+import { leave, PAGE_EXIT_MS, transitions } from './lib/transitions'
 import { PromptContext } from './lib/promptContext'
 
 // WorksPage (the old /work index) is kept in the codebase for possible
@@ -32,9 +33,6 @@ const TITLES: Record<string, string> = {
   '/about': 'About — Eric Sin',
   '/archives': 'Archives — Eric Sin',
 }
-
-/** How long the old page takes to fade out before the next one is shown. */
-const PAGE_EXIT_MS = 160
 
 const LERP = 0.1
 
@@ -111,6 +109,11 @@ export default function App() {
   const scroll = useScrollMemory()
   const [displayLocation, setDisplayLocation] = useState(location)
   const [fading, setFading] = useState(false)
+  const pageRef = useRef<HTMLDivElement>(null)
+  // Set while the page on screen is leaving; calling it brings the page back.
+  const unleave = useRef<(() => void) | null>(null)
+  // Shown by Back or Forward: the page was already introduced once.
+  const [returning, setReturning] = useState(false)
   const pendingTheme = useRef<Record<string, string> | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [tooltipVisible, setTooltipVisible] = useState(false)
@@ -199,6 +202,8 @@ export default function App() {
   useEffect(() => {
     if (location.pathname === displayLocation.pathname) {
       // Back pressed mid-fade: this page never left, so bring it straight back.
+      unleave.current?.()
+      unleave.current = null
       setFading(false)
       return
     }
@@ -208,9 +213,13 @@ export default function App() {
       setWorkTitle(null)
     }
 
+    // A second link pressed mid-exit changes where we land, not the exit.
+    unleave.current ??= leave(pageRef.current)
     setFading(true)
     timer.current = setTimeout(() => {
       applyTheme(pendingTheme.current)
+      unleave.current = null
+      setReturning(navigationType === 'POP')
       setDisplayLocation(location)
       setFading(false)
     }, PAGE_EXIT_MS)
@@ -242,7 +251,17 @@ export default function App() {
       <div className="app">
         <div
           key={displayLocation.pathname}
-          style={{ width: '100%', opacity: fading ? 0 : 1, transition: `opacity ${PAGE_EXIT_MS}ms var(--ease-out)` }}
+          ref={pageRef}
+          className="page-view"
+          data-enter={returning ? 'none' : 'full'}
+          style={{
+            width: '100%',
+            // With KEI, leave() takes the page away instead.
+            ...(transitions === 'standard' && {
+              opacity: fading ? 0 : 1,
+              transition: `opacity ${PAGE_EXIT_MS}ms var(--ease-out)`,
+            }),
+          }}
         >
           <Routes location={displayLocation}>
             <Route path="/" element={

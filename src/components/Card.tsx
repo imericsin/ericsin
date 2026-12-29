@@ -2,6 +2,7 @@ import type { CSSProperties, AnimationEvent, MouseEventHandler } from 'react'
 import { useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { CardTooltipContext } from '../App'
+import { fog } from '../lib/transitions'
 
 interface Props {
   title: string
@@ -36,7 +37,7 @@ export default function Card({ title, name, type, dateRange, thumb, cardType = '
       </div>
     </div>
   ) : thumbType === 'video' ? (
-    <div className={thumbClass}>
+    <div ref={fog} className={thumbClass}>
       <video
         src={thumb}
         poster={thumb.replace(/\.(mp4|webm|mov)$/i, '.jpg')}
@@ -44,7 +45,7 @@ export default function Card({ title, name, type, dateRange, thumb, cardType = '
       />
     </div>
   ) : (
-    <div className={thumbClass}>
+    <div ref={fog} className={thumbClass}>
       <img src={thumb} alt={title} loading="lazy" decoding="async" />
     </div>
   )
