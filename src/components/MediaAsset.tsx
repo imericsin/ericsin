@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
+import { useAutoplay } from '../hooks/useAutoplay'
 import type { AssetFile } from '../types/work'
 
 interface Props {
@@ -14,14 +15,17 @@ export default function MediaAsset({ asset, className, noClip, vtName }: Props) 
   // noClip marks the full-bleed hero, which is above the fold — it loads
   // eagerly. Every other block sits below the fold, so defer it.
   const isHero = !!noClip
+  const videoRef = useRef<HTMLVideoElement>(null)
+  useAutoplay(videoRef, !isHero)
 
   const media = asset.kind === 'Video' ? (
     <video
+      ref={videoRef}
       className={className}
       style={vtStyle}
       src={asset.src}
       poster={asset.fallback}
-      autoPlay
+      autoPlay={isHero}
       loop
       muted
       playsInline

@@ -25,6 +25,10 @@ archives manifest and only falls back to mtime for files not yet recorded.
 git config core.hooksPath .githooks
 ```
 
+**After adding, replacing or removing an archive image**, run `npm run thumbs` and
+commit `public/archives/thumbs`. The grid loads those 800px webps; the originals
+only load in the viewer. Without a thumb the grid falls back to the original.
+
 Verify sync without writing: `node scripts/sync-archive-dates.mjs --check`
 
 ## Case study assets
