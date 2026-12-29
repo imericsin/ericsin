@@ -1,5 +1,7 @@
 import { Children, cloneElement, Fragment, isValidElement, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import type { WorkCard } from '../hooks/useWorkIndex'
+import sizes from './media.json'
+import { reducedMotion } from './motion'
 
 export const EMAIL = 'hello@ericsin.com'
 
@@ -43,7 +45,11 @@ export function Footer() {
   )
 }
 
-export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+/** Width and height of a file, so its box is right before it loads. */
+export const sizeOf = (src: string) => {
+  const [width, height] = (sizes as Record<string, number[]>)[src] ?? []
+  return { width, height }
+}
 
 /** Muted loop that only loads and plays while it is near the viewport. */
 export function LoopVideo({ src, poster, className }: { src: string; poster?: string; className?: string }) {
@@ -58,18 +64,20 @@ export function LoopVideo({ src, poster, className }: { src: string; poster?: st
     io.observe(el)
     return () => io.disconnect()
   }, [src])
-  return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="metadata" />
+  return <video ref={ref} className={className} src={src} poster={poster} {...sizeOf(decodeURI(src))} muted loop playsInline preload="metadata" />
 }
 
+/** A video sits on a still of its first frame: whenever the browser has no
+    frame to show, the still does, never a blank box. */
 export function Thumb({ card }: { card: WorkCard }) {
-  return card.thumbType === 'video'
-    ? <LoopVideo src={card.thumb} />
-    : <img src={card.thumb} alt="" decoding="async" />
+  if (card.thumbType === 'image') return <img src={card.thumb} alt="" decoding="async" />
+  return (
+    <>
+      <img src={`/v7/posters/${encodeURIComponent(card.slug)}-thumb.webp`} alt="" />
+      <LoopVideo src={card.thumb} />
+    </>
+  )
 }
-
-let heldUntil = 0
-/** The closing menu covers a new page's first moments, so its text waits. */
-export const holdReveals = () => { heldUntil = performance.now() + 110 }
 
 /** Wraps each word for the mask; a no-break space holds two together. Links stay whole, to keep their underline. */
 function words(node: ReactNode): ReactNode {
@@ -83,18 +91,22 @@ function words(node: ReactNode): ReactNode {
   })
 }
 
-/** Text that rises out of a mask, line by line as it happens to be wrapped. */
-export function Reveal({ as: Tag, className, delay = 0, children }: {
-  as: 'h1' | 'p'; className?: string; delay?: number; children: ReactNode
+const STEP = 45 // ms between lines
+
+/** Text that rises out of a mask, line by line as it happens to be wrapped.
+    However many lines there are, the last starts within `spread` of the first. */
+export function Reveal({ as: Tag, className, delay = 0, spread = 120, children }: {
+  as: 'h1' | 'p'; className?: string; delay?: number; spread?: number; children: ReactNode
 }) {
   const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null)
   useLayoutEffect(() => {
-    const start = delay + Math.max(0, heldUntil - performance.now())
     let line = -1, top = -Infinity
-    ref.current?.querySelectorAll<HTMLElement>('.mask').forEach(w => {
-      if (w.offsetTop > top + 4) { line++; top = w.offsetTop }
-      w.style.setProperty('--at', `${Math.round(start + line * 55)}ms`)
+    const marks = [...ref.current!.querySelectorAll<HTMLElement>('.mask')].map(el => {
+      if (el.offsetTop > top + 4) { line++; top = el.offsetTop }
+      return { el, line }
     })
+    const step = Math.min(STEP, spread / Math.max(1, line))
+    marks.forEach(m => m.el.style.setProperty('--at', `${Math.round(delay + m.line * step)}ms`))
     // Set once, on arrival: re-wrapping later must not replay it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

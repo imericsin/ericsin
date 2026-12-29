@@ -37,12 +37,23 @@
   --three-cols: calc(3 * var(--col) - var(--gap));
   --main-x: calc(var(--margin) + 3 * var(--col));
 
+  /* Motion. Type reveals (--ease-out); images travel (--ease-drawer).
+     motion.ts reads these too, so change them here only. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 160ms;  /* a control answering the pointer */
+  --t-exit: 180ms;   /* anything leaving */
+  --t-swap: 240ms;   /* one state for another: accordion, crossfade, repeat visits */
+  --t-menu: 320ms;   /* the Directory arriving */
+  --t-travel: 420ms; /* an image arriving or moving */
+  --t-reveal: 440ms; /* a line of type */
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+html { background: var(--bg); overflow-x: clip; -webkit-text-size-adjust: 100%; }
+/* Laid out on the window, not on what a scrollbar leaves of it, so nothing
+   shifts between short and long pages or when a dialog locks scrolling. */
+main { width: 100vw; }
 body {
   font: 500 var(--body) / 1.4667 "PP Neue Montreal", "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
@@ -53,6 +64,10 @@ html:has(dialog[open]) { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 img, video { display: block; max-width: 100%; }
+/* Chromium skips painting whatever an opaque video covers, then sometimes has no
+   frame ready for the video either, which leaves a blank rectangle (it was the
+   white box under APMC). Just short of opaque, the still behind always paints. */
+main video { opacity: 0.999; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -65,7 +80,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: -0.035em;
 }
 h1.display { max-width: 11.7em; text-wrap: pretty; }
-.display span:not(.mask) { color: var(--ink-2); }
+.display span:not(.mask, .menu__line) { color: var(--ink-2); }
 .label { font-size: var(--body); font-weight: 600; line-height: inherit; letter-spacing: -0.015em; }
 .copy { color: var(--ink-80); }
 .muted { color: var(--ink-meta); }
@@ -98,6 +113,8 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
   height: 69.34vh;
   background: url("/v7/gradient.webp") 0 0 / 100% 100%;
   pointer-events: none;
+  /* Changing page moves along the one gradient */
+  transition: transform 700ms var(--ease-drawer);
 }
 /* Gradient.tsx draws the same artwork, moving, and takes over once it runs */
 :is(.backdrop, .menu__glow):not([data-live]) { mask: linear-gradient(transparent, #000 45%); }
@@ -119,14 +136,14 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
   line-height: 18px;
   letter-spacing: -0.015em;
   color: #000;
-  transition: transform 160ms var(--ease-out);
+  transition: transform var(--t-press) var(--ease-out);
 }
 .directory::after { content: ""; position: absolute; inset: -14px; }
-.directory img { transition: transform 200ms var(--ease-out); }
+.directory img { transition: transform var(--t-exit) var(--ease-out); }
 .directory:active { transform: scale(0.97); }
 .directory--close { position: relative; }
 .directory--close img { transform: rotate(45deg); }
-.menu[data-closing] .directory--close img { transform: none; }
+.menu:not([open]) .directory--close img { transform: none; }
 @starting-style { .menu[open] .directory--close img { transform: none; } }
 .bar .directory { top: var(--margin); }
 .logo { bottom: var(--foot); }
@@ -164,15 +181,21 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
   /* Right padding lets the last card come to rest clear of the edge blur */
   padding-inline: var(--main-x) 60px;
   overflow-x: auto;
+  overscroll-behavior-x: contain; /* running out of cards is not a swipe back */
+  scroll-padding-inline: var(--margin) 60px;
   scrollbar-width: none;
 }
+.strip[data-dragging] { cursor: grabbing; user-select: none; }
+.strip[data-dragging] .card { pointer-events: none; }
 .strip::-webkit-scrollbar { display: none; }
 /* Height term keeps the card, its caption and the footer inside one screen. */
 .card { flex: none; width: min(38.94vw, calc((100svh - 400px) * 1.573)); min-width: 300px; min-height: 0; aspect-ratio: 623 / 396; }
 .card:focus-visible { outline-offset: -2px; }
-/* Edges bowed by useSway.ts while the strip scrolls */
-.card__media { aspect-ratio: 623 / 396; overflow: hidden; border-radius: 4px; background: #ececec; }
-.card__media > * { width: 100%; height: 100%; object-fit: cover; transition: transform 250ms var(--ease-out); }
+/* One clip does the corners, the entrance wipe and the bowed edges from
+   useSway.ts, and it is always on, so nothing about the box is rebuilt when
+   scrolling starts. No backing colour: a video's still is its backing. */
+.card__media { position: relative; aspect-ratio: 623 / 396; clip-path: inset(0 round 4px); }
+.card__media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-swap) var(--ease-out); }
 .card__title { margin-top: 16px; font-size: inherit; font-weight: 600; line-height: 24px; color: #000; text-wrap: pretty; }
 .card__meta { display: flex; align-items: center; gap: 6px; line-height: 24px; color: var(--ink-meta); }
 .card__meta span:first-child { opacity: 0.8; }
@@ -200,6 +223,11 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
 }
 .study__blocks { grid-column: 4 / -1; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
 .media { width: 100%; height: auto; border-radius: 4px; }
+.hero { position: relative; z-index: 1; clip-path: inset(0 round 4px); transform-origin: center; }
+.hero .media { position: relative; border-radius: 0; }
+.hero__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__thumb { position: absolute; inset: 0; margin: auto; }
+.hero__thumb > * { width: 100%; height: 100%; object-fit: cover; }
 .study__text { display: grid; grid-template-columns: var(--three-cols) 1fr; gap: var(--gap); padding-block: calc(var(--section) * 0.5); }
 .study__text .prose { grid-column: 2; max-width: 34em; }
 .study__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
@@ -207,7 +235,7 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
 .study__caption { max-width: 30em; }
 .study__caption .label { margin-bottom: 4px; }
 .next { margin-top: var(--section); padding-top: var(--margin); align-items: baseline; }
-.next .display { color: var(--ink-2); transition: color 200ms ease; }
+.next .display { color: var(--ink-2); transition: color var(--t-press) ease; }
 .page > .footer { padding-top: var(--section); }
 
 /* ── Archives ── */
@@ -217,7 +245,7 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
 .year__cols > div { display: flex; flex-direction: column; gap: var(--gap); }
 .tile { display: block; width: 100%; }
 .tile__media { display: block; overflow: hidden; border-radius: 4px; background: #ececec; }
-.tile__media > * { width: 100%; height: auto; transition: transform 250ms var(--ease-out); }
+.tile__media > * { width: 100%; height: auto; transition: transform var(--t-swap) var(--ease-out); }
 .tile__name { display: block; margin-top: 8px; color: var(--ink-meta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ── About ── */
@@ -232,9 +260,9 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
   width: 100%;
   padding-block: 14px;
 }
-.job__row img { transition: transform 250ms var(--ease-out); }
+.job__row img { transition: transform var(--t-swap) var(--ease-out); }
 .job[data-open="true"] .job__row img { transform: rotate(45deg); }
-.job__more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 250ms var(--ease-out), visibility 250ms; }
+.job__more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--t-swap) var(--ease-out), visibility var(--t-swap); }
 .job__more > div { overflow: hidden; }
 .job__more .prose { max-width: 34em; margin-left: calc(3 * var(--col)); padding-block: 4px 28px; }
 .job[data-open="true"] .job__more { grid-template-rows: 1fr; visibility: visible; }
@@ -262,8 +290,19 @@ dialog::backdrop { background: none; }
   color: var(--ink);
   /* Black past the screen edge, so the closing blur has no pale rim */
   box-shadow: 0 0 0 40px var(--bg);
+  /* Closed: a blur and fade, still on screen but no longer in the way */
+  z-index: 20;
+  opacity: 0;
+  filter: blur(8px);
+  pointer-events: none;
+  transition: opacity var(--t-exit) var(--ease-out), filter var(--t-exit) var(--ease-out), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete;
 }
-.menu__sheet { height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); }
+.menu[open] { opacity: 1; filter: none; pointer-events: auto; }
+/* Closed before the wipe had finished: it retracts instead (Directory.tsx) */
+.menu[data-retract] { opacity: 1; filter: none; box-shadow: none; }
+@starting-style { .menu[open] { opacity: 1; filter: none; } }
+dialog[data-instant] { transition: none; }
+.menu__sheet { height: 100%; clip-path: inset(0); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); }
 .menu__glow {
   position: fixed;
   z-index: 0;
@@ -286,14 +325,17 @@ dialog::backdrop { background: none; }
 .menu__pages a { color: var(--ink-2); transition: color 150ms ease; }
 .menu__pages a[aria-current] { color: var(--ink); }
 .menu__work { grid-column: 7 / -1; padding-top: 9px; display: flex; flex-direction: column; }
-.menu__work a { display: flex; justify-content: space-between; gap: 16px; padding-block: 5px; transition: color 150ms ease; }
+.menu__work .menu__line { display: flex; justify-content: space-between; gap: 16px; }
+.menu__work a { padding-block: 5px; transition: color 150ms ease; }
 .menu__contact { grid-column: 4 / 7; grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; line-height: 24px; color: var(--ink-80); }
 .menu__socials { grid-column: 7 / -1; grid-row: 2; align-self: end; }
 
-/* Opening: black wipes down from the top edge and every line of text rises
-   out of its own mask. Closing is a blur and fade, in Directory.tsx. */
-.menu[open] .menu__sheet { animation: wipe 420ms var(--ease-drawer) backwards; }
-.menu[open] :is(.menu__pages a, .menu__work a, .menu__contact > *, .menu__socials) { animation: mask 480ms var(--ease-out) var(--at, 260ms) backwards; }
+/* Opening: black wipes down from the top edge and every line of text rises out
+   of its own mask, all inside 450ms. The links themselves never move, only the
+   words in them, so they can be pressed from the first frame. These run when
+   the dialog appears, not on [open], so reopening mid-exit does not replay. */
+.menu__sheet { animation: wipe var(--t-menu) var(--ease-drawer) backwards; }
+.menu__line { display: block; animation: mask var(--t-menu) var(--ease-out) var(--at, 120ms) backwards; }
 
 /* ── Archive viewer ── */
 .viewer {
@@ -302,9 +344,9 @@ dialog::backdrop { background: none; }
   background: rgb(250 250 250 / 0.96);
   backdrop-filter: blur(24px);
   opacity: 0;
-  transition: opacity 180ms var(--ease-out), overlay 180ms allow-discrete, display 180ms allow-discrete;
+  transition: opacity var(--t-exit) var(--ease-out), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete;
 }
-.viewer[open] { opacity: 1; transition-duration: 220ms; }
+.viewer[open] { opacity: 1; transition-duration: var(--t-swap); }
 @starting-style { .viewer[open] { opacity: 0; } }
 .viewer__inner { display: flex; flex-direction: column; gap: 20px; height: 100%; padding: var(--margin) var(--margin) var(--foot); }
 .viewer__bar { display: flex; justify-content: space-between; gap: 24px; font-weight: 600; }
@@ -312,14 +354,19 @@ dialog::backdrop { background: none; }
 .viewer__bar .muted { font-weight: 500; }
 .viewer__bar button:disabled { opacity: 0.3; cursor: default; }
 .viewer__stage { flex: 1; min-height: 0; display: grid; place-items: center; }
-.viewer__stage > * { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 4px; }
+.viewer__stage > * { grid-area: 1 / 1; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 4px; }
+.viewer__stage > [data-waiting] { visibility: hidden; }
 
-/* ── Entrance, once per page: text rises out of a mask, images wipe down ── */
-.mask { display: inline-block; animation: mask 560ms var(--ease-out) var(--at, 0ms) backwards; }
+/* ── Entrance: text rises out of a mask, images wipe down ──
+   [data-enter] on main (motion.ts): "full" on a first visit, "brief" on later
+   ones, "none" on back/forward and under the Directory's own exit. */
+.mask { display: inline-block; animation: mask var(--t-reveal) var(--ease-out) var(--at, 0ms) backwards; }
 p.mask { display: flex; }
-.wipe { animation: wipe 560ms var(--ease-drawer) var(--at, 100ms) backwards; }
-.enter { animation: rise 240ms var(--ease-out) backwards; }
-.enter--2 { animation-delay: 120ms; }
+:where(.wipe) { clip-path: inset(0); }
+.wipe { animation: wipe var(--t-travel) var(--ease-drawer) var(--at, 100ms) backwards; }
+.enter { animation: rise var(--t-swap) var(--ease-out) 80ms backwards; }
+[data-enter="brief"] :is(.mask, .wipe, .enter) { animation-duration: var(--t-swap); animation-delay: 0ms; }
+[data-enter="none"] :is(.mask, .wipe, .enter) { animation: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 /* Both move at one rate, so the mask's lower edge stays put while the text
    passes it. The extra 20% leaves room for descenders. */
@@ -327,7 +374,8 @@ p.mask { display: flex; }
   from { transform: translateY(120%); clip-path: inset(-20% -10% 100%); }
   to { transform: none; clip-path: inset(-20% -10% -20%); }
 }
-@keyframes wipe { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+/* Ends on the element's own clip-path, so rounded corners stay rounded */
+@keyframes wipe { from { clip-path: inset(0 0 100%); } }
 @keyframes fade { from { opacity: 0; } }
 
 @media (hover: hover) and (pointer: fine) {
@@ -408,13 +456,12 @@ p.mask { display: flex; }
   .menu__inner > * { grid-row: auto !important; }
 }
 
+/* Nothing moves; things fade, so it is still clear that something changed. */
 @media (prefers-reduced-motion: reduce) {
-  .enter, .mask, .wipe, .menu[open] :is(.menu__pages a, .menu__work a, .menu__contact > *, .menu__socials) { animation-name: fade; animation-delay: 0ms; }
-  .menu[open] .menu__sheet { animation: none; }
-  .menu { opacity: 0; transition: opacity 180ms var(--ease-out), overlay 180ms allow-discrete, display 180ms allow-discrete; }
-  .menu[open] { opacity: 1; transition-duration: 220ms; }
+  .enter, .mask, .wipe { animation-name: fade; animation-delay: 0ms; animation-duration: var(--t-swap); }
+  .menu__line, .menu__sheet { animation: none; }
+  .menu, .menu[open] { filter: none; }
   @starting-style { .menu[open] { opacity: 0; } }
-  .directory, .directory img, .job__row img, .card__media > *, .tile__media > * { transition: none; }
+  .backdrop, .directory, .directory img, .job__row img, .card__media > *, .tile__media > *, .job__more { transition: none; }
   .card:hover .card__media > *, .tile:hover .tile__media > *, .directory:active { transform: none; }
-  .job__more { transition: none; }
 }

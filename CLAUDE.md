@@ -58,13 +58,27 @@ Both read the same content: `public/work`, `public/archives`,
 - `public/v7/gradient.webp` is one wide gradient; each route shows a different
   slice of it (`.backdrop[data-page]`).
 - Fonts are PP Neue Montreal Medium (500) and SemiBold (600), Latin subset.
-- Motion: text rises out of masks (`Reveal`, `.mask`), images wipe down (`.wipe`), on
-  page load and when the menu opens (black wipes down from the top). The menu closes
-  with a 200ms blur and fade. A colour ripple was tried and dropped. ⌘K is instant.
+- Motion language: type reveals, images travel, navigation reveals and conceals, the grid
+  never moves. Durations and curves are the `--t-*` and `--ease-*` tokens in `v7.css`;
+  `motion.ts` reads them for anything animated from script. Don't hard-code new ones.
+  ⌘K is instant. A colour ripple and a leaning card strip were tried and dropped.
+- `useEntrance` (on each `main` as `data-enter`): full intro on first visit, brief on
+  repeat visits, none on back/forward or when returning to Work from a case study.
+- Internal links use `Go`, not `Link`: it fetches the next page's data and hero still first
+  (300ms at most), so pages never open empty. The last link pressed wins.
+- The Directory closes when the new page has committed, not on click. The dialog really
+  closes at once and its exit is CSS transitions, so the page is usable underneath and the
+  menu can be reopened mid-fade. Closed mid-wipe, it retracts instead.
+- Case study heroes: the clicked thumbnail travels into place and dissolves (`Hero`).
+- Media sizes and stills come from `npm run media` (needs ffmpeg; output is committed).
+  **Run it after adding or replacing case study assets or archive videos.** Without it
+  they still load, but shift the layout and have no still.
+- `main video` is 0.999 opaque on purpose; see the comment in `v7.css` before touching it.
 - `Gradient.tsx` animates `gradient.webp` in a small canvas; the image is the
   fallback. It follows the cursor and surges on scroll. Its top must always fade to
   zero, or a hard line shows across the page. The menu is dark by overriding the colour tokens on `.menu`, so use
   tokens, not hex values, for anything placed in it.
 - Work strip: card images sit on the window's vertical centre line (`.work` grid).
-  `useSway.ts` bows the image edges inward a few px with scroll speed (keep it
-  barely visible) and maps the wheel.
+  `useStrip.ts` is input (mouse wheel, mouse drag, arrow keys; trackpad and touch momentum
+  are left native, nothing snaps). `useSway.ts` only bows the image edges inward a few px
+  with scroll speed; keep it barely visible.

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { reducedMotion } from './shared'
+import { reducedMotion, stage } from './motion'
 
 // The canvas is the full window height; the artwork fills the lowest 69.34% of
 // it, as in the design. The room above is for the glow to climb into.
@@ -69,6 +69,7 @@ export default function Gradient() {
     const uT = u('t'), uAmount = u('amount'), uCursor = u('cursor'), uDrag = u('drag'), uNear = u('near'), uSurge = u('surge')
     gl.uniform2f(u('size'), canvas.width, canvas.height)
 
+    const behind = canvas.parentElement!.classList.contains('backdrop')
     let frame = 0, last = 0, t = 0, ready = false, visible = false
 
     // Where the cursor is, and where the light has got to: it follows with a lag,
@@ -78,6 +79,7 @@ export default function Gradient() {
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick)
+      if (behind && stage.covered) return // the open Directory hides it
       const dt = now - last
       const awake = now - touched < 2500
       if (dt < (awake ? 12 : 32)) return // 30fps is plenty for the slow drift
