@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { matchPath, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import CommandPalette from '../components/CommandPalette'
 import { usePageContext } from '../hooks/usePageContext'
@@ -51,12 +51,11 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
-  const chat = useCallback(() => { setMode('chat'); setPalette(true) }, [])
 
   // The left side sits outside main, so page changes only dissolve the work.
   return (
     <>
-      <Directory cards={cards} onChat={chat} pages={PAGES} glow={false} />
+      <Directory cards={cards} pages={PAGES} glow={false} />
       <aside className="side">
         <div className="side__copy" key={slug}>{slug ? study && <Overview study={study} /> : <Bio />}</div>
         <Index cards={cards} active={active} />

@@ -15,7 +15,7 @@ export const PAGES = [
 
 interface Props {
   cards: WorkCard[]
-  onChat: () => void
+  onChat?: () => void
   pages?: typeof PAGES
   glow?: boolean
 }
@@ -123,7 +123,7 @@ export default function Directory({ cards, onChat, pages = PAGES, glow = true }:
               ))}
             </nav>
             <div className="menu__contact">
-              <button type="button" onClick={() => { closeNow(); onChat() }}><span className="menu__line">Ask Eric</span></button>
+              {onChat && <button type="button" onClick={() => { closeNow(); onChat() }}><span className="menu__line">Ask Eric</span></button>}
               <a href={`mailto:${EMAIL}`}><span className="menu__line">{EMAIL}</span></a>
             </div>
             <div className="menu__socials"><div className="menu__line"><Socials /></div></div>
