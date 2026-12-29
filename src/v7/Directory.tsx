@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import type { WorkCard } from '../hooks/useWorkIndex'
 import Gradient from './Gradient'
-import { wave } from './ripple'
+import { openMotion, Trial, useTrialKeys, type Kind } from './menuMotion'
 import { dates, EMAIL, reducedMotion, Socials } from './shared'
 
 const PAGES = [
@@ -22,17 +22,16 @@ const Logo = () => <img src="/v7/logo.svg" width={68} height={16} alt="" />
 export default function Directory({ cards, onChat }: Props) {
   const { pathname } = useLocation()
   const dialog = useRef<HTMLDialogElement>(null)
-  const sheet = useRef<HTMLDivElement>(null)
-  const button = useRef<HTMLButtonElement>(null)
+  const [kind, setKind] = useState<Kind>('Focus')
   const fade = useRef<{ animation: Animation; closing: boolean } | null>(null)
 
-  /** Black spreads out from the plus. */
-  function open() {
-    dialog.current!.showModal()
-    if (reducedMotion()) return
-    const b = button.current!.getBoundingClientRect()
-    wave(sheet.current!, dialog.current!, { x: b.right - 6, y: b.top + b.height / 2 }, 350)
+  function open(next = kind) {
+    if (!dialog.current!.open) dialog.current!.showModal()
+    reset()
+    setKind(next)
+    if (!reducedMotion()) openMotion(next, dialog.current!)
   }
+  useTrialKeys(open)
 
   /** Blurs and fades away, over the new page if a link was pressed. */
   function close() {
@@ -69,10 +68,11 @@ export default function Directory({ cards, onChat }: Props) {
   return (
     <>
       <header className="bar">
-        <button ref={button} type="button" className="directory" aria-haspopup="dialog" onClick={open}>
+        <button type="button" className="directory" aria-haspopup="dialog" onClick={() => open()}>
           Directory <img src="/v7/plus.svg" width={12} height={12} alt="" />
         </button>
         <Link to="/" className="logo" aria-label="Eric Sin, home"><Logo /></Link>
+        <Trial kind={kind} onPick={open} />
       </header>
 
       <dialog
@@ -82,7 +82,7 @@ export default function Directory({ cards, onChat }: Props) {
         onClose={reset}
         onCancel={e => { e.preventDefault(); close() }}
       >
-        <div className="menu__sheet" ref={sheet}>
+        <div className="menu__sheet">
           <div className="menu__glow" aria-hidden><Gradient /></div>
           <div className="grid menu__inner">
             <button type="button" className="directory directory--close" onClick={() => (fade.current?.closing ? turn(false) : close())}>
@@ -112,6 +112,7 @@ export default function Directory({ cards, onChat }: Props) {
           </div>
           <Link to="/" className="logo" aria-label="Eric Sin, home" onClick={close}><Logo /></Link>
         </div>
+        <Trial kind={kind} onPick={open} />
       </dialog>
     </>
   )

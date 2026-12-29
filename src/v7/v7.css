@@ -283,6 +283,12 @@ dialog::backdrop { background: none; }
 .menu__contact { grid-column: 4 / 7; grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; line-height: 24px; color: var(--ink-80); }
 .menu__socials { grid-column: 7 / -1; grid-row: 2; align-self: end; }
 
+/* ── Trial switcher (temporary, see menuMotion.tsx) ── */
+.bar .trial, .menu .trial { position: fixed; z-index: 2; left: auto; right: 16px; bottom: 16px; }
+.trial { display: flex; padding: 3px; border-radius: 99px; background: #121212; color: #8a8a8a; font-size: 13px; line-height: 20px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18); }
+.trial button { padding: 4px 11px; border-radius: 99px; }
+.trial [aria-pressed="true"] { background: #fafafa; color: #121212; }
+
 /* ── Ripple ── */
 .ripple { position: fixed; z-index: 100; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 

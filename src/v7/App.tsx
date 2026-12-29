@@ -5,7 +5,6 @@ import { usePageContext } from '../hooks/usePageContext'
 import { useWorkIndex } from '../hooks/useWorkIndex'
 import Directory from './Directory'
 import Gradient from './Gradient'
-import { warmUp } from './ripple'
 import { sortFeatured } from './shared'
 import Home from './pages/Home'
 import Work from './pages/Work'
@@ -50,11 +49,6 @@ export default function App() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
-
-  useEffect(() => {
-    const id = setTimeout(warmUp, 600)
-    return () => clearTimeout(id)
   }, [])
 
   // Before paint, so a new page is never seen at the old scroll position.
