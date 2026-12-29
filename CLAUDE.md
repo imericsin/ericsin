@@ -106,5 +106,7 @@ versions after changing any of those.
 - Below 1024px it is one column, and the list lives in the Directory.
 - About and Archives use the same frame as a project page: label row, left copy, one lead on the
   right. Archives is equal squares, two to a row on the halves of Home's image pairs, each piece
-  whole inside. `public/v7/portrait.webp` is cut from `public/about/photo-mobile.jpg`.
+  whole inside. `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`.
 - The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.
+- The left copy starts on Directory's baseline and YT / LI / TH / IG sit on the logo's (Eric's pick). The
+  email is only on About and in the menu.

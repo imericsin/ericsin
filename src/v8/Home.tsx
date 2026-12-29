@@ -4,7 +4,7 @@ import { heroStill } from '../v7/content'
 import Go from '../v7/Go'
 import { fog, useEntrance } from '../v7/motion'
 import { LoopVideo, sizeOf } from '../v7/shared'
-import { Bio } from './Copy'
+import { Bio, Links } from './Copy'
 import Head from './Head'
 import { pair } from './projects'
 import { useStudy } from './useStudy'
@@ -60,7 +60,7 @@ export default function Home({ cards, onActive }: { cards: WorkCard[]; onActive:
   return (
     <main className="feed" data-enter={entrance}>
       <h1 className="sr-only">Eric Sin, selected work</h1>
-      <div className="stacked-copy"><Bio /></div>
+      <div className="stacked-copy"><Bio /><Links /></div>
       {cards.map((card, i) => <Project key={card.slug} card={card} n={i} />)}
     </main>
   )

@@ -30,16 +30,22 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 
 /* ── The left side: fixed ── */
 /* The logo is set like a word, on a line of text the same height as its neighbours',
-   so it shares their baseline. Its S dips 0.34px below the other letters. */
+   so it shares their baseline. Its S dips 0.3px below the other letters. */
 .logo { display: block; line-height: 1.286; white-space: nowrap; }
-.logo img { display: inline; margin-top: -0.6em; vertical-align: -0.34px; }
+.logo img { display: inline; width: auto; height: 14px; margin-top: -0.6em; vertical-align: -0.3px; }
 .bar { z-index: 11; }
 .directory { gap: 7px; font-weight: 500; letter-spacing: inherit; }
 .directory img { width: 8px; height: 8px; }
 .bar .directory { left: var(--margin); top: var(--margin); }
 .side { position: fixed; z-index: 5; inset: 0 auto 0 0; width: var(--x); pointer-events: none; }
 .side > * { pointer-events: auto; }
-.side__copy { position: absolute; left: var(--two); right: calc(var(--gap) * 2); top: calc(var(--margin) + 4.7em); animation: fade var(--t-swap) ease; }
+/* The copy starts on Directory's baseline; the links sit on the logo's. */
+.side__copy { position: absolute; left: var(--two); right: calc(var(--gap) * 2); top: calc(var(--margin) - 0.072em); animation: fade var(--t-swap) ease; }
+.bio { max-width: 15.5em; padding-top: 0.072em; line-height: 1.286; text-wrap: balance; }
+.side .links { position: absolute; left: var(--two); bottom: var(--foot); line-height: 1.286; }
+.links, .links a { color: var(--ink-2); }
+.links a { position: relative; transition: color var(--t-press) ease; }
+.links a::after { content: ""; position: absolute; inset: -10px -4px; } /* easier to hit */
 .side__contact { margin-top: 1.4em; color: var(--ink-2); }
 .socials { gap: 0; line-height: inherit; color: inherit; }
 .socials .slash { display: none; }
@@ -120,7 +126,7 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
 .menu__socials { left: var(--x); bottom: var(--foot); }
 
 @media (hover: hover) and (pointer: fine) {
-  .index a:hover, .side__contact a:hover, .study__next:hover > :first-child { color: var(--ink); }
+  .index a:hover, .side__contact a:hover, .links a:hover, .study__next:hover > :first-child { color: var(--ink); }
   .job__row:hover .copy { color: var(--ink); }
 }
 
@@ -129,9 +135,9 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
   .index a { padding-block: 0.08em; }
   .side .index { bottom: calc(var(--foot) + 3em); }
 }
-/* Shorter or narrower still: the copy moves under Directory, where it can be wider */
+/* Shorter or narrower still: a project's copy moves under Directory, where it can be wider */
 @media (min-width: 1024px) and (max-height: 720px), (min-width: 1024px) and (max-width: 1279px) {
-  .side__copy { left: var(--margin); max-width: 32em; }
+  .side__copy[data-long] { left: var(--margin); top: calc(var(--margin) + 4em); max-width: 32em; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .index a { grid-template-columns: 3.1em 1fr auto; }
@@ -148,6 +154,8 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
   .side { display: none; }
   main { padding-top: var(--bar); }
   .stacked-copy { display: block; max-width: 34em; padding-block: 12px 28px; }
+  .bio { max-width: none; padding: 0; line-height: inherit; text-wrap: wrap; }
+  .stacked-copy .links { margin-top: 1.2em; }
   .study > .stacked-copy { padding-top: 0; }
   .feed { gap: 0; }
   .piece { padding-bottom: calc(var(--space) - 20px); }

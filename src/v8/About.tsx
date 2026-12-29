@@ -1,7 +1,7 @@
 import { companies, logoRows } from '../lib/aboutData'
 import { fog, useEntrance } from '../v7/motion'
 import { Job, SKILLS } from '../v7/pages/About'
-import { AboutCopy } from './Copy'
+import { AboutCopy, Links } from './Copy'
 
 /** The project page's frame, with Eric in it: the portrait leads, then the
     writing, then one plain list of facts. */
@@ -13,8 +13,8 @@ export default function About() {
         <div><h1 className="label">Eric Sin</h1><p className="quiet">Designer &amp; creator</p></div>
         <div className="head__role"><p>{companies[0].role.split(',')[0]}</p><p className="quiet">{companies[0].name}</p></div>
       </header>
-      <div className="stacked-copy"><AboutCopy /></div>
-      <div className="portrait" ref={fog} data-fog=""><img src="/v7/portrait.webp" width={1500} height={1661} alt="Eric Sin in profile" /></div>
+      <div className="stacked-copy"><AboutCopy /><Links /></div>
+      <div className="portrait" ref={fog} data-fog=""><img src="/v7/portrait-full.webp" width={1500} height={1661} alt="Eric Sin in profile" /></div>
 
       <section className="study__text">
         <h2 className="label">Approach</h2>

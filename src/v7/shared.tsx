@@ -5,7 +5,7 @@ import { reducedMotion } from './motion'
 
 export const EMAIL = 'hello@ericsin.com'
 
-const SOCIALS = [
+export const SOCIALS = [
   { label: 'YouTube', href: 'https://www.youtube.com/@ericysin' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/quickfox' },
   { label: 'Threads', href: 'https://www.threads.com/@imericsin' },

@@ -9,7 +9,7 @@ import { stay } from '../v7/Go'
 import { closeNow, useScrollMemory } from '../v7/motion'
 import About from './About'
 import Archives from './Archives'
-import { AboutCopy, ArchivesCopy, Bio, Overview } from './Copy'
+import { AboutCopy, ArchivesCopy, Bio, Links, Overview } from './Copy'
 import Home from './Home'
 import Index from './Index'
 import { ordered } from './projects'
@@ -57,10 +57,11 @@ export default function App() {
     <>
       <Directory cards={cards} pages={PAGES} glow={false} />
       <aside className="side">
-        <div className="side__copy" key={pathname}>
+        <div className="side__copy" key={pathname} data-long={slug && ''}>
           {slug ? study && <Overview study={study} /> : pathname === '/about' ? <AboutCopy /> : pathname === '/archives' ? <ArchivesCopy /> : <Bio />}
         </div>
         <Index cards={cards} active={active} />
+        <Links />
       </aside>
       <Routes>
         <Route path="/" element={<Home cards={cards} onActive={setScrolled} />} />
