@@ -152,12 +152,13 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
 /* ── Work ── */
 /* Equal rows above and below hold the card images on the window's centre line,
    as in the 1600 × 900 frame. Captions hang below it, into the footer's row. */
-.work { --caption: 64px; display: grid; grid-template: 1fr auto 1fr / minmax(0, 1fr); min-height: 100svh; }
+.work { --caption: 96px; display: grid; grid-template: 1fr auto 1fr / minmax(0, 1fr); min-height: 100svh; }
 .work > header { align-self: start; padding-block: var(--margin) 32px; }
-.work > .footer { align-self: end; padding-top: calc(var(--caption) + 32px); }
+.work > .footer { align-self: end; padding-top: calc(var(--caption) + 8px); }
 .strip {
   display: flex;
   gap: 34px;
+  padding-bottom: var(--caption);
   margin-bottom: calc(-1 * var(--caption));
   /* Right padding lets the last card come to rest clear of the edge blur */
   padding-inline: var(--main-x) 60px;
@@ -166,7 +167,7 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
 }
 .strip::-webkit-scrollbar { display: none; }
 /* Height term keeps the card, its caption and the footer inside one screen. */
-.card { flex: none; width: min(38.94vw, calc((100svh - 400px) * 1.573)); min-width: 300px; }
+.card { flex: none; width: min(38.94vw, calc((100svh - 400px) * 1.573)); min-width: 300px; min-height: 0; aspect-ratio: 623 / 396; }
 .card:focus-visible { outline-offset: -2px; }
 /* Swayed by useSway.ts while the strip scrolls */
 .card__media { transform-origin: 50% 0; aspect-ratio: 623 / 396; overflow: hidden; border-radius: 4px; background: #ececec; }
@@ -379,8 +380,8 @@ p.mask { display: flex; }
   .home__portrait { width: min(60%, 260px); }
   .home__copy { gap: 32px; }
 
-  .strip { flex-direction: column; gap: 36px; margin-block: 48px 72px; padding-inline: var(--margin); overflow: visible; }
-  .card { width: 100%; min-width: 0; }
+  .strip { flex-direction: column; gap: 36px; margin-block: 48px 72px; padding: 0 var(--margin); overflow: visible; }
+  .card { width: 100%; min-width: 0; aspect-ratio: auto; }
   .card__title { margin-top: 12px; }
   .edge-blur { display: none; }
 
