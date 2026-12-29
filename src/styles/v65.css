@@ -913,7 +913,7 @@ html.v65 [cmdk-dialog] {
 html.v65 [cmdk-overlay][data-state="closed"] { animation: cmdk-fade-out 140ms var(--ease-out) forwards; }
 html.v65 [cmdk-dialog][data-state="closed"] { animation: cmdk-pop-out 140ms var(--ease-out) forwards; }
 /* Opened or closed with the keyboard shortcut: no animation at all. */
-html.v65 :is([cmdk-overlay], [cmdk-dialog]).cmdk-instant { animation: none; }
+html.v65 :is([cmdk-overlay], [cmdk-dialog]).cmdk-instant { animation: none !important; }
 @keyframes cmdk-fade-in { from { opacity: 0; } }
 @keyframes cmdk-fade-out { to { opacity: 0; } }
 @keyframes cmdk-pop-in { from { opacity: 0; transform: scale(0.97); } }
