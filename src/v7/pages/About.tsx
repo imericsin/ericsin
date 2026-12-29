@@ -44,7 +44,7 @@ export default function About() {
         <img className="about__photo" ref={fog} data-fog="" src="/about/photo.jpg" width={730} height={730} alt="Eric Sin" />
         <div className="at-copy copy prose">
           <Reveal as="p" delay={160}>I’ve been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</Reveal>
-          <Reveal as="p" delay={240}>My philosophy for design has always the same no matter the medium or discipline—problem solving at its core with uncompromising craft. This is the way I’ve been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I’ve gone.</Reveal>
+          <Reveal as="p" delay={240}>My philosophy for design has always been the same no matter the medium or discipline—problem solving at its core with uncompromising craft. This is the way I’ve been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I’ve gone.</Reveal>
         </div>
       </section>
 
