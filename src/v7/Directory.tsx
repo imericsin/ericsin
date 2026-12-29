@@ -37,7 +37,7 @@ export default function Directory({ cards, onChat }: Props) {
     current.current?.wave.animation.cancel()
     if (!el.open) el.showModal()
     el.toggleAttribute('data-closing', closing)
-    const w = wave({ el: sheet.current!, host: el }, at, from, closing ? 0 : reach(at), closing ? 650 : 900)
+    const w = wave({ el: sheet.current!, host: el }, at, from, closing ? 0 : reach(at), closing ? 200 : 240)
     current.current = { wave: w, closing }
     w.animation.onfinish = () => {
       if (closing) return el.close()

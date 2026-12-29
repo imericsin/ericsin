@@ -61,7 +61,7 @@ Both read the same content: `public/work`, `public/archives`,
 - Ripple (`src/v7/ripple.tsx`): `wave()` animates a clip-path circle with a WebGL
   colour band on its edge. The menu uses it on `.menu__sheet`; page changes use it
   on the view transition's new snapshot. Use `RippleLink` for internal links.
-  Back/forward and ⌘K stay instant; reduced motion gets a fade or nothing.
+  Eric wants it under 250ms. Back/forward and ⌘K stay instant; reduced motion gets a fade or nothing.
 - `Gradient.tsx` animates `gradient.webp` in a small canvas; the image is the
   fallback. The menu is dark by overriding the colour tokens on `.menu`, so use
   tokens, not hex values, for anything placed in it.

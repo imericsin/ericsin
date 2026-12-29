@@ -8,7 +8,8 @@ import { reducedMotion } from './shared'
    rides on its edge, so the cut between black and white is never seen. */
 
 // easeInOutSine: the front has to cross the whole screen at a readable pace.
-// A stronger curve covers it in the first 150ms and the colour is never seen.
+// A stronger curve covers it in a frame or two and the colour is never seen.
+// Eric's limit for the whole wave is 250ms.
 const EASE = 'cubic-bezier(0.37, 0, 0.63, 1)'
 const BAND = 300 // widest the colour gets, px
 
@@ -154,12 +155,12 @@ async function ripplePage(navigate: () => void, at: Point) {
     navigate()
     await Promise.race([committed, wait(1000)])
     // A page that fetches its content gets a moment, so the wave has something to reveal.
-    for (let i = 0; i < 15 && document.querySelector('main[data-loading]'); i++) await wait(16)
+    for (let i = 0; i < 5 && document.querySelector('main[data-loading]'); i++) await wait(16)
     mount(document.body)
   })
   try {
     await vt.ready
-    wave({ el: root, pseudoElement: '::view-transition-new(root)', host: document.body }, at, 0, reach(at), 1000)
+    wave({ el: root, pseudoElement: '::view-transition-new(root)', host: document.body }, at, 0, reach(at), 240)
   } catch { /* skipped, e.g. a background tab: the page has still changed */ }
 }
 

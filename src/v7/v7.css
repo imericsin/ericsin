@@ -122,7 +122,7 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
   transition: transform 160ms var(--ease-out);
 }
 .directory::after { content: ""; position: absolute; inset: -14px; }
-.directory img { transition: transform 250ms var(--ease-out); }
+.directory img { transition: transform 200ms var(--ease-out); }
 .directory:active { transform: scale(0.97); }
 .directory--close { position: relative; }
 .directory--close img { transform: rotate(45deg); }
@@ -281,6 +281,8 @@ dialog::backdrop { background: none; }
 ::view-transition-new(root) { clip-path: circle(0 at 0 0); }
 /* The wave is the entrance; content does not also rise */
 [data-ripple] .enter { animation: none; }
+/* The new slice of gradient arrives with the page instead of sliding on after it */
+[data-ripple] .backdrop { transition: none; }
 
 .menu__inner { position: relative; min-height: 100%; grid-template-rows: 1fr auto; row-gap: 48px; padding-block: var(--margin) var(--foot); }
 .menu__inner > .directory { grid-column: 1 / 4; justify-self: start; align-self: start; }
