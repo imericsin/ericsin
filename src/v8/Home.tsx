@@ -9,7 +9,11 @@ import Head from './Head'
 import { pair } from './projects'
 import { useStudy } from './useStudy'
 
-/** One project: its labels, the image its page opens with, and two more. */
+/** Two smaller images under each big one. Eric is trying Home without them;
+    true brings them back. */
+const PAIRS = false
+
+/** One project: its labels and the image its page opens with. */
 function Project({ card, n }: { card: WorkCard; n: number }) {
   const hero = useStudy(card.slug)?.blocks.find(b => b.assets.length)?.assets[0]
   const { width = 16, height = 9 } = hero ? sizeOf(hero.src) : {}
@@ -22,11 +26,11 @@ function Project({ card, n }: { card: WorkCard; n: number }) {
             ? <><img src={heroStill(card.slug)} alt="" /><LoopVideo src={hero.src} /></>
             : <img src={`/v7/posters/${encodeURIComponent(card.slug)}-cover.webp`} alt="" loading="lazy" decoding="async" />)}
         </div>
-        <div className="pair">
+        {PAIRS && <div className="pair">
           {pair(card.slug).map(src => (
             <div className="cover" key={src} ref={fog} data-fog=""><img src={src} alt="" loading="lazy" decoding="async" /></div>
           ))}
-        </div>
+        </div>}
       </Go>
     </article>
   )

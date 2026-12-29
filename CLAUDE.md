@@ -99,7 +99,8 @@ versions after changing any of those.
   `main`, so page changes only dissolve the work.
 - PP Neue Montreal 500 at one size for everything; black and gray only, plus one small square in
   the project's colour. Mono, all caps, rulers and an archive mix on Home were tried and dropped.
-- `projects.json` holds each project's colour and the two images under its hero on Home. Run
+- `projects.json` holds each project's colour and the two images under its hero on Home,
+  which are off for now (`PAIRS` in `Home.tsx`). Run
   `npm run media` after changing it, and restart Vite if new stills don't show.
 - The overview goes in the left copy. Past about 480 characters (`ROOM` in `Copy.tsx`) its
   later paragraphs move to the right, so the copy never runs into the index.
