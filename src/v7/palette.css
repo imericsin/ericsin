@@ -1,0 +1,517 @@
+/* Search + chat dialog, carried over from v65.css. No open animation: it is
+   keyboard-triggered and opened often. */
+html.v7 {
+  --chat-bg: #121212; --chat-fg: #ffffff; --chat-surface: #ffffff; --chat-border: #ececec;
+  --opacity-5: 5%; --opacity-10: 10%; --opacity-20: 20%; --opacity-40: 55%; --opacity-60: 70%;
+}
+/* ─── Command palette (cmdk) ─────────────────────────
+   CMD+K opens this dialog, which owns both search and chat (Tab switches
+   modes) — see CommandPalette.tsx/App.tsx. Rendered as a centered overlay
+   dialog (Radix's own [cmdk-overlay]/[cmdk-dialog], via Command.Dialog)
+   with its own fixed --chat-* colors — no shared-element animation,
+   just a plain fade with a blurred backdrop. */
+html.v7 [cmdk-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  }
+html.v7 [cmdk-dialog] {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1001;
+  width: 100%;
+  max-width: 480px;
+  }
+html.v7 .cmdk {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* Fixed, not max — the same box height whether it's showing the zero
+     state, a long results list, or a chat conversation, so switching
+     mode/typing/searching never resizes the dialog around the cursor. */
+  height: min(420px, 60vh);
+  background: var(--chat-surface);
+  color: var(--chat-bg);
+  border: 1px solid var(--chat-border);
+  border-radius: 16px;
+  box-shadow: 0px 8px 24px 0px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+html.v7 .cmdk__input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--chat-border);
+  flex-shrink: 0;
+}
+html.v7 .cmdk__input {
+  flex: 1 0 0;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--chat-bg);
+}
+html.v7 .cmdk__input::placeholder {
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+}
+/* "Ask Eric · Tab" — sits inline at the right of the search field itself
+   (matches Raycast's "Ask AI · Tab" in the same spot), not in the footer,
+   since it's specifically about what the input does, not a general
+   keyboard hint. */
+html.v7 .cmdk__ask-hint {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+  white-space: nowrap;
+}
+html.v7 .cmdk__kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--chat-bg) var(--opacity-10), transparent);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--chat-bg);
+}
+html.v7 .cmdk__list {
+  flex: 1 0 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+}
+html.v7 .cmdk__empty {
+  padding: 24px 8px;
+  text-align: center;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+}
+html.v7 .cmdk__group + .cmdk__group {
+  margin-top: 4px;
+}
+html.v7 [cmdk-group-heading] {
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+}
+html.v7 .cmdk__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--chat-bg);
+  cursor: pointer;
+}
+html.v7 .cmdk__item[data-selected='true'] {
+  background: color-mix(in srgb, var(--chat-bg) var(--opacity-5), transparent);
+}
+html.v7 .cmdk__item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html.v7 .cmdk__item-meta {
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+  font-weight: 400;
+}
+/* ─── Command palette: chat mode ─────────────────────
+   Swaps in for .cmdk__input-row/.cmdk__list once the dialog is in chat
+   mode (see CommandPalette.tsx) — same outer .cmdk box (fixed height,
+   see html.v7 .cmdk above), same fixed --chat-* palette, so it reads
+   as one continuous surface rather than a different panel taking over.
+   Header + input are merged into one row (back arrow beside the actual
+   field, no separate title bar), matching Raycast's own AI follow-up
+   view. Message bubbles reuse .message/.message__* as-is (globals.css) —
+   only the tokens they read (--component-fg-1, --component-border-1,
+   --system-background-1, --prompt-fill-mix) are re-pointed here at the
+   dialog's own fixed colors, the same interception trick the old .prompt
+   used, so bubbles render correctly regardless of the current
+   case-study theme. */
+html.v7 .cmdk-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  --system-background-1: var(--chat-surface);
+  --component-fg-1: var(--chat-bg);
+  --component-fg-2: #757575;
+  --component-fg-3: #999999;
+  --component-border-1: var(--chat-border);
+  --prompt-fill-mix: 4%;
+}
+html.v7 .cmdk-chat__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--chat-border);
+  flex-shrink: 0;
+}
+html.v7 .cmdk-chat__back {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-60), transparent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html.v7 .cmdk-chat__back:hover {
+  background: color-mix(in srgb, var(--chat-bg) var(--opacity-5), transparent);
+  color: var(--chat-bg);
+}
+/* Same field, same role as the search input above — the header row IS
+   the input row in chat mode, not a separate control below it. */
+html.v7 .cmdk-chat__header .cmdk-chat__input {
+  flex: 1 0 0;
+  min-width: 0;
+  max-height: 60px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--chat-bg);
+  padding: 4px 0;
+}
+html.v7 .cmdk-chat__input::placeholder {
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+}
+html.v7 .cmdk-chat__input:disabled { opacity: 0.6; }
+html.v7 .cmdk-chat__send {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--chat-bg);
+  color: var(--chat-fg);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html.v7 .cmdk-chat__send:disabled {
+  background: color-mix(in srgb, var(--chat-bg) var(--opacity-10), transparent);
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+  cursor: default;
+}
+/* A native scrollbar's THUMB always runs the full height of its
+   scrolling element's own border-box — padding on the scrolling element
+   itself only insets the CONTENT, not the track/thumb, so it can't be
+   used to keep the thumb off the dialog's top/bottom edges. This
+   non-scrolling wrapper exists solely to hold that 4px top/bottom
+   clearance; the actual overflow:auto element is nested one level in
+   (below), sized to fill whatever's left inside it. */
+html.v7 .cmdk-chat__messages-wrap {
+  flex: 1 0 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+}
+html.v7 .cmdk-chat__messages {
+  flex: 1 0 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  /* Right/bottom padding gives the scrollbar clearance from the dialog's
+     own edge (8px right, 6px bottom) instead of the thumb running flush
+     against it — the scrollable area itself shrinks by that much, which
+     is the only way to inset a native scrollbar without JS. Top/bottom
+     clearance for the thumb itself comes from the wrapper's own padding
+     above, not from here (see that rule's comment for why). */
+  padding: 10px 8px 2px 16px;
+  /* Scrollbar is back to a normal, permanently-visible thin bar — was
+     hidden by default and only faded in during active scroll (via
+     .cmdk-chat__messages--scrolling, still toggled in CommandPalette.tsx
+     but no longer consumed here); this reads more like an ordinary
+     scrollable panel again. */
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--chat-bg) var(--opacity-20), transparent) transparent;
+}
+html.v7 .cmdk-chat__messages::-webkit-scrollbar { width: 6px; }
+html.v7 .cmdk-chat__messages::-webkit-scrollbar-track { background: transparent; }
+html.v7 .cmdk-chat__messages::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--chat-bg) var(--opacity-20), transparent);
+  border-radius: 100px;
+}
+/* ─── Zero-state header (node 3632:108334) ───────────
+   Persists at the top of the scrollable history for the entire session —
+   scrolling up always reveals it, per the designer, even with messages
+   below. Not sticky: it scrolls with the list like any other item, it's
+   just always the FIRST item. */
+html.v7 .cmdk-chat__zero-header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-shrink: 0;
+}
+html.v7 .cmdk-chat__zero-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 100px;
+  border: 1px solid color-mix(in srgb, var(--chat-bg) var(--opacity-10), transparent);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+html.v7 .cmdk-chat__zero-textstack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+html.v7 .cmdk-chat__zero-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+  color: var(--chat-bg);
+}
+html.v7 .cmdk-chat__zero-label {
+  margin: 0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 12px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-60), transparent);
+}
+/* Same text, now a real button — replaces the static "Conversation
+   Starters" label once there's history to clear (see CommandPalette.tsx).
+   Underline on hover is the only affordance it needs; it's already
+   grouped with the header, not styled as its own separate control. */
+html.v7 .cmdk-chat__zero-label--clear {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+html.v7 .cmdk-chat__zero-label--clear:hover {
+  color: var(--chat-bg);
+  text-decoration: underline;
+}
+
+/* ─── Suggested prompts (nodes 3632:108334, 3632:108442) ─────
+   Only rendered in true zero state (no messages yet) — gone for good
+   once the first message sends, even scrolling back up to the header. */
+html.v7 .cmdk-chat__suggested-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  flex-shrink: 0;
+  padding-bottom: 20px;
+}
+html.v7 .cmdk-chat__suggested {
+  flex: 1 0 0;
+  min-width: 0;
+  height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border: 1px solid var(--chat-border);
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+html.v7 .cmdk-chat__suggested:hover {
+  background: color-mix(in srgb, var(--chat-bg) var(--opacity-5), transparent);
+}
+html.v7 .cmdk-chat__suggested-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.005em;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-60), transparent);
+}
+html.v7 .cmdk-chat__suggested-tag {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 12px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+}
+
+/* Matches Figma node 3623:108011 ("Chat") exactly: 28px between turns,
+   14px between a turn's query pill and its system answer. */
+html.v7 .cmdk-chat__turn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-shrink: 0;
+}
+/* The one turn currently at the "front" of the conversation — always at
+   least as tall as the scroll container itself, so scrollIntoView can
+   bring it flush with the top at any time (even a one-line exchange),
+   the same way Raycast's active answer always fills the visible window.
+   Plain CSS percentage sizing against the flex container, recalculated
+   automatically by the browser on every layout — no JS measurement, no
+   spacer element, nothing that can drift out of sync with real content. */
+html.v7 .cmdk-chat__turn--active {
+  min-height: 100%;
+  justify-content: flex-start;
+}
+/* Reverted message styling (node 3632:108465) — no more filled query
+   pill; both the query and the reply now share this same plain block:
+   a "You"/"Eric" + timestamp meta line, then the text below at normal
+   weight, no background. Eric's reply is ALWAYS full opacity, active
+   turn or settled history alike — the user asked explicitly not to dim
+   it, since only the user's own message needs the hover-to-reveal
+   treatment (see .cmdk-chat__message--user below); the system's answer
+   should stay legible without hovering, regardless of how far back in
+   the conversation it sits. */
+html.v7 .cmdk-chat__message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+html.v7 .cmdk-chat__message-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  line-height: 16px;
+}
+html.v7 .cmdk-chat__message-name {
+  font-weight: 500;
+  color: var(--chat-bg);
+}
+html.v7 .cmdk-chat__message-time {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-60), transparent);
+}
+html.v7 .cmdk-chat__message-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  color: var(--chat-bg);
+}
+/* The user's own submitted message deemphasizes as a whole block (name,
+   time, and text together) — 40% opacity at rest, brightening to 80% on
+   hover, so it reads as secondary to Eric's reply beneath it without
+   disappearing outright. Applied to the block itself, not to individual
+   child colors, so hover affects everything in it uniformly. */
+html.v7 .cmdk-chat__message--user {
+  opacity: 0.4;
+  transition: opacity 150ms ease;
+}
+html.v7 .cmdk-chat__message--user:hover {
+  opacity: 0.8;
+}
+html.v7 .cmdk-chat__answer-loading {
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-40), transparent);
+}
+
+html.v7 .cmdk-chat__link-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+html.v7 .cmdk-chat__link-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--chat-border);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--chat-bg);
+  text-decoration: none;
+}
+html.v7 .cmdk-chat__link-card:hover {
+  background: color-mix(in srgb, var(--chat-bg) var(--opacity-5), transparent);
+}
+html.v7 .cmdk-chat__link-favicon { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+
+/* ─── Footer strip (search mode only) ────────────────
+   Matches Raycast's palette footer: a left-aligned hint group, a
+   right-aligned primary action (kbd pill trailing its label, mirroring
+   Raycast's "Open Walkthrough ↵" / "Retry ↵"). */
+html.v7 .cmdk__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--chat-border);
+}
+html.v7 .cmdk__footer-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--chat-bg) var(--opacity-60), transparent);
+}
+html.v7 .cmdk__footer-hint--primary {
+  color: var(--chat-bg);
+  flex-direction: row-reverse;
+}
+
+@media (max-width: 719px) {
+  html.v7 [cmdk-dialog] {
+    top: auto;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    translate: none;
+    max-width: none;
+    width: auto;
+  }
+}
+

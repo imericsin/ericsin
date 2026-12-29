@@ -43,3 +43,18 @@ asset renders half-width against an empty text column.
 400/500/600/700, Latin subset). Do not point `@font-face` at `SFNS.ttf` — that
 is macOS's system font (internal name `.SF NS`) and renders as a different
 typeface even though it declares the SF Pro Display family.
+
+## v7 redesign (`src/v7`)
+
+This branch mounts `src/v7/App.tsx`. The previous site (`src/App.tsx`,
+`src/pages`, `globals.css`, `v65.css`) stays in the tree but is not mounted.
+Both read the same content: `public/work`, `public/archives`,
+`src/lib/aboutData.ts`.
+
+- One 10-column grid, from the Figma frames at 1600 × 900: rail in 1–3, main
+  content from 4, supporting copy from 7. Stacks below 768px.
+- `--display` scales with the viewport and the headline box is set in em, so
+  line breaks hold until the stack.
+- `public/v7/gradient.webp` is one wide gradient; each route shows a different
+  slice of it (`.backdrop[data-page]`).
+- Fonts are PP Neue Montreal Medium (500) and SemiBold (600), Latin subset.

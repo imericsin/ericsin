@@ -25,7 +25,8 @@ interface Props {
 const CONTACT_EMAIL = 'hello@ericsin.com'
 
 const FEATURED = [
-  { label: 'Index', to: '/' },
+  { label: 'Home', to: '/' },
+  { label: 'Work', to: '/work' },
   { label: 'Archives', to: '/archives' },
   { label: 'About', to: '/about' },
 ]
