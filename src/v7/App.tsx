@@ -5,7 +5,7 @@ import { usePageContext } from '../hooks/usePageContext'
 import { useWorkIndex } from '../hooks/useWorkIndex'
 import Directory from './Directory'
 import Gradient from './Gradient'
-import { routeCommitted } from './ripple'
+import { routeCommitted, warmUp } from './ripple'
 import { sortFeatured } from './shared'
 import Home from './pages/Home'
 import Work from './pages/Work'
@@ -50,6 +50,11 @@ export default function App() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  useEffect(() => {
+    const id = setTimeout(warmUp, 600)
+    return () => clearTimeout(id)
   }, [])
 
   // Before paint, so the ripple reveals the new page already at its top.

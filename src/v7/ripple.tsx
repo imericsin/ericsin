@@ -56,6 +56,13 @@ function setup() {
   return canvas
 }
 
+/** Compiles the shader ahead of time, so the first press doesn't stall on it. */
+export function warmUp() {
+  if (reducedMotion()) return
+  setup()
+  gl?.drawArrays(gl.TRIANGLES, 0, 3)
+}
+
 /** Full-canvas fragment shader program, bound and ready to draw. */
 export function compile(gl: WebGLRenderingContext, frag: string) {
   const program = gl.createProgram()!
