@@ -1,11 +1,12 @@
 import type { Study } from '../v7/content'
 import { Fragment } from 'react'
-import { EMAIL, SOCIALS } from '../v7/shared'
+import { SOCIALS } from '../v7/shared'
 import { Prose } from '../v7/pages/CaseStudy'
 
 const SHORT: Record<string, string> = { YouTube: 'YT', LinkedIn: 'LI', Threads: 'TH', Instagram: 'IG' }
 
-/** YT / LI / TH / IG, on the logo's line at the bottom of the left side. */
+/** YT / LI / TH / IG, on the logo's line at the bottom of the left side. The
+    open menu shows the email in the same spot, and nowhere else does. */
 export const Links = () => (
   <p className="links">
     {SOCIALS.map((s, i) => (
@@ -20,13 +21,8 @@ export const Links = () => (
 export const Bio = () => (
   <p className="bio">Eric Sin is a designer &amp; creator, currently Staff Product Designer at Netflix. About 20 years across streaming, finance, AI and GRC.</p>
 )
-export const AboutCopy = () => (
-  <>
-    <p>I’m a multidisciplinary designer that’s been working to help businesses scale and build brand and product systems since 2006.</p>
-    <p className="side__contact"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-  </>
-)
-export const ArchivesCopy = () => <p>20 years of ideas, snippets, and small projects that left a trail of my work.</p>
+export const AboutCopy = () => <p className="bio">I’m a multidisciplinary designer that’s been working to help businesses scale and build brand and product systems since 2006.</p>
+export const ArchivesCopy = () => <p className="bio">20 years of ideas, snippets, and small projects that left a trail of my work.</p>
 
 /** A project's overview. The left side has room for about `ROOM` characters, so
     any paragraphs past that open the writing on the right instead. */

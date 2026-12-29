@@ -109,4 +109,4 @@ versions after changing any of those.
   whole inside. `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`.
 - The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.
 - The left copy starts on Directory's baseline and YT / LI / TH / IG sit on the logo's (Eric's pick). The
-  email is only on About and in the menu.
+  open menu puts the email in the links' exact spot; it shows nowhere else.
