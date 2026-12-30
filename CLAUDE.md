@@ -95,19 +95,20 @@ path; v8 runs under the router basename `/new`. It loads `v7.css` and then `v8.c
 reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks, so check both
 versions after changing any of those.
 
-- Fixed left side (links, copy, local time / area / version) and the work on the right. The left side
-  sits outside `main`, so page changes only dissolve the work. A numbered project list was there first;
-  Eric had it replaced with the time rows from the original site.
-- PP Neue Montreal 500 at one size for everything; black and gray only. Small squares in
+- Fixed left side, from Eric's mockup: large logo, copy above the three page rows (`Nav.tsx`: number,
+  name on `--two`, arrow), small logo and links. The work is on the right. The left side sits outside
+  `main`, so page changes only dissolve the work. A numbered project list, the time rows from the
+  original site and a Directory overlay were there first; all dropped.
+- On Home every row is black, as drawn. On any other page only the current one is.
+- PP Neue Montreal 500, one size for everything but the bio (`--lead`); black and gray only. Small squares in
   each project's colour, mono, all caps, rulers and an archive mix on Home were tried and dropped.
-- Navigation is three links (`Nav.tsx`), always on screen: top left, or beside the logo below
-  1024px. An em dash pushes the current one in (Eric's pick). Eric found the Directory overlay redundant; v7 still
-  has it.
 - Home is two columns of whole thumbnails with a soft blur at the bottom, from the original site
   (Eric's screenshot): odd projects left, even right, one column below 768px. One big card per
   project, with and without image pairs, was tried and dropped.
-- A project's overview is the left copy. It has to clear the time rows; the longest now is 680 characters.
-- Below 1024px the left side is gone: the copy moves into the page.
+- A project's overview takes the bio's place, at body size, growing upward. It has to clear the large
+  logo; the longest now is 680 characters.
+- Below 1024px the left side is gone: the copy moves into the page, and the small logo and the links
+  share a top bar, an em dash before the current one.
 - The Home bio stays on the left everywhere except project pages, which show their overview (Eric:
   "keep the text from the home persistent").
 - Close, first in a project's sticky labels (right end below 1024px), returns to Home at that project
@@ -120,5 +121,4 @@ versions after changing any of those.
 - Archives is equal squares, two to a row, each piece
   whole inside. `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`.
 - The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.
-- The left copy starts on the first link's baseline and YT / LI / TH / IG sit on the logo's (Eric's
-  pick). The email is on About.
+- YT / LI / TH / IG sit on the small logo's line (Eric's pick). The email is on About.

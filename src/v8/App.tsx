@@ -11,7 +11,6 @@ import Archives from './Archives'
 import { Bio, Links, Overview } from './Copy'
 import Home from './Home'
 import Nav from './Nav'
-import Now from './Now'
 import { ordered } from './projects'
 import Study from './Study'
 import { useStudy } from './useStudy'
@@ -53,7 +52,6 @@ export default function App() {
         <div className="side__copy" key={slug}>
           {slug ? study && <Overview study={study} /> : <Bio />}
         </div>
-        <Now />
         <Links />
       </aside>
       <Routes>
