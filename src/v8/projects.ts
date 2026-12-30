@@ -1,10 +1,9 @@
 import type { WorkCard } from '../hooks/useWorkIndex'
 
-export const number = (i: number) => String(i + 1).padStart(3, '0')
-/** "APMC (A Parent Media Co. Inc.)" is just "APMC" in the list. */
+/** "APMC (A Parent Media Co. Inc.)" is just "APMC" where room is short. */
 export const short = (name: string) => name.replace(/ \(.*\)$/, '')
 /** The last year named: 2026 for "2024-2026", 2024 for "2024—Present". */
-export const year = (c: WorkCard) => c.dateRange.match(/\d{4}/g)?.pop() ?? c.date.slice(0, 4)
+const year = (c: WorkCard) => c.dateRange.match(/\d{4}/g)?.pop() ?? c.date.slice(0, 4)
 
 /** Newest first by the year shown, ongoing work ahead within a year. */
 export function ordered(cards: WorkCard[]) {

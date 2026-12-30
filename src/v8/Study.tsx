@@ -3,8 +3,8 @@ import { useParams } from 'react-router-dom'
 import type { WorkCard } from '../hooks/useWorkIndex'
 import Go from '../v7/Go'
 import { useEntrance } from '../v7/motion'
-import { Block, Prose } from '../v7/pages/CaseStudy'
-import { Overview, overview } from './Copy'
+import { Block } from '../v7/pages/CaseStudy'
+import { Overview } from './Copy'
 import Head from './Head'
 import { short } from './projects'
 import { useStudy } from './useStudy'
@@ -22,15 +22,13 @@ export default function Study({ cards }: { cards: WorkCard[] }) {
   if (!study || n < 0) return <main className="study" />
 
   const [hero, ...blocks] = study.blocks.filter(b => b.type !== 'OVERVIEW')
-  const { rest } = overview(study)
   const next = cards[(n + 1) % cards.length]
 
   return (
     <main className="study" data-enter={entrance}>
-      <Head card={cards[n]} n={n} open />
+      <Head card={cards[n]} />
       <div className="stacked-copy"><Overview study={study} /></div>
       <Block block={hero} hero={slug} />
-      {rest && <section className="study__text"><Prose>{rest}</Prose></section>}
       {blocks.map(b => <Block key={`${b.order}_${b.type}`} block={b} />)}
       <Go to={`/work/${next.slug}`} className="study__next"><span>Next</span><span>{short(next.name)}</span></Go>
     </main>

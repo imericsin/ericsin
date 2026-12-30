@@ -10,8 +10,8 @@ import About from './About'
 import Archives from './Archives'
 import { Bio, Links, Overview } from './Copy'
 import Home from './Home'
-import Index from './Index'
 import Nav from './Nav'
+import Now from './Now'
 import { ordered } from './projects'
 import Study from './Study'
 import { useStudy } from './useStudy'
@@ -50,10 +50,10 @@ export default function App() {
     <>
       <Nav />
       <aside className="side">
-        <div className="side__copy" key={slug} data-long={slug && ''}>
+        <div className="side__copy" key={slug}>
           {slug ? study && <Overview study={study} /> : <Bio />}
         </div>
-        <Index cards={cards} open={slug} />
+        <Now />
         <Links />
       </aside>
       <Routes>

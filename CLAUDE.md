@@ -95,27 +95,26 @@ path; v8 runs under the router basename `/new`. It loads `v7.css` and then `v8.c
 reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks, so check both
 versions after changing any of those.
 
-- Fixed left side (copy, numbered index) and the work on the right. The left side sits outside
-  `main`, so page changes only dissolve the work.
+- Fixed left side (links, copy, local time / area / version) and the work on the right. The left side
+  sits outside `main`, so page changes only dissolve the work. A numbered project list was there first;
+  Eric had it replaced with the time rows from the original site.
 - PP Neue Montreal 500 at one size for everything; black and gray only. Small squares in
   each project's colour, mono, all caps, rulers and an archive mix on Home were tried and dropped.
 - Navigation is three links (`Nav.tsx`), always on screen: top left, or beside the logo below
-  1024px. An em dash pushes the current one in (Eric's pick). Eric found the Directory overlay redundant next to the list; v7 still has it.
+  1024px. An em dash pushes the current one in (Eric's pick). Eric found the Directory overlay redundant; v7 still
+  has it.
 - Home is two columns of whole thumbnails with a soft blur at the bottom, from the original site
   (Eric's screenshot): odd projects left, even right, one column below 768px. One big card per
   project, with and without image pairs, was tried and dropped.
-- The overview goes in the left copy. Past about 480 characters (`ROOM` in `Copy.tsx`) its
-  later paragraphs move to the right, so the copy never runs into the index.
-- Below 1024px the left side is gone: the copy moves into the page and the list is hidden.
+- A project's overview is the left copy. It has to clear the time rows; the longest now is 680 characters.
+- Below 1024px the left side is gone: the copy moves into the page.
 - The Home bio stays on the left everywhere except project pages, which show their overview (Eric:
   "keep the text from the home persistent").
-- The list: every row black, until a project is open. Then its row stays black, the rest go gray, and
-  its year becomes Close (`aria-current`), which returns to Home at that project (`state.at`, read
-  by `useScrollMemory`). Below 1024px Close sits in the sticky labels. Nothing in the list follows
-  the scroll: Eric found that looked the same as an open page.
+- Close, first in a project's sticky labels (right end below 1024px), returns to Home at that project
+  (`state.at`, read by `useScrollMemory`).
 - About: portrait beside Eric's words, then one table: jobs, then facts and the email. All type
   starts on one of three column edges with one leading (Eric: "the typography layout is all over
-  the place"); don't add an edge. No rules, so it doesn't read as a second list. `WORK` in
+  the place"); don't add an edge. No rules. `WORK` in
   `About.tsx` links jobs to projects. Tried and dropped: a portrait that swaps for work on hover, a
   project-page frame, a job-by-job scroll, facts beside the portrait.
 - Archives is equal squares, two to a row, each piece

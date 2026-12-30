@@ -1,20 +1,19 @@
 import type { WorkCard } from '../hooks/useWorkIndex'
+import Go from '../v7/Go'
 import { dates } from '../v7/shared'
-import { Close } from './Index'
-import { number, short, year } from './projects'
+import { short } from './projects'
 
-/** The row of labels over a project: number, name and scope, role and dates. */
-export default function Head({ card, n, open }: { card: WorkCard; n: number; open?: boolean }) {
-  const Name = open ? 'h1' : 'h2'
+/** The row of labels that stays over a project. Close goes back to Home, at
+    this project. */
+export default function Head({ card }: { card: WorkCard }) {
   return (
     <header className="head">
-      <p>{number(n)}</p>
+      <Go to="/" state={{ at: card.slug }} className="shut">Close<img src="/v7/plus.svg" width={8} height={8} alt="" /></Go>
       <div>
-        <Name className="label">{short(card.name)}</Name>
+        <h1 className="label">{short(card.name)}</h1>
         <p className="quiet">{card.scope}</p>
       </div>
       <div className="head__role"><p>{card.role}</p><p className="quiet">{dates(card.dateRange)}</p></div>
-      {open ? <Close slug={card.slug} className="head__year" /> : <p className="head__year">{year(card)}</p>}
     </header>
   )
 }
