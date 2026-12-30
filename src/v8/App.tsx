@@ -29,7 +29,8 @@ export default function App() {
   const cards = useMemo(() => ordered(all), [all])
   const [palette, setPalette] = useState(false)
   const [mode, setMode] = useState<'search' | 'chat'>('search')
-  const [scrolled, setScrolled] = useState('')
+  const [view, setView] = useState<string[]>([])
+  const [pointed, setPointed] = useState('')
   const context = usePageContext(all, null)
   const slug = matchPath('/work/:slug', decodeURIComponent(pathname))?.params.slug
   const open = slug ?? pathname.slice(1)
@@ -60,11 +61,11 @@ export default function App() {
         <div className="side__copy" key={slug} data-long={slug && ''}>
           {slug ? study && <Overview study={study} /> : <Bio />}
         </div>
-        <Index cards={cards} open={open} inView={open ? '' : scrolled || cards[0]?.slug} />
+        <Index cards={cards} open={open} inView={open ? [] : pointed ? [pointed] : view} />
         <Links />
       </aside>
       <Routes>
-        <Route path="/" element={<Home cards={cards} onActive={setScrolled} />} />
+        <Route path="/" element={<Home cards={cards} onView={setView} onPoint={setPointed} />} />
         <Route path="/work/:slug" element={<Study key={pathname} cards={cards} />} />
         <Route path="/archives" element={<Archives />} />
         <Route path="/about" element={<About />} />

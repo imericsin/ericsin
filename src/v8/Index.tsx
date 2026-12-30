@@ -26,10 +26,10 @@ function Row({ to, slug, open, inView, last, children, style }: {
 
 /**
  * The list on the left. It never moves; the work changes beside it. It says two
- * different things: on Home every row is black and the square alone marks the
- * project scrolled to; on a page, that page's row stays black, the rest go gray.
+ * different things: on Home every row is black and squares alone mark the
+ * projects on screen, or the one pointed at; on a page, that page's row stays black, the rest go gray.
  */
-export default function Index({ cards, open, inView }: { cards: WorkCard[]; open: string; inView?: string }) {
+export default function Index({ cards, open, inView }: { cards: WorkCard[]; open: string; inView: string[] }) {
   const [pieces, setPieces] = useState(() => archives.peek() ?? NONE)
   useEffect(() => { void archives.load().then(setPieces) }, [])
   const years = pieces.map(p => p.date.slice(-4)).sort()
@@ -37,7 +37,7 @@ export default function Index({ cards, open, inView }: { cards: WorkCard[]; open
   return (
     <nav className="index" aria-label="Pages" data-open={open || undefined}>
       {cards.map((c, i) => (
-        <Row key={c.slug} to={`/work/${c.slug}`} slug={c.slug} open={c.slug === open} inView={c.slug === inView} last={year(c)} style={{ '--accent': accent(c.slug) } as CSSProperties}>
+        <Row key={c.slug} to={`/work/${c.slug}`} slug={c.slug} open={c.slug === open} inView={inView.includes(c.slug)} last={year(c)} style={{ '--accent': accent(c.slug) } as CSSProperties}>
           <span>{number(i)}</span>
           <span>{short(c.name)}<i className="dot" /></span>
           <span className="index__type">{c.scope.split(', ').filter(s => s !== 'Design Systems').slice(0, 2).join(', ')}</span>

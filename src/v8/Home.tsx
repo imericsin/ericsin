@@ -1,71 +1,65 @@
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import type { WorkCard } from '../hooks/useWorkIndex'
-import { heroStill } from '../v7/content'
 import Go from '../v7/Go'
 import { fog, useEntrance } from '../v7/motion'
-import { LoopVideo, sizeOf } from '../v7/shared'
+import { dates, sizeOf, Thumb } from '../v7/shared'
 import { Bio, Links } from './Copy'
-import Head from './Head'
-import { pair } from './projects'
-import { useStudy } from './useStudy'
 
-/** Two smaller images under each big one. Eric is trying Home without them;
-    true brings them back. */
-const PAIRS = false
+/** The bottom of the window goes soft, as on the original site: each layer blurs
+    twice as much as the last, over the next eighth of the height. */
+const Fade = () => (
+  <div className="fade" aria-hidden>
+    {[0.2, 0.4, 0.8, 1.6, 3.1, 6.3, 12.5, 25].map((blur, i) => {
+      const at = i * 12.5
+      const mask = `linear-gradient(transparent ${at}%, #000 ${at + 12.5}%, #000 ${at + 25}%, transparent ${at + 37.5}%)`
+      return <div key={blur} style={{ backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)`, mask, WebkitMask: mask }} />
+    })}
+  </div>
+)
 
-/** One project: its labels and the image its page opens with. */
-function Project({ card, n }: { card: WorkCard; n: number }) {
-  const hero = useStudy(card.slug)?.blocks.find(b => b.assets.length)?.assets[0]
-  const { width = 16, height = 9 } = hero ? sizeOf(hero.src) : {}
+/** One project: its thumbnail, whole, over its name. */
+function Piece({ card, n, onPoint }: { card: WorkCard; n: number; onPoint: (slug: string) => void }) {
+  const { width = 4, height = 3 } = sizeOf(decodeURI(card.thumb))
   return (
-    <article className="piece" data-slug={card.slug}>
-      <Go to={`/work/${card.slug}`}>
-        <Head card={card} n={n} />
-        <div className="cover" ref={fog} data-fog="" style={{ aspectRatio: `${width} / ${height}` }}>
-          {hero && (hero.kind === 'Video'
-            ? <><img src={heroStill(card.slug)} alt="" /><LoopVideo src={hero.src} /></>
-            : <img src={`/v7/posters/${encodeURIComponent(card.slug)}-cover.webp`} alt="" loading="lazy" decoding="async" />)}
-        </div>
-        {PAIRS && <div className="pair">
-          {pair(card.slug).map(src => (
-            <div className="cover" key={src} ref={fog} data-fog=""><img src={src} alt="" loading="lazy" decoding="async" /></div>
-          ))}
-        </div>}
-      </Go>
-    </article>
+    <Go to={`/work/${card.slug}`} className="piece" data-slug={card.slug} style={{ order: n }}
+      onMouseEnter={() => onPoint(card.slug)} onMouseLeave={() => onPoint('')}>
+      <span className="cover" ref={fog} data-fog="" style={{ aspectRatio: `${width} / ${height}` } as CSSProperties}><Thumb card={card} /></span>
+      <h2 className="label">{card.name}</h2>
+      <p className="quiet">{card.type}, {dates(card.dateRange)}</p>
+    </Go>
   )
 }
 
-export default function Home({ cards, onActive }: { cards: WorkCard[]; onActive: (slug: string) => void }) {
+/**
+ * Two columns that stack on their own, so every thumbnail keeps its shape: odd
+ * projects on the left, even on the right. `onView` gets the projects on screen,
+ * and `onPoint` the one under the pointer, for the squares in the list.
+ */
+export default function Home({ cards, onView, onPoint }: { cards: WorkCard[]; onView: (slugs: string[]) => void; onPoint: (slug: string) => void }) {
   const entrance = useEntrance()
 
-  // The active project is the one whose labels are at the top of the window.
   useEffect(() => {
-    if (!cards.length) return
-    const pieces = [...document.querySelectorAll<HTMLElement>('.piece')]
-    let frame = 0
-    const read = () => {
-      frame = 0
-      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
-      const reached = pieces.filter(p => p.getBoundingClientRect().top < 120).length
-      onActive(pieces[atEnd ? pieces.length - 1 : Math.max(0, reached - 1)].dataset.slug!)
-    }
-    const ask = () => { frame ||= requestAnimationFrame(read) }
-    read()
-    window.addEventListener('scroll', ask, { passive: true })
-    window.addEventListener('resize', ask)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', ask)
-      window.removeEventListener('resize', ask)
-    }
-  }, [cards, onActive])
+    const seen = new Set<string>()
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) seen[e.isIntersecting ? 'add' : 'delete']((e.target as HTMLElement).dataset.slug!)
+      onView([...seen])
+    }, { rootMargin: '-35% 0px' }) // crossing the middle of the window
+    document.querySelectorAll('.piece').forEach(p => io.observe(p))
+    return () => { io.disconnect(); onPoint('') }
+  }, [cards, onView, onPoint])
 
   return (
-    <main className="feed" data-enter={entrance}>
+    <main className="home" data-enter={entrance}>
       <h1 className="sr-only">Eric Sin, selected work</h1>
       <div className="stacked-copy"><Bio /><Links /></div>
-      {cards.map((card, i) => <Project key={card.slug} card={card} n={i} />)}
+      <div className="feed">
+        {[0, 1].map(side => (
+          <div className="feed__column" key={side}>
+            {cards.map((card, i) => i % 2 === side && <Piece key={card.slug} card={card} n={i} onPoint={onPoint} />)}
+          </div>
+        ))}
+      </div>
+      <Fade />
     </main>
   )
 }

@@ -1,13 +1,9 @@
 import type { WorkCard } from '../hooks/useWorkIndex'
 
-/** The small square beside the project in view, and the two images under its
-    hero on Home. `npm run media` makes the pair's stills from these names, so
-    run it after changing them. */
-import details from './projects.json'
+/** The small square beside a project that is in view. */
+import accents from './projects.json'
 
-const all = details as Record<string, { accent: string; pair: string[] }>
-export const accent = (slug?: string) => (slug && all[slug]?.accent) || 'var(--ink)'
-export const pair = (slug: string) => (all[slug]?.pair ?? []).map((_, i) => `/v7/posters/${encodeURIComponent(slug)}-pair-${i + 1}.webp`)
+export const accent = (slug?: string) => (accents as Record<string, string>)[slug ?? ''] ?? 'var(--ink)'
 
 export const number = (i: number) => String(i + 1).padStart(3, '0')
 /** "APMC (A Parent Media Co. Inc.)" is just "APMC" in the list. */
