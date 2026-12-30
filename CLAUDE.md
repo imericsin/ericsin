@@ -99,7 +99,8 @@ versions after changing any of those.
   name on `--two`, arrow), copyright line (Eric's words, in place of a small logo) and links. The work is on the right. The left side sits outside
   `main`, so page changes only dissolve the work. A numbered project list, the time rows from the
   original site and a Directory overlay were there first; all dropped.
-- On Home every row is black, as drawn. On any other page only the current one is.
+- The current row is black, the others gray, on every page. Home is called "Index"; a project counts as
+  Index.
 - PP Neue Montreal 500, one size for everything but the bio (`--lead`); black and gray only. Small squares in
   each project's colour, mono, all caps, rulers and an archive mix on Home were tried and dropped.
 - Home is two columns of whole thumbnails with a soft blur at the bottom, from the original site

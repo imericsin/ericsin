@@ -10,11 +10,12 @@ import About from './About'
 import Archives from './Archives'
 import { Bio, Links, Overview } from './Copy'
 import Home from './Home'
-import Nav from './Nav'
+import Nav, { PAGES } from './Nav'
 import { ordered } from './projects'
 import Study from './Study'
 import { useStudy } from './useStudy'
 
+const COMMANDS = PAGES.map(([label, to]) => ({ label, to }))
 const TITLES: Record<string, string> = { '/': 'Eric Sin — Selected Works', '/archives': 'Archives — Eric Sin', '/about': 'About — Eric Sin' }
 
 export default function App() {
@@ -62,7 +63,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <CommandPalette open={palette} onOpenChange={setPalette} cards={all} pageContext={context} initialMode={mode} onModeChange={setMode} />
+      <CommandPalette open={palette} onOpenChange={setPalette} cards={all} pageContext={context} initialMode={mode} onModeChange={setMode} pages={COMMANDS} />
     </>
   )
 }

@@ -44,8 +44,8 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 .pages { right: auto; bottom: calc(var(--foot) + 4em); width: calc(var(--x) - var(--margin) - var(--gap) * 1.5); border-top: 1px solid var(--line); line-height: 1.286; }
 .pages a { display: grid; grid-template-columns: calc(var(--two) - var(--margin)) 1fr auto; align-items: center; height: var(--row); border-bottom: 1px solid var(--line); transition: color var(--t-swap) ease; }
 .pages img { margin-right: 2px; transition: transform var(--t-press) var(--ease-out), opacity var(--t-swap) ease; }
-.pages[data-in] a:not([aria-current]) { color: var(--ink-2); }
-.pages[data-in] a:not([aria-current]) img { opacity: 0.5; }
+.pages a:not([aria-current]) { color: var(--ink-2); }
+.pages a:not([aria-current]) img { opacity: 0.5; }
 .side { position: fixed; z-index: 5; inset: 0 auto 0 0; width: var(--x); pointer-events: none; }
 .side > * { pointer-events: auto; }
 /* The copy ends just above the rows; a project's overview grows upward from there. */
@@ -129,7 +129,7 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
 
 @media (hover: hover) and (pointer: fine) {
   .pages a:hover img { opacity: 1; transform: translateX(-4px); }
-  .links a:hover, .pages[data-in] a:hover, .study__next:hover > :first-child { color: var(--ink); }
+  .links a:hover, .pages a:hover, .study__next:hover > :first-child { color: var(--ink); }
   button.role__line:hover > :first-child { color: var(--ink); }
 }
 
@@ -144,7 +144,6 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
   .mark, .pages__n, .pages img { display: none; }
   .pages { left: auto; right: var(--margin); top: 19px; bottom: auto; width: auto; display: flex; gap: 1.2em; border: 0; }
   .pages a { position: relative; display: block; height: auto; border: 0; }
-  .pages a:not([aria-current]) { color: var(--ink-2); }
   .pages [aria-current]::before { content: "— " / ""; }
   .pages a::after { content: ""; position: absolute; inset: -14px -0.55em; }
   .bar .logo { display: block; left: var(--margin); right: auto; top: 19px; bottom: auto; }

@@ -20,6 +20,7 @@ interface Props {
    *  host can remember it — CMD+K reopens into whatever mode the user
    *  last left the dialog in, rather than always resetting to search. */
   onModeChange?: (mode: 'search' | 'chat') => void
+  pages?: { label: string; to: string }[]
 }
 
 const CONTACT_EMAIL = 'hello@ericsin.com'
@@ -86,7 +87,7 @@ function MessageText({ text }: { text: string }) {
 // useChat — shared with nothing else now that PromptComponent's outer
 // shell (docking, resize, morph animation) has been retired in favor of
 // this single dialog owning the whole CMD+K experience.
-export default function CommandPalette({ open, onOpenChange, cards, pageContext, initialMode = 'search', onModeChange }: Props) {
+export default function CommandPalette({ open, onOpenChange, cards, pageContext, initialMode = 'search', onModeChange, pages = FEATURED }: Props) {
   const navigate = useNavigate()
   const [mode, setModeState] = useState<'search' | 'chat'>(initialMode)
 
@@ -251,7 +252,7 @@ export default function CommandPalette({ open, onOpenChange, cards, pageContext,
             <Command.Empty className="cmdk__empty">No results.</Command.Empty>
 
             <Command.Group heading="Go to" className="cmdk__group">
-              {FEATURED.map(({ label, to }) => (
+              {pages.map(({ label, to }) => (
                 <Command.Item key={to} value={label} onSelect={() => go(to)} className="cmdk__item">
                   {label}
                 </Command.Item>
