@@ -95,31 +95,22 @@ path; v8 runs under the router basename `/new`. It loads `v7.css` and then `v8.c
 reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks, so check both
 versions after changing any of those.
 
-- Fixed left side, from Eric's mockup: logo as wide as the page rows, copy under it, then at the bottom the rows (`Nav.tsx`: number,
-  name on `--two`, exactly halfway along the row; arrow), copyright line (Eric's words, in place of a small logo) and links. The work is on the right. The left side sits outside
-  `main`, so page changes only dissolve the work. A numbered project list, the time rows from the
-  original site and a Directory overlay were there first; all dropped.
-- The current row is black, the others gray, on every page. Home is called "Index"; a project counts as
-  Index.
-- PP Neue Montreal 500, one size for everything but the bio (`--lead`); black and gray only. Small squares in
-  each project's colour, mono, all caps, rulers and an archive mix on Home were tried and dropped.
-- Home is two columns of whole thumbnails with a soft blur at the bottom, from the original site
-  (Eric's screenshot): odd projects left, even right, one column below 768px. One big card per
-  project, with and without image pairs, was tried and dropped.
-- A project's overview takes the bio's place, growing down, up to 26em wide. It has to clear the rows;
-  the longest now is 680 characters. Smaller logos (with the bio above the rows, or beside it) were tried first.
-- Below 1024px the left side is gone: the copy moves into the page, and the small logo and the links
-  share a top bar, an em dash before the current one.
-- The Home bio stays on the left everywhere except project pages, which show their overview (Eric:
-  "keep the text from the home persistent").
-- "← Back", first in a project's sticky labels, returns to Home at that project
-  (`state.at`, read by `useScrollMemory`).
-- About: portrait beside Eric's words, then one table: jobs, then facts and the email. All type
-  starts on one of three column edges with one leading (Eric: "the typography layout is all over
-  the place"); don't add an edge. No rules. `WORK` in
-  `About.tsx` links jobs to projects. Tried and dropped: a portrait that swaps for work on hover, a
-  project-page frame, a job-by-job scroll, facts beside the portrait.
-- Archives is equal squares, two to a row, each piece
-  whole inside. `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`.
-- The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.
-- YT / LI / TH / IG sit on the copyright line (Eric's pick), at its right end below 1280px. The email is on About.
+- Index (`/`) is who Eric is, from Eric's mockup: large logo, portrait, bio and words, then facts under the
+  portrait and jobs under the words. There is no About; `/new/about` goes to Index. Every other page is
+  only its content, at full width, with no logo or bio (Eric: "made the other pages just purely for the content").
+- One line at the bottom of every page (`Nav.tsx`, outside `main`, so it never dissolves): copyright, YT / LI / TH / IG,
+  then Index / Work / Archives at the bio's size. Current page black, others gray; a project counts as Work.
+  Pages fade to white under it. Below 1024px it is a top bar with the small logo, an em dash before the current
+  page, and the social links go to the end of Index.
+- All type starts on the same edges, from `--cols`: the margin, `--x` (portrait, names, overviews, the page links),
+  then halves and quarters of the rest. Eric notices near-misses; don't add an edge or position by eye.
+- PP Neue Montreal 500, two sizes: `--body`, and `--lead` for the bio and page links; black and gray only.
+- The portrait crops a little at the bottom so Index fits 1600 x 900 without scrolling.
+- Work (`/work`) is whole thumbnails in three columns (two on tablets, one on phones), dealt in order, with a soft
+  blur at the bottom. Archives is equal squares on the same three columns, each piece whole inside.
+- A project: sticky labels, its overview under its name, then the images. "← Back" returns to Work at that
+  project (`state.at`, read by `useScrollMemory`).
+- Before this (commit 71364cf): a fixed left side with the logo, bio and page rows, Home as two columns of work,
+  and an About page. Other things tried and dropped: a numbered project list, a Directory overlay, time rows,
+  one big card per project, project colour squares, mono, all caps, rulers.
+- `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`. The email is only in ⌘K now.

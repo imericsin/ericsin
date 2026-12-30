@@ -9,7 +9,7 @@ import Head from './Head'
 import { short } from './projects'
 import { useStudy } from './useStudy'
 
-/** The same frame as Home, with all of one project in it. */
+/** One project, at the full width of the window. */
 export default function Study({ cards }: { cards: WorkCard[] }) {
   const { slug = '' } = useParams()
   const entrance = useEntrance()
@@ -17,7 +17,7 @@ export default function Study({ cards }: { cards: WorkCard[] }) {
   const title = study?.meta.title
   useEffect(() => { if (title) document.title = `${title} — Eric Sin` }, [title])
 
-  if (study === null) return <main className="study"><p>Not found. <Go to="/" className="link">Back to the work</Go></p></main>
+  if (study === null) return <main className="study"><p>Not found. <Go to="/work" className="link">Back to the work</Go></p></main>
   const n = cards.findIndex(c => c.slug === slug)
   if (!study || n < 0) return <main className="study" />
 
@@ -27,7 +27,7 @@ export default function Study({ cards }: { cards: WorkCard[] }) {
   return (
     <main className="study" data-enter={entrance}>
       <Head card={cards[n]} />
-      <div className="stacked-copy"><Overview study={study} /></div>
+      <div className="overview"><Overview study={study} /></div>
       <Block block={hero} hero={slug} />
       {blocks.map(b => <Block key={`${b.order}_${b.type}`} block={b} />)}
       <Go to={`/work/${next.slug}`} className="study__next"><span>Next</span><span>{short(next.name)}</span></Go>

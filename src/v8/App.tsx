@@ -1,22 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
-import { matchPath, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import CommandPalette from '../components/CommandPalette'
 import { usePageContext } from '../hooks/usePageContext'
 import { useWorkIndex } from '../hooks/useWorkIndex'
 import { prepare } from '../v7/content'
 import { stay } from '../v7/Go'
 import { closeNow, useScrollMemory } from '../v7/motion'
-import About from './About'
 import Archives from './Archives'
-import { Bio, Links, Overview } from './Copy'
-import Home from './Home'
+import Index from './Index'
 import Nav, { PAGES } from './Nav'
 import { ordered } from './projects'
 import Study from './Study'
-import { useStudy } from './useStudy'
+import Work from './Work'
 
 const COMMANDS = PAGES.map(([label, to]) => ({ label, to }))
-const TITLES: Record<string, string> = { '/': 'Eric Sin — Selected Works', '/archives': 'Archives — Eric Sin', '/about': 'About — Eric Sin' }
+const TITLES: Record<string, string> = { '/': 'Eric Sin — Selected Works', '/work': 'Work — Eric Sin', '/archives': 'Archives — Eric Sin' }
 
 export default function App() {
   const { pathname, key } = useLocation()
@@ -25,8 +23,6 @@ export default function App() {
   const [palette, setPalette] = useState(false)
   const [mode, setMode] = useState<'search' | 'chat'>('search')
   const context = usePageContext(all, null)
-  const slug = matchPath('/work/:slug', decodeURIComponent(pathname))?.params.slug
-  const study = useStudy(slug ?? '')
 
   useScrollMemory()
   useEffect(() => {
@@ -45,22 +41,15 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  // The left side sits outside main, so page changes only dissolve the work.
+  // Nav sits outside main, so page changes only dissolve the page.
   return (
     <>
       <Nav />
-      <aside className="side">
-        <div className="side__copy" key={slug}>
-          {slug ? study && <Overview study={study} /> : <Bio />}
-        </div>
-        <p className="legal">© 2026 Eric Sin — Selected Works</p>
-        <Links />
-      </aside>
       <Routes>
-        <Route path="/" element={<Home cards={cards} />} />
+        <Route path="/" element={<Index />} />
+        <Route path="/work" element={<Work cards={cards} />} />
         <Route path="/work/:slug" element={<Study key={pathname} cards={cards} />} />
         <Route path="/archives" element={<Archives />} />
-        <Route path="/about" element={<About />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <CommandPalette open={palette} onOpenChange={setPalette} cards={all} pageContext={context} initialMode={mode} onModeChange={setMode} pages={COMMANDS} />
