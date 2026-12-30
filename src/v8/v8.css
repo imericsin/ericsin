@@ -18,7 +18,7 @@
   --gap: clamp(12px, 0.875vw, 22px);
   --foot: var(--margin);
   --two: calc((var(--x) + var(--margin) - var(--gap) * 1.5) / 2);
-  --lead: clamp(14px, 1.18vw, 29px);     /* the bio, the one larger size */
+  --lead: clamp(14px, 1.062vw, 26px);     /* the bio, the one larger size */
   --cols: calc(var(--x) - var(--margin) - var(--gap)) repeat(4, minmax(0, 1fr));
   --side: calc(var(--x) - var(--margin) - var(--gap) * 1.5); /* the large logo */
   --mark: calc(var(--side) * 1.004);     /* the 7 stops just short of the file's edge */
@@ -69,7 +69,7 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
 .index__photo img { display: block; width: 100%; height: auto; }
 .index__words { grid-area: 1 / 4 / 2 / 6; }
 .index__words > * + * { margin-top: 1.43em; text-wrap: balance; }
-.index__words > .bio { max-width: 21.8em; margin-top: -0.305em; } /* capitals level with the portrait; breaks as drawn */
+.index__words > .bio { max-width: 21.8em; margin-top: -0.12em; } /* 3px below the portrait's top edge, by eye: exactly level looks too high. Breaks as drawn */
 .index__words > .bio + * { margin-top: 1.9em; }
 .index__facts, .index__jobs { grid-row: 2; margin: 3.2em 0 0; }
 .index__facts { grid-column: 2 / 4; }
@@ -129,7 +129,7 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
 
 /* ── Tablet and phone ── */
 @media (max-width: 1023px) {
-  :root { --margin: 24px; --x: var(--margin); --two: var(--margin); --bar: 56px; --head: 64px; --space: 56px; --lead: 17px; --cols: repeat(2, minmax(0, 1fr)); }
+  :root { --margin: 24px; --x: var(--margin); --two: var(--margin); --bar: 56px; --head: 64px; --space: 56px; --lead: 15.3px; --cols: repeat(2, minmax(0, 1fr)); }
   .dock { inset: 0 0 auto; display: flex; justify-content: space-between; height: var(--bar); padding: 19px var(--margin) 0; background: var(--bg); }
   .dock::before, .legal, .dock .links, .mark { display: none; }
   .dock .logo { display: block; }
