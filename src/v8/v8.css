@@ -18,6 +18,7 @@
   --gap: clamp(12px, 0.875vw, 22px);
   --foot: var(--margin);
   --two: calc((var(--x) + var(--margin) - var(--gap) * 1.5) / 2); /* exactly halfway along the rows */
+  --lead: clamp(15px, 1.24vw, 30px);     /* the bio, the one larger size */
   --side: calc(var(--x) - var(--margin) - var(--gap) * 1.5); /* how wide the left side's rows and logo are */
   --mark: calc(var(--side) * 1.004);     /* the 7 stops just short of the file's edge */
   --x: 40vw;
@@ -51,7 +52,8 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 /* The copy starts 3em under the logo (its E is 0.2252 of the logo's width tall) and grows down. */
 .side__copy { position: absolute; left: var(--margin); top: calc(var(--margin) + var(--mark) * 0.2252 + 2.65em); width: var(--side); line-height: 1.43; animation: fade var(--t-swap) ease; }
 .side__copy > * { max-width: 26em; }
-.side .bio { width: 17.4em; } /* breaks after "currently" and "Designer", as drawn */
+.side .bio { width: 21.8em; max-width: none; } /* breaks after "across" and "serving", as drawn */
+.bio { font-size: var(--lead); line-height: 1.33; letter-spacing: -0.015em; }
 .bar .logo { display: none; }
 .legal { position: absolute; left: var(--margin); bottom: var(--foot); margin: 0; line-height: 1.286; white-space: nowrap; }
 .side .links { position: absolute; left: var(--two); bottom: var(--foot); line-height: 1.286; }
@@ -137,7 +139,7 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
 
 /* ── Tablet and phone: one column ── */
 @media (max-width: 1023px) {
-  :root { --margin: 24px; --x: var(--margin); --two: var(--margin); --bar: 56px; --head: 64px; --space: 56px; }
+  :root { --margin: 24px; --x: var(--margin); --two: var(--margin); --bar: 56px; --head: 64px; --space: 56px; --lead: 18px; }
   .bar { inset: 0 0 auto; height: var(--bar); }
   .bar::before { content: ""; position: absolute; inset: 0; background: var(--bg); backdrop-filter: none; mask: none; }
   .mark, .pages__n, .pages img { display: none; }

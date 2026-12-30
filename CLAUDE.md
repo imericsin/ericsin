@@ -101,7 +101,7 @@ versions after changing any of those.
   original site and a Directory overlay were there first; all dropped.
 - The current row is black, the others gray, on every page. Home is called "Index"; a project counts as
   Index.
-- PP Neue Montreal 500, one size for everything; black and gray only. Small squares in
+- PP Neue Montreal 500, one size for everything but the bio (`--lead`); black and gray only. Small squares in
   each project's colour, mono, all caps, rulers and an archive mix on Home were tried and dropped.
 - Home is two columns of whole thumbnails with a soft blur at the bottom, from the original site
   (Eric's screenshot): odd projects left, even right, one column below 768px. One big card per
