@@ -118,6 +118,7 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
 .head.duo__head { display: none; }
 .duo__pic { position: sticky; top: var(--margin); height: calc(100svh - var(--margin) * 2); overflow: hidden; background: #f0f0f0; }
 .duo__pic > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--t-swap) var(--ease-out); }
+.duo__pic > :first-child { object-position: 28% 50%; } /* tall crops keep the whole profile */
 .duo__pic > :not([data-on]) { opacity: 0; }
 .duo__side { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space); min-height: calc(100svh - var(--margin) * 2); margin-top: -0.072em; }
 .duo .role__line { grid-template-columns: 1fr auto; }
