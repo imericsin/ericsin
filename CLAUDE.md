@@ -96,7 +96,7 @@ reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks, so chec
 versions after changing any of those.
 
 - Fixed left side, from Eric's mockup: large logo, copy above the three page rows (`Nav.tsx`: number,
-  name on `--two`, arrow), small logo and links. The work is on the right. The left side sits outside
+  name on `--two`, arrow), copyright line (Eric's words, in place of a small logo) and links. The work is on the right. The left side sits outside
   `main`, so page changes only dissolve the work. A numbered project list, the time rows from the
   original site and a Directory overlay were there first; all dropped.
 - On Home every row is black, as drawn. On any other page only the current one is.
@@ -111,7 +111,7 @@ versions after changing any of those.
   share a top bar, an em dash before the current one.
 - The Home bio stays on the left everywhere except project pages, which show their overview (Eric:
   "keep the text from the home persistent").
-- Close, first in a project's sticky labels (right end below 1024px), returns to Home at that project
+- "← Back", first in a project's sticky labels, returns to Home at that project
   (`state.at`, read by `useScrollMemory`).
 - About: portrait beside Eric's words, then one table: jobs, then facts and the email. All type
   starts on one of three column edges with one leading (Eric: "the typography layout is all over
@@ -121,4 +121,4 @@ versions after changing any of those.
 - Archives is equal squares, two to a row, each piece
   whole inside. `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`.
 - The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.
-- YT / LI / TH / IG sit on the small logo's line (Eric's pick). The email is on About.
+- YT / LI / TH / IG sit on the copyright line (Eric's pick), at its right end below 1280px. The email is on About.

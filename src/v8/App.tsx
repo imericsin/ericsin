@@ -52,6 +52,7 @@ export default function App() {
         <div className="side__copy" key={slug}>
           {slug ? study && <Overview study={study} /> : <Bio />}
         </div>
+        <p className="legal">© 2026 Eric Sin — Selected Works</p>
         <Links />
       </aside>
       <Routes>
