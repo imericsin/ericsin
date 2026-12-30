@@ -19,7 +19,7 @@
   --margin: clamp(20px, 1.875vw, 48px);
   --gap: clamp(12px, 0.875vw, 22px);
   --foot: var(--margin);
-  --two: 19vw;
+  --two: calc((var(--x) + var(--margin) - var(--gap) * 1.5) / 2); /* exactly halfway along the rows */
   --x: 40vw;
   --head: calc(var(--margin) + 5em);     /* labels, then where the images start */
   --space: clamp(48px, 5vw, 120px);      /* between projects */

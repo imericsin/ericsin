@@ -96,7 +96,7 @@ reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks, so chec
 versions after changing any of those.
 
 - Fixed left side, from Eric's mockup: large logo, copy above the three page rows (`Nav.tsx`: number,
-  name on `--two`, arrow), copyright line (Eric's words, in place of a small logo) and links. The work is on the right. The left side sits outside
+  name on `--two`, exactly halfway along the row; arrow), copyright line (Eric's words, in place of a small logo) and links. The work is on the right. The left side sits outside
   `main`, so page changes only dissolve the work. A numbered project list, the time rows from the
   original site and a Directory overlay were there first; all dropped.
 - The current row is black, the others gray, on every page. Home is called "Index"; a project counts as
