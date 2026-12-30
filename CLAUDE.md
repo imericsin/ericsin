@@ -105,7 +105,7 @@ versions after changing any of those.
 - All type starts on the same edges, from `--cols`: the margin, `--x` (portrait, names, overviews, the page links),
   then halves and quarters of the rest. Eric notices near-misses; don't add an edge or position by eye.
 - PP Neue Montreal 500, two sizes: `--body`, and `--lead` for the bio and page links; black and gray only.
-- The portrait crops a little at the bottom so Index fits 1600 x 900 without scrolling.
+- The portrait keeps its shape at every size; the text under it may scroll (Eric's call, over fitting one screen).
 - Work (`/work`) is whole thumbnails in three columns (two on tablets, one on phones), dealt in order, with a soft
   blur at the bottom. Archives is equal squares on the same three columns, each piece whole inside.
 - A project: sticky labels, its overview under its name, then the images. "← Back" returns to Work at that
