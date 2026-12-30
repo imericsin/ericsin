@@ -4,18 +4,6 @@ import Go from '../v7/Go'
 import { fog, useEntrance } from '../v7/motion'
 import { dates, sizeOf, Thumb } from '../v7/shared'
 
-/** The bottom of the window goes soft, as on the original site: each layer blurs
-    twice as much as the last, over the next eighth of the height. */
-const Fade = () => (
-  <div className="fade" aria-hidden>
-    {[0.2, 0.4, 0.8, 1.6, 3.1, 6.3, 12.5, 25].map((blur, i) => {
-      const at = i * 12.5
-      const mask = `linear-gradient(transparent ${at}%, #000 ${at + 12.5}%, #000 ${at + 25}%, transparent ${at + 37.5}%)`
-      return <div key={blur} style={{ backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)`, mask, WebkitMask: mask }} />
-    })}
-  </div>
-)
-
 /** One project: its thumbnail, whole, over its name. */
 function Piece({ card }: { card: WorkCard }) {
   const { width = 4, height = 3 } = sizeOf(decodeURI(card.thumb))
@@ -52,7 +40,6 @@ export default function Work({ cards }: { cards: WorkCard[] }) {
           </div>
         ))}
       </div>
-      <Fade />
     </main>
   )
 }

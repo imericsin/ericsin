@@ -4,6 +4,19 @@ import { Links } from './Copy'
 
 export const PAGES = [['Index', '/'], ['Work', '/work'], ['Archives', '/archives']]
 
+/** What scrolls under the bottom line blurs before it fades to white (the white is
+    the dock's own): each layer blurs twice as much as the last, a step further down. */
+const Fade = ({ work }: { work: boolean }) => (
+  <div className="fade" data-work={work || undefined} aria-hidden>
+    {[0.2, 0.4, 0.8, 1.6, 3.1, 6.3, 12.5, 25].map((blur, i) => {
+      const at = i * STEP
+      const mask = `linear-gradient(transparent ${at}%, #000 ${at + STEP}%, #000 ${i < 7 ? `${at + 2 * STEP}%, transparent ${at + 3 * STEP}%` : '100%'})`
+      return <div key={blur} style={{ backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)`, mask, WebkitMask: mask }} />
+    })}
+  </div>
+)
+const STEP = 8 // % of the fade's height
+
 /**
  * One line at the bottom of every page: copyright, links, then the three pages
  * (Eric's mockup). Below 1024px it is a bar at the top with the small logo.
@@ -13,13 +26,16 @@ export default function Nav() {
   const { pathname } = useLocation()
   const here = pathname.startsWith('/work/') ? '/work' : pathname
   return (
-    <header className="dock">
-      <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v7/logo.svg" width={68} height={16} alt="" /></Go>
-      <p className="legal">© 2026 Eric Sin — Selected Works</p>
-      <Links />
-      <nav className="pages" aria-label="Pages">
-        {PAGES.map(([label, to]) => <Go key={to} to={to} aria-current={to === pathname ? 'page' : to === here || undefined}>{label}</Go>)}
-      </nav>
-    </header>
+    <>
+      <Fade work={pathname === '/work'} />
+      <header className="dock">
+        <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v7/logo.svg" width={68} height={16} alt="" /></Go>
+        <p className="legal">© 2026 Eric Sin — Selected Works</p>
+        <Links />
+        <nav className="pages" aria-label="Pages">
+          {PAGES.map(([label, to]) => <Go key={to} to={to} aria-current={to === pathname ? 'page' : to === here || undefined}>{label}</Go>)}
+        </nav>
+      </header>
+    </>
   )
 }

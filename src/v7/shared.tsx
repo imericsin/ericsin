@@ -79,11 +79,11 @@ export function Thumb({ card }: { card: WorkCard }) {
   )
 }
 
-/** Wraps each word for the mask; a no-break space holds two together. Links stay whole, to keep their underline. */
+/** Wraps each word for the mask; a no-break space holds two together, and a line may break after a dash. Links stay whole, to keep their underline. */
 function words(node: ReactNode): ReactNode {
   return Children.map(node, child => {
     if (typeof child === 'string') {
-      return child.split(/([ \n]+)/).map((w, i) => (w.trim() ? <span key={i} className="mask">{w}</span> : w))
+      return child.split(/([ \n]+|(?<=[a-z]—))/).map((w, i) => (w.trim() ? <span key={i} className="mask">{w}</span> : w))
     }
     if (!isValidElement<{ children?: ReactNode }>(child)) return child
     if (child.type !== 'span') return <span className="mask">{child}</span>

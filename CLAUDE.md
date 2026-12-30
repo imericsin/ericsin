@@ -100,14 +100,14 @@ versions after changing any of those.
   only its content, at full width, with no logo or bio (Eric: "made the other pages just purely for the content").
 - One line at the bottom of every page (`Nav.tsx`, outside `main`, so it never dissolves): copyright, YT / LI / TH / IG,
   then Index / Work / Archives at the bio's size. Current page black, others gray; a project counts as Work.
-  Pages fade to white under it. Below 1024px it is a top bar with the small logo, an em dash before the current
+  Pages blur, then fade to white, under it (`Fade`); nothing may show behind the links. Below 1024px it is a top bar with the small logo, an em dash before the current
   page, and the social links go to the end of Index.
 - All type starts on the same edges, from `--cols`: the margin, `--x` (portrait, names, overviews, the page links),
   then halves and quarters of the rest. Eric notices near-misses; don't add an edge or position by eye.
 - PP Neue Montreal 500, two sizes: `--body`, and `--lead` for the bio and page links; black and gray only.
+- On Index the logo stays fixed and the rest scrolls past it (Eric's ask).
 - The portrait keeps its shape at every size; the text under it may scroll (Eric's call, over fitting one screen).
-- Work (`/work`) is whole thumbnails in three columns (two on tablets, one on phones), dealt in order, with a soft
-  blur at the bottom. Archives is equal squares on the same three columns, each piece whole inside.
+- Work (`/work`) is whole thumbnails in three columns (two on tablets, one on phones), dealt in order. Archives is equal squares on the same three columns, each piece whole inside.
 - A project: sticky labels, its overview under its name, then the images. "← Back" returns to Work at that
   project (`state.at`, read by `useScrollMemory`).
 - Before this (commit 71364cf): a fixed left side with the logo, bio and page rows, Home as two columns of work,
