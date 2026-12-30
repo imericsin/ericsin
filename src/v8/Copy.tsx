@@ -20,7 +20,7 @@ export const Links = () => (
 
 /** On the left of every page but a project's, where that project's overview goes. */
 export const Bio = () => (
-  <p className="bio">Eric Sin is a designer &amp; creator, with 20 years across streaming, finance, AI and GRC. Currently serving as Staff Product Designer, NCXD at Netflix, Inc.</p>
+  <p className="bio">Eric Sin is a designer &amp; creator, currently serving as Staff Product Designer on&nbsp;the&nbsp;NCXD team at Netflix, Inc.</p>
 )
 
 /** A project's overview, on the left of its page. */

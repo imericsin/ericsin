@@ -95,19 +95,19 @@ path; v8 runs under the router basename `/new`. It loads `v7.css` and then `v8.c
 reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks, so check both
 versions after changing any of those.
 
-- Fixed left side, from Eric's mockup: large logo, copy above the three page rows (`Nav.tsx`: number,
+- Fixed left side, from Eric's mockup: logo as wide as the page rows, copy under it, then at the bottom the rows (`Nav.tsx`: number,
   name on `--two`, exactly halfway along the row; arrow), copyright line (Eric's words, in place of a small logo) and links. The work is on the right. The left side sits outside
   `main`, so page changes only dissolve the work. A numbered project list, the time rows from the
   original site and a Directory overlay were there first; all dropped.
 - The current row is black, the others gray, on every page. Home is called "Index"; a project counts as
   Index.
-- PP Neue Montreal 500, one size for everything but the bio (`--lead`); black and gray only. Small squares in
+- PP Neue Montreal 500, one size for everything; black and gray only. Small squares in
   each project's colour, mono, all caps, rulers and an archive mix on Home were tried and dropped.
 - Home is two columns of whole thumbnails with a soft blur at the bottom, from the original site
   (Eric's screenshot): odd projects left, even right, one column below 768px. One big card per
   project, with and without image pairs, was tried and dropped.
-- A project's overview takes the bio's place, at body size, growing upward. It has to clear the large
-  logo; the longest now is 680 characters.
+- A project's overview takes the bio's place, growing down, up to 26em wide. It has to clear the rows;
+  the longest now is 680 characters. Smaller logos (with the bio above the rows, or beside it) were tried first.
 - Below 1024px the left side is gone: the copy moves into the page, and the small logo and the links
   share a top bar, an em dash before the current one.
 - The Home bio stays on the left everywhere except project pages, which show their overview (Eric:
