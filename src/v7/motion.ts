@@ -57,10 +57,12 @@ const places: Record<string, number> = (() => {
 export const place = (name: string) => places[name] ?? 0
 export const remember = (name: string, at: number) => { places[name] = at }
 
-/** New pages open at the top; back, forward and reload return to where they were. */
+/** New pages open at the top, or at the piece named by `state.at`; back, forward
+    and reload return to where they were. */
 export function useScrollMemory() {
-  const { key, pathname } = useLocation()
+  const { key, pathname, state } = useLocation()
   const type = useNavigationType()
+  const at: string | undefined = state?.at
 
   useEffect(() => {
     history.scrollRestoration = 'manual'
@@ -72,7 +74,13 @@ export function useScrollMemory() {
   // Before paint, so a page is never seen at the last one's position.
   useLayoutEffect(() => {
     const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
-    const target = type === 'POP' && (loaded || entry?.type !== 'navigate') ? place(key) : 0
+    const back = type === 'POP' && (loaded || entry?.type !== 'navigate')
+    const where = () => {
+      if (back) return place(key)
+      const piece = at && document.querySelector(`[data-slug="${CSS.escape(at)}"]`)
+      return piece ? Math.round(piece.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(piece).scrollMarginTop)) : 0
+    }
+    const target = where()
     window.scrollTo(0, target)
 
     const onScroll = () => remember(key, window.scrollY)
@@ -81,7 +89,7 @@ export function useScrollMemory() {
     // Content that is still loading may not be tall enough yet. Keep trying as
     // it grows, but never against someone who has started to scroll.
     let give = () => {}
-    if (target > 0 && Math.abs(window.scrollY - target) > 1) {
+    if (back && target > 0 && Math.abs(window.scrollY - target) > 1) {
       const events = ['wheel', 'touchstart', 'keydown', 'pointerdown']
       const watch = new ResizeObserver(() => {
         window.scrollTo(0, target)
@@ -93,7 +101,7 @@ export function useScrollMemory() {
       events.forEach(e => window.addEventListener(e, give, { passive: true }))
     }
     return () => { window.removeEventListener('scroll', onScroll); give() }
-  }, [key, type])
+  }, [key, type, at])
 
   // After the new page has mounted, so it could still ask where it came from.
   useEffect(() => { loaded = true; last = pathname; seen.add(pathname) }, [pathname])

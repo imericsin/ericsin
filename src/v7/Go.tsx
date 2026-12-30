@@ -19,13 +19,14 @@ interface Props extends Omit<LinkProps, 'to'> {
  * moment on click if need be. What is on screen stays until the next page can
  * replace it whole, then dissolves. The last link pressed wins.
  */
-export default function Go({ to, onClick, ...rest }: Props) {
+export default function Go({ to, state, onClick, ...rest }: Props) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const warm = () => { void prepare(to) }
   return (
     <Link
       to={to}
+      state={state}
       onPointerEnter={warm}
       onPointerDown={warm}
       onFocus={warm}
@@ -38,7 +39,7 @@ export default function Go({ to, onClick, ...rest }: Props) {
         if (mine !== latest) return
         const same = to === pathname
         if (!same) await leave()
-        if (mine === latest) navigate(to, { replace: same })
+        if (mine === latest) navigate(to, { replace: same, state })
       }}
       {...rest}
     />

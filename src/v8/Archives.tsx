@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ArchiveItem } from '../v7/content'
 import { fog, useEntrance } from '../v7/motion'
 import { boxOf, INLINE_VIDEO_MAX_BYTES, isVideo, nameOf, srcOf, useArchives, useViewer } from '../v7/pages/Archives'
+import { Close } from './Index'
 import { LoopVideo } from '../v7/shared'
 
 /** "within-logo-animation" reads "Within logo animation". */
@@ -62,6 +63,7 @@ export default function Archives() {
         <p>{year || (items[0] && yearOf(items[0]))}</p>
         <div><h1 className="label">Archives</h1></div>
         {items.length > 0 && <div className="head__role"><p>{items.length} pieces</p><p className="quiet">{yearOf(items[items.length - 1])}—{yearOf(items[0])}</p></div>}
+        <Close className="head__year" />
       </header>
       <div className="archives__grid">
         {items.map((item, i) => <Piece key={item.filename} item={item} onOpen={() => open(i)} />)}

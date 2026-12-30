@@ -32,7 +32,7 @@ export default function App() {
   const [scrolled, setScrolled] = useState('')
   const context = usePageContext(all, null)
   const slug = matchPath('/work/:slug', decodeURIComponent(pathname))?.params.slug
-  const active = slug ?? (pathname === '/' ? scrolled || cards[0]?.slug : pathname.slice(1))
+  const open = slug ?? pathname.slice(1)
   const study = useStudy(slug ?? '')
 
   useScrollMemory()
@@ -60,7 +60,7 @@ export default function App() {
         <div className="side__copy" key={slug} data-long={slug && ''}>
           {slug ? study && <Overview study={study} /> : <Bio />}
         </div>
-        <Index cards={cards} active={active} />
+        <Index cards={cards} open={open} inView={open ? '' : scrolled || cards[0]?.slug} />
         <Links />
       </aside>
       <Routes>

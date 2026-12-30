@@ -107,8 +107,13 @@ versions after changing any of those.
 - Below 1024px it is one column, and the list lives in the Directory.
 - The Home bio stays on the left everywhere except project pages, which show their overview (Eric:
   "keep the text from the home persistent").
-- About: portrait beside the words, then the résumé and short lists, all on the four label columns.
-  `WORK` in `About.tsx` links jobs to projects.
+- The list says two things that must never look alike (Eric's note). Home: every name black, the
+  square alone marks the project scrolled to (`data-in-view`). A page open: its row black, the rest
+  gray, and its year becomes Close (`aria-current`), which returns to Home at that project
+  (`state.at`, read by `useScrollMemory`). Below 1024px Close sits in the page's sticky labels.
+- About is one screen: portrait, Eric's words, the résumé. Pointing at a job swaps the portrait for
+  work from it (`WORK` in `About.tsx`: picture, crop, linked projects). `?v=a` and `?v=b` are two
+  other versions for Eric to compare; delete the ones not picked.
 - Archives is equal squares, two to a row on the halves of Home's image pairs, each piece
   whole inside. `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`.
 - The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.

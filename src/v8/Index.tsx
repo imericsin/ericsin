@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import type { WorkCard } from '../hooks/useWorkIndex'
 import { archives, type ArchiveItem } from '../v7/content'
 import Go from '../v7/Go'
@@ -6,28 +6,53 @@ import { accent, number, short, year } from './projects'
 
 const NONE: ArchiveItem[] = []
 
-/** The numbered list. It never moves; the work changes beside it. */
-export default function Index({ cards, active }: { cards: WorkCard[]; active?: string }) {
+/** Leaves an open page for Home, at the project it came from. */
+export const Close = ({ slug, className }: { slug?: string; className?: string }) => (
+  <Go to="/" state={{ at: slug }} className={className}><Shut /></Go>
+)
+const Shut = () => <span className="shut">Close<img src="/v7/plus.svg" width={8} height={8} alt="" /></span>
+
+/** One line of the list. While its page is open it says Close, and does that. */
+function Row({ to, slug, open, inView, last, children, style }: {
+  to: string; slug: string; open: boolean; inView?: boolean; last: ReactNode; children: ReactNode; style?: CSSProperties
+}) {
+  return (
+    <Go to={open ? '/' : to} state={open ? { at: slug } : undefined} aria-current={open ? 'page' : undefined} data-in-view={inView || undefined} style={style}>
+      {children}
+      {open ? <Shut /> : <span>{last}</span>}
+    </Go>
+  )
+}
+
+/**
+ * The list on the left. It never moves; the work changes beside it. It says two
+ * different things: on Home every row is black and the square alone marks the
+ * project scrolled to; on a page, that page's row stays black, the rest go gray.
+ */
+export default function Index({ cards, open, inView }: { cards: WorkCard[]; open: string; inView?: string }) {
   const [pieces, setPieces] = useState(() => archives.peek() ?? NONE)
   useEffect(() => { void archives.load().then(setPieces) }, [])
   const years = pieces.map(p => p.date.slice(-4)).sort()
 
   return (
-    <nav className="index" aria-label="Projects">
+    <nav className="index" aria-label="Pages" data-open={open || undefined}>
       {cards.map((c, i) => (
-        <Go key={c.slug} to={`/work/${c.slug}`} data-active={c.slug === active || undefined} style={{ '--accent': accent(c.slug) } as CSSProperties}>
+        <Row key={c.slug} to={`/work/${c.slug}`} slug={c.slug} open={c.slug === open} inView={c.slug === inView} last={year(c)} style={{ '--accent': accent(c.slug) } as CSSProperties}>
           <span>{number(i)}</span>
           <span>{short(c.name)}<i className="dot" /></span>
           <span className="index__type">{c.scope.split(', ').filter(s => s !== 'Design Systems').slice(0, 2).join(', ')}</span>
-          <span>{year(c)}</span>
-        </Go>
+        </Row>
       ))}
-      <Go to="/archives" data-active={active === 'archives' || undefined}>
+      <Row to="/archives" slug="archives" open={open === 'archives'} last={years.length > 0 && `${years[0]}—${years[years.length - 1].slice(-2)}`}>
         <span>+</span>
         <span>Archives</span>
         <span className="index__type">{pieces.length > 0 && `${pieces.length} pieces`}</span>
-        <span>{years.length > 0 && `${years[0]}—${years[years.length - 1].slice(-2)}`}</span>
-      </Go>
+      </Row>
+      <Row to="/about" slug="about" open={open === 'about'} last="2006—26">
+        <span>+</span>
+        <span>About</span>
+        <span className="index__type">Eric Sin</span>
+      </Row>
     </nav>
   )
 }

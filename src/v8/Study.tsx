@@ -27,7 +27,7 @@ export default function Study({ cards }: { cards: WorkCard[] }) {
 
   return (
     <main className="study" data-enter={entrance}>
-      <Head card={cards[n]} n={n} as="h1" />
+      <Head card={cards[n]} n={n} open />
       <div className="stacked-copy"><Overview study={study} /></div>
       <Block block={hero} hero={slug} />
       {rest && <section className="study__text"><Prose>{rest}</Prose></section>}
