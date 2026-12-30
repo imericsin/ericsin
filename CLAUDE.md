@@ -111,9 +111,10 @@ versions after changing any of those.
   square alone marks the project scrolled to (`data-in-view`). A page open: its row black, the rest
   gray, and its year becomes Close (`aria-current`), which returns to Home at that project
   (`state.at`, read by `useScrollMemory`). Below 1024px Close sits in the page's sticky labels.
-- About is one screen: portrait, Eric's words, the résumé. Pointing at a job swaps the portrait for
-  work from it (`WORK` in `About.tsx`: picture, crop, linked projects). A
-  version framed like a project page and one that scrolled job by job were tried and dropped.
+- About: portrait beside Eric's words, with worked with / skills / education ending on the portrait's
+  bottom edge, then the résumé on the four columns. No label on top and no rules, so it doesn't
+  read as a second list. `WORK` in `About.tsx` links jobs to projects. Tried and dropped: a
+  portrait that swaps for work on hover, a project-page frame, a job-by-job scroll.
 - Archives is equal squares, two to a row on the halves of Home's image pairs, each piece
   whole inside. `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`.
 - The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.

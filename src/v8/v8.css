@@ -91,30 +91,34 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
 .study__next { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gap); padding-block: var(--space) calc(var(--space) * 0.5); }
 .study__next > :first-child { color: var(--ink-2); }
 
-/* ── About ── */
-.study.about { gap: 0; }
-.about__text { max-width: 38em; }
-.roles { border-top: 1px solid var(--line); }
-.role { border-bottom: 1px solid var(--line); }
-.role__line { position: relative; display: grid; grid-template-columns: 1fr 1.2fr 6.4em; column-gap: var(--gap); width: 100%; padding-block: 0.6em; line-height: 1.286; transition: color var(--t-press) ease; }
-.role__line > :nth-child(2), .role__line > :nth-child(3) { color: var(--ink-2); }
-.role__line > :nth-child(3) { text-align: right; }
+/* ── About: the portrait and Eric's words end on the same line, then the résumé.
+   No labels on top (the list says where we are) and no rules, so it doesn't read as
+   a second copy of the list beside it ── */
+.study.about { gap: 0; padding-top: var(--margin); }
+.about > .head { display: none; }
+.me { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.me__photo { align-self: start; }
+.me__photo img { display: block; width: 100%; height: auto; }
+.me__side { display: flex; flex-direction: column; justify-content: space-between; gap: 2.4em; margin-top: -0.072em; }
+.me__side > .prose { max-width: 30em; }
+.facts { display: grid; gap: 0.7em; line-height: 1.286; margin-bottom: -0.25em; }
+.facts > div { display: grid; grid-template-columns: max(25%, 6.2em) 1fr; column-gap: var(--gap); }
+.facts dt { color: var(--ink-2); }
+.facts dd { margin: 0; text-wrap: balance; }
+.roles { margin-block: calc(var(--space) * 0.6); }
+.role__line {
+  position: relative;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap);
+  width: 100%; padding-block: 0.36em; line-height: 1.286;
+}
+.role__line > :first-child { color: var(--ink-2); }
+.role__line > :nth-child(3) { grid-column: 3 / -1; padding-right: 24px; }
+.role__line > img { position: absolute; right: 0; top: calc(50% - 4px); transition: transform var(--t-swap) var(--ease-out); }
+.role[data-open="true"] .role__line > img { transform: rotate(45deg); }
 .role__more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--t-swap) var(--ease-out), visibility var(--t-swap); }
 .role__more > div { overflow: hidden; }
 .role[data-open="true"] .role__more { grid-template-rows: 1fr; visibility: visible; }
-.role__text { max-width: 38em; padding: 0.2em 0 2em; }
-/* One screen; the picture stays and follows the list */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--gap) * 2); padding-top: var(--margin); }
-.head.duo__head { display: none; }
-.duo__pic { position: sticky; top: var(--margin); height: calc(100svh - var(--margin) * 2); overflow: hidden; background: #f0f0f0; }
-.duo__pic > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--t-swap) var(--ease-out); }
-.duo__pic > :first-child { object-position: 28% 50%; } /* tall crops keep the whole profile */
-.duo__pic > :not([data-on]) { opacity: 0; }
-.duo__side { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space); min-height: calc(100svh - var(--margin) * 2); margin-top: -0.072em; }
-.duo .role__line { grid-template-columns: 1fr auto; }
-.duo .role__line > :nth-child(2) { grid-area: 2 / 1; }
-.duo .role__line > :nth-child(3) { grid-area: 1 / 2; }
-.role__pic { display: none; }
+.role__text { width: calc(50% - var(--gap) / 2); margin-left: auto; padding: 0.2em 24px 2em 0; }
 
 /* ── Archives: a wall of equal squares, on the halves Home's pairs use ── */
 .archives__grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--space) * 0.6) var(--gap); padding-bottom: var(--space); }
@@ -141,7 +145,7 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
 @media (hover: hover) and (pointer: fine) {
   .index a:hover > * { color: var(--ink) !important; }
   .index[data-open] a:hover, .links a:hover, .study__next:hover > :first-child { color: var(--ink); }
-  button.role__line:hover > * { color: var(--ink); }
+  button.role__line:hover > :first-child { color: var(--ink); }
 }
 
 /* Short windows: rows tighten so the list stays clear of the copy above it */
@@ -184,13 +188,9 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
   .head__year { display: block; }
   a.head__year { position: relative; }
   a.head__year::after { content: ""; position: absolute; inset: -14px; }
-  .head.duo__head { display: grid; grid-template-columns: 1fr auto; }
-  .duo { grid-template-columns: 1fr; gap: 24px; padding: 0; }
-  .duo__pic { position: relative; top: 0; height: auto; aspect-ratio: 1; }
-  .duo__pic > :first-child { opacity: 1 !important; } /* each job's picture opens with it */
-  .duo__pic > :not(:first-child) { display: none; }
-  .duo__side { min-height: 0; margin: 0; padding: 0 0 32px; gap: 32px; }
-  .duo .role__pic { display: block; width: 100%; height: auto; margin-bottom: 1em; }
+  .study.about { padding-top: var(--bar); }
+  .about > .head { display: grid; grid-template-columns: 1fr auto; }
+  .me__side { margin-top: 0; }
   .piece { scroll-margin-top: var(--bar); }
   .menu__inner { display: flex; flex-direction: column; gap: 40px; padding: 80px var(--margin) 20px; }
   .menu__inner > :not(.directory) { position: static; width: auto; justify-self: start; }
@@ -206,11 +206,15 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
   .study__text > .prose { grid-column: 1; }
   .study__pair { row-gap: 9px; }
   .study__next { grid-template-columns: 3.1em 1fr; }
-  .role__line { grid-template-columns: 1fr auto; row-gap: 2px; }
-  .role__line > :nth-child(2) { grid-area: 2 / 1; }
-  .role__line > :nth-child(3) { grid-area: 1 / 2; }
+  .me { grid-template-columns: 1fr; gap: 20px; }
+  .role__line { grid-template-columns: 1fr auto; row-gap: 2px; padding-block: 0.55em; padding-right: 22px; }
+  .role__line > :first-child { grid-area: 1 / 2; }
+  .role__line > :nth-child(2) { grid-area: 1 / 1; }
+  .role__line > :nth-child(3) { grid-area: 2 / 1; color: var(--ink-2); padding: 0; }
+  .role__line > img { top: calc(0.55em + 5px); }
+  .role__text { width: auto; padding-right: 0; }
   .archives__grid { row-gap: 28px; }
   .archive__line .quiet { display: none; } /* the label at the top says it */
 }
 
-@media (prefers-reduced-motion: reduce) { .role__more { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .role__line > img, .role__more { transition: none; } }
