@@ -92,31 +92,34 @@ Both read the same content: `public/work`, `public/archives`,
 
 A second version for Eric to compare with v7, after helioteles.com. `main.tsx` picks one by
 path; v8 runs under the router basename `/new`. It loads `v7.css` and then `v8.css`, and
-reuses v7's motion, `Go`, Directory, archive viewer, `Job` rows and case study blocks, so check both
+reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks, so check both
 versions after changing any of those.
 
 - Fixed left side (copy, numbered index) and the work on the right. The left side sits outside
   `main`, so page changes only dissolve the work.
 - PP Neue Montreal 500 at one size for everything; black and gray only, plus one small square in
   the project's colour. Mono, all caps, rulers and an archive mix on Home were tried and dropped.
-- `projects.json` holds each project's colour and the two images under its hero on Home,
-  which are off for now (`PAIRS` in `Home.tsx`). Run
-  `npm run media` after changing it, and restart Vite if new stills don't show.
+- Navigation is three links (`Nav.tsx`), always on screen: top left, or beside the logo below
+  1024px. Eric found the Directory overlay redundant next to the list; v7 still has it.
+- Home is two columns of whole thumbnails with a soft blur at the bottom, from the original site
+  (Eric's screenshot): odd projects left, even right, one column below 768px. One big card per
+  project, with and without image pairs, was tried and dropped.
+- `projects.json` holds each project's colour.
 - The overview goes in the left copy. Past about 480 characters (`ROOM` in `Copy.tsx`) its
   later paragraphs move to the right, so the copy never runs into the index.
-- Below 1024px it is one column, and the list lives in the Directory.
+- Below 1024px the left side is gone: the copy moves into the page and the list is hidden.
 - The Home bio stays on the left everywhere except project pages, which show their overview (Eric:
   "keep the text from the home persistent").
-- The list says two things that must never look alike (Eric's note). Home: every name black, the
-  square alone marks the project scrolled to (`data-in-view`). A page open: its row black, the rest
-  gray, and its year becomes Close (`aria-current`), which returns to Home at that project
-  (`state.at`, read by `useScrollMemory`). Below 1024px Close sits in the page's sticky labels.
-- About: portrait beside Eric's words, with worked with / skills / education ending on the portrait's
+- The list says two things that must never look alike (Eric's note). Home: every name black, squares
+  alone mark the projects on screen, or the one pointed at (`data-in-view`). A project open: its row
+  black, the rest gray, and its year becomes Close (`aria-current`), which returns to Home at that
+  project (`state.at`, read by `useScrollMemory`). Below 1024px Close sits in the sticky labels.
+- About: portrait beside Eric's words, with the facts and the email ending on the portrait's
   bottom edge, then the résumé on the four columns. No label on top and no rules, so it doesn't
   read as a second list. `WORK` in `About.tsx` links jobs to projects. Tried and dropped: a
   portrait that swaps for work on hover, a project-page frame, a job-by-job scroll.
-- Archives is equal squares, two to a row on the halves of Home's image pairs, each piece
+- Archives is equal squares, two to a row, each piece
   whole inside. `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`.
 - The logo is set on a line of text so it shares its neighbours' baseline; don't position it by eye.
-- The left copy starts on Directory's baseline and YT / LI / TH / IG sit on the logo's (Eric's pick). The
-  open menu puts the email in the links' exact spot; it shows nowhere else.
+- The left copy starts on the first link's baseline and YT / LI / TH / IG sit on the logo's (Eric's
+  pick). The email is on About.

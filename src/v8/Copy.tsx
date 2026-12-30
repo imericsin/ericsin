@@ -5,8 +5,8 @@ import { Prose } from '../v7/pages/CaseStudy'
 
 const SHORT: Record<string, string> = { YouTube: 'YT', LinkedIn: 'LI', Threads: 'TH', Instagram: 'IG' }
 
-/** YT / LI / TH / IG, on the logo's line at the bottom of the left side. The
-    open menu shows the email in the same spot, and nowhere else does. */
+/** YT / LI / TH / IG, on the logo's line at the bottom of the left side. The email
+    is on About. */
 export const Links = () => (
   <p className="links">
     {SOCIALS.map((s, i) => (

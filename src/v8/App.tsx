@@ -4,7 +4,6 @@ import CommandPalette from '../components/CommandPalette'
 import { usePageContext } from '../hooks/usePageContext'
 import { useWorkIndex } from '../hooks/useWorkIndex'
 import { prepare } from '../v7/content'
-import Directory from '../v7/Directory'
 import { stay } from '../v7/Go'
 import { closeNow, useScrollMemory } from '../v7/motion'
 import About from './About'
@@ -12,15 +11,11 @@ import Archives from './Archives'
 import { Bio, Links, Overview } from './Copy'
 import Home from './Home'
 import Index from './Index'
+import Nav from './Nav'
 import { ordered } from './projects'
 import Study from './Study'
 import { useStudy } from './useStudy'
 
-const PAGES = [
-  { label: 'Work', to: '/' },
-  { label: 'Archives', to: '/archives' },
-  { label: 'About', to: '/about' },
-]
 const TITLES: Record<string, string> = { '/': 'Eric Sin — Selected Works', '/archives': 'Archives — Eric Sin', '/about': 'About — Eric Sin' }
 
 export default function App() {
@@ -33,7 +28,6 @@ export default function App() {
   const [pointed, setPointed] = useState('')
   const context = usePageContext(all, null)
   const slug = matchPath('/work/:slug', decodeURIComponent(pathname))?.params.slug
-  const open = slug ?? pathname.slice(1)
   const study = useStudy(slug ?? '')
 
   useScrollMemory()
@@ -56,12 +50,12 @@ export default function App() {
   // The left side sits outside main, so page changes only dissolve the work.
   return (
     <>
-      <Directory cards={cards} pages={PAGES} glow={false} />
+      <Nav />
       <aside className="side">
         <div className="side__copy" key={slug} data-long={slug && ''}>
           {slug ? study && <Overview study={study} /> : <Bio />}
         </div>
-        <Index cards={cards} open={open} inView={open ? [] : pointed ? [pointed] : view} />
+        <Index cards={cards} open={slug} inView={pathname !== '/' ? [] : pointed ? [pointed] : view} />
         <Links />
       </aside>
       <Routes>

@@ -49,7 +49,7 @@ export default function Home({ cards, onView, onPoint }: { cards: WorkCard[]; on
   }, [cards, onView, onPoint])
 
   return (
-    <main className="home" data-enter={entrance}>
+    <main className="wall" data-enter={entrance}>
       <h1 className="sr-only">Eric Sin, selected work</h1>
       <div className="stacked-copy"><Bio /><Links /></div>
       <div className="feed">

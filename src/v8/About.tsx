@@ -3,8 +3,7 @@ import { companies, logoRows } from '../lib/aboutData'
 import Go from '../v7/Go'
 import { fog, useEntrance } from '../v7/motion'
 import { SKILLS } from '../v7/pages/About'
-import { dates, Reveal } from '../v7/shared'
-import { Close } from './Index'
+import { dates, EMAIL, Reveal } from '../v7/shared'
 
 /** The projects on this site that came out of each job, by the job's years. */
 const WORK: Record<string, [slug: string, name: string][]> = {
@@ -38,17 +37,18 @@ function Job({ job }: { job: (typeof companies)[number] }) {
   )
 }
 
-/** The rest in three lines, at the foot of the words. */
+/** The rest in short lines, at the foot of the words. */
 const FACTS = [
   ['Worked with', logoRows.flat().map(l => l.alt).join(', ')],
   ['Skills', SKILLS.join(', ')],
   ['Education', 'Bachelor of Fine Arts, Graphic Design'],
-]
+  ['Contact', <a href={`mailto:${EMAIL}`} className="link">{EMAIL}</a>],
+] as const
 
 export default function About() {
   return (
     <main className="study about" data-enter={useEntrance()}>
-      <header className="head"><h1 className="label">About</h1><Close className="head__year" /></header>
+      <h1 className="sr-only">About Eric Sin</h1>
 
       <section className="me">
         <div className="me__photo" ref={fog} data-fog=""><img src="/v7/portrait-full.webp" width={1500} height={1661} alt="Eric Sin in profile" /></div>
