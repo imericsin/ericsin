@@ -1,8 +1,8 @@
 /* v8: the new layout, after helioteles.com. Loaded on top of v7.css, whose
    motion and archive viewer it keeps. Drawn at 1600 × 900: a fixed left
    side (copy at --two, the index below it) and the work from --x.
-   One typeface, one size, one weight, black or gray. The only accent is the
-   small square beside the project in view. */
+   One typeface, one size, one weight, black or gray. The only
+   colour is the work. */
 
 :root {
   --bg: #fff;
@@ -28,7 +28,6 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 :is(.head, .index, .label, .display, .tile__name) { line-height: 1.286; }
 .label, .display { font-size: inherit; font-weight: 500; letter-spacing: inherit; }
 .quiet { color: var(--ink-2); }
-.dot { display: inline-block; width: 8px; height: 8px; margin-left: 9px; background: var(--accent); }
 
 /* ── The left side: fixed ── */
 /* The logo is set like a word, on a line of text the same height as its neighbours',
@@ -39,6 +38,11 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 .pages { top: var(--margin); display: flex; flex-direction: column; align-items: flex-start; line-height: 1.286; }
 .pages a { position: relative; color: var(--ink-2); transition: color var(--t-swap) ease; }
 .pages [aria-current] { color: var(--ink); }
+.pages a::before { content: "—" / ""; position: absolute; left: 0; transform: scaleX(0); transform-origin: left; }
+.pages span { display: inline-block; }
+.pages a::before, .pages span { transition: transform var(--t-swap) var(--ease-out); }
+.pages [aria-current]::before { transform: none; }
+.pages [aria-current] span { transform: translateX(1.35em); }
 .side { position: fixed; z-index: 5; inset: 0 auto 0 0; width: var(--x); pointer-events: none; }
 .side > * { pointer-events: auto; }
 /* The copy starts on the first link's baseline; the links sit on the logo's. */
@@ -52,8 +56,6 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 
 .index { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .index a { display: grid; grid-template-columns: 3.1em calc(var(--two) - var(--margin) - 3.1em) 1fr auto; padding-block: 0.25em; border-bottom: 1px solid var(--line); transition: color var(--t-swap) ease; }
-.index .dot { opacity: 0; }
-.index [data-in-view] .dot, .index [aria-current] .dot { opacity: 1; }
 .index__type, .index a > :last-child:not(.shut) { color: var(--ink-2); }
 .index[data-open] a:not([aria-current]) { color: var(--ink-2); }
 .shut { display: inline-flex; align-items: center; gap: 7px; }
@@ -69,7 +71,7 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
 }
 .head > div { grid-column: span 2; }
 .head > .head__role { grid-column: 4; }
-.head .dot, .head__year { display: none; }
+.head__year { display: none; }
 .wall { padding-block: var(--margin) 112px; } /* the last captions end clear of the blur */
 .feed { display: flex; align-items: flex-start; gap: var(--gutter); }
 .feed__column { display: flex; flex: 1 1 0; min-width: 0; flex-direction: column; gap: var(--gutter-y); }
@@ -92,33 +94,26 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
 .study__next { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gap); padding-block: var(--space) calc(var(--space) * 0.5); }
 .study__next > :first-child { color: var(--ink-2); }
 
-/* ── About: the portrait and Eric's words end on the same line, then the résumé.
-   No labels on top (the links say where we are) and no rules, so it doesn't read as
-   a second copy of the list beside it ── */
-.study.about { gap: 0; padding-top: var(--margin); }
-.me { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+/* ── About: every line of type starts on one of three edges and has the same leading.
+   Gray labels on column 1, names and facts on 2, roles and all the writing on 3.
+   No rules, so it doesn't read as a second copy of the list beside it ── */
+.study.about { gap: 0; padding-block: var(--margin) var(--space); line-height: 1.286; }
+.me, .role__line, .facts > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+.me > * { grid-column: span 2; }
 .me__photo { align-self: start; }
 .me__photo img { display: block; width: 100%; height: auto; }
-.me__side { display: flex; flex-direction: column; justify-content: space-between; gap: 2.4em; margin-top: -0.072em; }
-.me__side > .prose { max-width: 30em; }
-.facts { display: grid; gap: 0.7em; line-height: 1.286; margin-bottom: -0.25em; }
-.facts > div { display: grid; grid-template-columns: max(25%, 6.2em) 1fr; column-gap: var(--gap); }
-.facts dt { color: var(--ink-2); }
-.facts dd { margin: 0; text-wrap: balance; }
-.roles { margin-block: calc(var(--space) * 0.6); }
-.role__line {
-  position: relative;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap);
-  width: 100%; padding-block: 0.36em; line-height: 1.286;
-}
-.role__line > :first-child { color: var(--ink-2); }
+.me__words p + p, .role__text p + p { margin-top: 1.286em; }
+.roles, .facts { margin-top: calc(var(--space) * 0.5); }
+.role__line, .facts > div { position: relative; width: 100%; padding-block: 0.32em; }
+.role__line > :first-child, .facts dt { color: var(--ink-2); }
 .role__line > :nth-child(3) { grid-column: 3 / -1; padding-right: 24px; }
+.facts dd { grid-column: 2 / -1; margin: 0; }
 .role__line > img { position: absolute; right: 0; top: calc(50% - 4px); transition: transform var(--t-swap) var(--ease-out); }
 .role[data-open="true"] .role__line > img { transform: rotate(45deg); }
 .role__more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--t-swap) var(--ease-out), visibility var(--t-swap); }
 .role__more > div { overflow: hidden; }
 .role[data-open="true"] .role__more { grid-template-rows: 1fr; visibility: visible; }
-.role__text { width: calc(50% - var(--gap) / 2); margin-left: auto; padding: 0.2em 24px 2em 0; }
+.role__text { width: calc(50% - var(--gap) / 2); margin-left: auto; padding: 1em 0 2.2em; }
 
 /* ── Archives: a wall of equal squares, on the halves Home's pairs use ── */
 .archives__grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--space) * 0.6) var(--gap); padding-bottom: var(--space); }
@@ -160,6 +155,8 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
   .bar::before { content: ""; position: absolute; inset: 0; background: var(--bg); backdrop-filter: none; mask: none; }
   .pages { left: auto; right: var(--margin); top: 19px; flex-direction: row; gap: 1.2em; }
   .pages a::after { content: ""; position: absolute; inset: -14px -0.55em; }
+  .pages [aria-current] { padding-left: 1.35em; } /* in a row, the line needs its own room */
+  .pages [aria-current] span { transform: none; }
   .bar .logo { left: var(--margin); right: auto; top: 19px; bottom: auto; }
   .side { display: none; }
   main { padding-top: var(--bar); }
@@ -173,12 +170,10 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
   .head > div { grid-column: auto; }
   .archives > .head { grid-template-columns: auto 1fr; column-gap: 1.6em; }
   .head .head__role { display: none; }
-  .head .dot { display: inline-block; }
   .head__year { display: block; }
   a.head__year { position: relative; }
   a.head__year::after { content: ""; position: absolute; inset: -14px; }
   .study.about { padding-top: calc(var(--bar) + 12px); }
-  .me__side { margin-top: 0; }
   .piece { scroll-margin-top: calc(var(--bar) + 12px); }
 }
 
@@ -191,15 +186,18 @@ main { min-height: 100svh; padding: 0 var(--margin) var(--margin) var(--x); }
   .study__text > .prose { grid-column: 1; }
   .study__pair { row-gap: 9px; }
   .study__next { grid-template-columns: 3.1em 1fr; }
-  .me { grid-template-columns: 1fr; gap: 20px; }
+  .me { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .me > * { grid-column: auto; }
+  .facts > div { grid-template-columns: 1fr; row-gap: 2px; padding-block: 0.55em; }
+  .facts dd { grid-column: 1; }
   .role__line { grid-template-columns: 1fr auto; row-gap: 2px; padding-block: 0.55em; padding-right: 22px; }
   .role__line > :first-child { grid-area: 1 / 2; }
   .role__line > :nth-child(2) { grid-area: 1 / 1; }
   .role__line > :nth-child(3) { grid-area: 2 / 1; color: var(--ink-2); padding: 0; }
   .role__line > img { top: calc(0.55em + 5px); }
-  .role__text { width: auto; padding-right: 0; }
+  .role__text { width: auto; }
   .archives__grid { row-gap: 28px; }
   .archive__line .quiet { display: none; } /* the label at the top says it */
 }
 
-@media (prefers-reduced-motion: reduce) { .role__line > img, .role__more { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pages a::before, .pages span, .role__line > img, .role__more { transition: none; } }

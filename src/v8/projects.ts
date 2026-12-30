@@ -1,10 +1,5 @@
 import type { WorkCard } from '../hooks/useWorkIndex'
 
-/** The small square beside a project that is in view. */
-import accents from './projects.json'
-
-export const accent = (slug?: string) => (accents as Record<string, string>)[slug ?? ''] ?? 'var(--ink)'
-
 export const number = (i: number) => String(i + 1).padStart(3, '0')
 /** "APMC (A Parent Media Co. Inc.)" is just "APMC" in the list. */
 export const short = (name: string) => name.replace(/ \(.*\)$/, '')

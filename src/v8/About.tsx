@@ -28,16 +28,16 @@ function Job({ job }: { job: (typeof companies)[number] }) {
         <img src="/v7/plus.svg" width={8} height={8} alt="" />
       </button>
       <div className="role__more" inert={!open}>
-        <div><div className="role__text prose">
+        <div><div className="role__text">
           {job.paras.map(p => <p key={p}>{p}</p>)}
-          {work && <p className="quiet">See {work.map(([slug, name], i) => <span key={slug}>{i > 0 && ', '}<Go to={`/work/${slug}`} className="link">{name}</Go></span>)}</p>}
+          {work && <p>See {work.map(([slug, name], i) => <span key={slug}>{i > 0 && ', '}<Go to={`/work/${slug}`} className="link">{name}</Go></span>)}</p>}
         </div></div>
       </div>
     </li>
   )
 }
 
-/** The rest in short lines, at the foot of the words. */
+/** The rest, as more lines of the same table. */
 const FACTS = [
   ['Worked with', logoRows.flat().map(l => l.alt).join(', ')],
   ['Skills', SKILLS.join(', ')],
@@ -52,19 +52,17 @@ export default function About() {
 
       <section className="me">
         <div className="me__photo" ref={fog} data-fog=""><img src="/v7/portrait-full.webp" width={1500} height={1661} alt="Eric Sin in profile" /></div>
-        <div className="me__side">
-          <div className="prose">
-            <Reveal as="p">I’m a multidisciplinary designer that’s been working to help businesses scale and build brand and product systems since 2006.</Reveal>
-            <Reveal as="p" delay={100}>I’ve been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</Reveal>
-            <Reveal as="p" delay={200}>My philosophy for design has always been the same no matter the medium or discipline—problem solving at its core with uncompromising craft. This is the way I’ve been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I’ve gone.</Reveal>
-          </div>
-          <dl className="facts">{FACTS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div className="me__words">
+          <Reveal as="p">I’m a multidisciplinary designer that’s been working to help businesses scale and build brand and product systems since 2006.</Reveal>
+          <Reveal as="p" delay={100}>I’ve been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</Reveal>
+          <Reveal as="p" delay={200}>My philosophy for design has always been the same no matter the medium or discipline—problem solving at its core with uncompromising craft. This is the way I’ve been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I’ve gone.</Reveal>
         </div>
       </section>
 
       <section className="roles" aria-label="Experience">
         <ul>{companies.map(c => <Job key={c.name + c.status} job={c} />)}</ul>
       </section>
+      <dl className="facts">{FACTS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </main>
   )
 }

@@ -1,4 +1,3 @@
-import { useEffect, type CSSProperties } from 'react'
 import type { WorkCard } from '../hooks/useWorkIndex'
 import Go from '../v7/Go'
 import { fog, useEntrance } from '../v7/motion'
@@ -18,12 +17,11 @@ const Fade = () => (
 )
 
 /** One project: its thumbnail, whole, over its name. */
-function Piece({ card, n, onPoint }: { card: WorkCard; n: number; onPoint: (slug: string) => void }) {
+function Piece({ card, n }: { card: WorkCard; n: number }) {
   const { width = 4, height = 3 } = sizeOf(decodeURI(card.thumb))
   return (
-    <Go to={`/work/${card.slug}`} className="piece" data-slug={card.slug} style={{ order: n }}
-      onMouseEnter={() => onPoint(card.slug)} onMouseLeave={() => onPoint('')}>
-      <span className="cover" ref={fog} data-fog="" style={{ aspectRatio: `${width} / ${height}` } as CSSProperties}><Thumb card={card} /></span>
+    <Go to={`/work/${card.slug}`} className="piece" data-slug={card.slug} style={{ order: n }}>
+      <span className="cover" ref={fog} data-fog="" style={{ aspectRatio: `${width} / ${height}` }}><Thumb card={card} /></span>
       <h2 className="label">{card.name}</h2>
       <p className="quiet">{card.type}, {dates(card.dateRange)}</p>
     </Go>
@@ -32,21 +30,10 @@ function Piece({ card, n, onPoint }: { card: WorkCard; n: number; onPoint: (slug
 
 /**
  * Two columns that stack on their own, so every thumbnail keeps its shape: odd
- * projects on the left, even on the right. `onView` gets the projects on screen,
- * and `onPoint` the one under the pointer, for the squares in the list.
+ * projects on the left, even on the right.
  */
-export default function Home({ cards, onView, onPoint }: { cards: WorkCard[]; onView: (slugs: string[]) => void; onPoint: (slug: string) => void }) {
+export default function Home({ cards }: { cards: WorkCard[] }) {
   const entrance = useEntrance()
-
-  useEffect(() => {
-    const seen = new Set<string>()
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) seen[e.isIntersecting ? 'add' : 'delete']((e.target as HTMLElement).dataset.slug!)
-      onView([...seen])
-    }, { rootMargin: '-35% 0px' }) // crossing the middle of the window
-    document.querySelectorAll('.piece').forEach(p => io.observe(p))
-    return () => { io.disconnect(); onPoint('') }
-  }, [cards, onView, onPoint])
 
   return (
     <main className="wall" data-enter={entrance}>
@@ -55,7 +42,7 @@ export default function Home({ cards, onView, onPoint }: { cards: WorkCard[]; on
       <div className="feed">
         {[0, 1].map(side => (
           <div className="feed__column" key={side}>
-            {cards.map((card, i) => i % 2 === side && <Piece key={card.slug} card={card} n={i} onPoint={onPoint} />)}
+            {cards.map((card, i) => i % 2 === side && <Piece key={card.slug} card={card} n={i} />)}
           </div>
         ))}
       </div>
