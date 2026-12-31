@@ -34,6 +34,9 @@ Each case study has `layout.md` (block sequence + frontmatter) and
 assets to blocks on the `NN_TYPE_Kind[-NN].ext` pattern; anything not matching
 that shape (e.g. `thumbnail.*`) is ignored for block placement.
 
+Images and videos have square corners (Eric's ask). 48 exports had rounded ones baked in and were
+trimmed by 3 to 16px a side; check new exports for it.
+
 Block type in `layout.md` must match its assets — a `::03_2COL` with a single
 asset renders half-width against an empty text column.
 
