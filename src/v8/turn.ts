@@ -2,7 +2,7 @@ import { useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { setTurn } from '../v7/Go'
 import { ready, reducedMotion } from '../v7/motion'
-import { PAGES } from './Nav'
+import { PAGES, projectAt } from './Nav'
 
 /* How pages change (Eric: "something a bit more interesting"). Index, Work and Archives lie side by
    side in the order of their links, so a page comes in from the side the dot moves to. A card opens
@@ -17,8 +17,7 @@ export function useLanding() {
   useLayoutEffect(() => { landed?.(); landed = null }, [key])
 }
 
-const slugOf = (path: string) => path.startsWith('/work/') ? decodeURIComponent(path.slice(6)) : ''
-const side = (path: string) => PAGES.findIndex(([, to]) => to === (slugOf(path) ? '/work' : path))
+const side = (path: string) => PAGES.findIndex(([, to]) => to === (projectAt(path) ? '/work' : path))
 const onScreen = (el: Element) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight }
 
 /** The project's picture on whichever page this is, if it can be seen. */
@@ -32,7 +31,7 @@ setTurn((from, to, commit) => {
   if (!document.startViewTransition || reducedMotion()) return false
   const mine = ++turns
   const root = document.documentElement
-  const slug = slugOf(to) || slugOf(from)
+  const slug = projectAt(to) || projectAt(from)
   const across = side(to) - side(from)
   root.dataset.turn = across ? 'side' : 'open'
   root.style.setProperty('--dir', String(Math.sign(across)))

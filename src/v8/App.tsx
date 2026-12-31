@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import CommandPalette from '../components/CommandPalette'
 import { usePageContext } from '../hooks/usePageContext'
@@ -8,7 +8,7 @@ import { stay, useGo } from '../v7/Go'
 import { closeNow, useScrollMemory } from '../v7/motion'
 import Archives from './Archives'
 import Index from './Index'
-import Nav, { PAGES } from './Nav'
+import Nav, { PAGES, projectAt } from './Nav'
 import { ordered } from './projects'
 import Study from './Study'
 import { useLanding } from './turn'
@@ -48,13 +48,17 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  // Esc on Work and Archives goes to Index, unless something open is there to be closed first.
+  // Esc goes one step up, from a project to Work and from there or Archives to Index, unless something open
+  // is there to be closed first. A second press counts from where the first is still going.
+  const aim = useRef(pathname)
+  useEffect(() => { aim.current = pathname }, [pathname])
   useEffect(() => {
-    if (pathname !== '/work' && pathname !== '/archives') return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.repeat || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
-      if (document.fullscreenElement || document.querySelector('dialog[open], [role="dialog"]')) return
-      void go('/')
+      if (aim.current === '/' || document.fullscreenElement || document.querySelector('dialog[open], [role="dialog"]')) return
+      const at = projectAt(aim.current)
+      aim.current = at ? '/work' : '/'
+      void go(aim.current, at ? { at } : undefined)
     }
     window.addEventListener('keydown', onKey, true) // before a dialog hears it and is gone
     return () => window.removeEventListener('keydown', onKey, true)

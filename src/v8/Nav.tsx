@@ -3,6 +3,9 @@ import { useLocation } from 'react-router-dom'
 import Go, { useHeading } from '../v7/Go'
 import { Links } from './Copy'
 
+/** The project a page is about, so Work can open at it. */
+export const projectAt = (path: string) => path.startsWith('/work/') ? decodeURIComponent(path.slice(6)) : ''
+
 export const PAGES = [['Index', '/'], ['Work', '/work'], ['Archives', '/archives']]
 
 /** What scrolls under the bottom line blurs more and more, under a faint white (Eric's ask).
@@ -58,6 +61,7 @@ export default function Nav() {
   const heading = useHeading()
   const here = heading.startsWith('/work/') ? '/work' : heading
   const page = pathname === '/' ? 'index' : pathname === '/work' ? 'work' : pathname.startsWith('/work/') ? 'project' : undefined
+  const at = projectAt(pathname)
   const nav = useDot(here)
   return (
     <>
@@ -67,7 +71,7 @@ export default function Nav() {
         <p className="legal">© 2026 Eric Sin — Selected Works</p>
         <Links />
         <nav ref={nav} className="pages" aria-label="Pages">
-          {PAGES.map(([label, to]) => <Go key={to} to={to} aria-current={to === heading ? 'page' : to === here || undefined}>{label}</Go>)}
+          {PAGES.map(([label, to]) => <Go key={to} to={to} state={at && to === '/work' ? { at } : undefined} aria-current={to === heading ? 'page' : to === here || undefined}>{label}</Go>)}
           <span className="pages__dot" aria-hidden />
         </nav>
       </header>

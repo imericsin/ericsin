@@ -268,7 +268,7 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
   .study--project { display: grid; grid-template-columns: var(--cols); gap: 0 var(--gap); }
   .study__side { display: contents; } /* so the labels stay over the whole page */
   .study--project > .study__blocks, .head--study, .study__name { grid-column: 1 / -1; }
-  .study__name { margin: 6px 0 14px; }
+  .study__name { margin: 12px 0 14px; }
   .overview, .facts { padding-bottom: 28px; }
   .facts > :first-child { padding-top: 0; border: 0; } /* level with the overview beside it */
   .head { top: var(--bar); height: auto; padding-block: 12px 14px; grid-template-columns: auto 1fr; column-gap: 1.6em; background: var(--bg); pointer-events: auto; }
@@ -277,6 +277,7 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
   .head > .head__controls { grid-column: 2; }
   .head__years, .intro p { display: none; } /* Eric's ask */
   .intro { padding: 4px 0 14px; }
+  .head--study { display: none; } /* no Back between phones and wide windows (Eric's ask); Work does it */
   [data-view="List"] .head { padding-bottom: 14px; }
   [data-view="List"] .intro { padding-bottom: 14px; }
   .archives__list { grid-template-columns: minmax(0, 1fr); }
@@ -296,6 +297,8 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
   .index > * { grid-area: auto / 1 !important; }
   .index__words { margin-top: 24px; }
   .index__words > .bio { max-width: none; text-wrap: pretty; }
+  .head--study { display: grid; position: static; }
+  .study__name { margin-top: 6px; }
   .study__text { --air: 44px; }
   .facts > :first-child { padding-top: 0.65em; border-top: 1px solid var(--line); }
   .study__pair { grid-template-columns: 1fr; row-gap: 9px; }

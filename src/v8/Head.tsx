@@ -4,8 +4,7 @@ import Go from '../v7/Go'
 import { short } from './projects'
 import { useInk } from './useInk'
 
-/** Back, which goes to Work at this project, and under it the project's name. On narrow windows only Back
-    stays in view. */
+/** Back, which goes to Work at this project, and under it the project's name. */
 export default function Head({ card }: { card: WorkCard }) {
   return (
     <>
