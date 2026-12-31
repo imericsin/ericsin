@@ -6,8 +6,8 @@ export const PAGES = [['Index', '/'], ['Work', '/work'], ['Archives', '/archives
 
 /** What scrolls under the bottom line blurs before it fades to white (the white is
     the dock's own): each layer blurs twice as much as the last, a step further down. */
-const Fade = ({ work }: { work: boolean }) => (
-  <div className="fade" data-work={work || undefined} aria-hidden>
+const Fade = ({ page }: { page?: string }) => (
+  <div className="fade" data-page={page} aria-hidden>
     {[0.2, 0.4, 0.8, 1.6, 3.1, 6.3, 12.5, 25].map((blur, i) => {
       const at = i * STEP
       const mask = `linear-gradient(transparent ${at}%, #000 ${at + STEP}%, #000 ${i < 7 ? `${at + 2 * STEP}%, transparent ${at + 3 * STEP}%` : '100%'})`
@@ -27,7 +27,7 @@ export default function Nav() {
   const here = pathname.startsWith('/work/') ? '/work' : pathname
   return (
     <>
-      <Fade work={pathname === '/work'} />
+      <Fade page={{ '/': 'index', '/work': 'work' }[pathname]} />
       <header className="dock">
         <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v7/logo.svg" width={68} height={16} alt="" /></Go>
         <p className="legal">© 2026 Eric Sin — Selected Works</p>
