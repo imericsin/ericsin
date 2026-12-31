@@ -122,7 +122,7 @@ export function useInk() {
       })
       const blurred = ref.current.matches('.dock')
       const lines = [...ref.current.querySelectorAll<HTMLElement>(blurred ? '.legal > span, .links, .pages a' : 'p, h1, a')]
-      const inks = lines.map(l => blurred ? inkOnBlur(l.closest('.pages') ?? l, media) : inksOf(l, media)) // the three pages share one
+      const inks = lines.map(l => blurred ? inkOnBlur(l, media) : inksOf(l, media))
       lines.forEach((l, i) => paint(l, inks[i]))
     }
     const ask = () => { frame ||= requestAnimationFrame(read) }
