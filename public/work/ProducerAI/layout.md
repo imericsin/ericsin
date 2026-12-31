@@ -47,7 +47,7 @@ I was brought in to help lay out foundational design systems while designing bet
 This product was acquired by Google in 2026, repositioned as "Google Flow Music".
 
 ::03_2COL
-From Riffusion to Producer
+## From Riffusion to Producer
 
 Initially named "Riffusion," the team and I rebuilt the identity around "Producer"—a name that better centered the core problem the app was built to solve.
 
@@ -62,7 +62,7 @@ We leaned heavily into the origin of music—drawing on artifacts and visual lan
 ::06_FULL
 
 ::07_2COLTEXT
-Designing a product brand built to scale
+## Designing a Product Brand Built to Scale
 
 Expression points across marketing and in-app, without compromising the clear, simple UX the product depended on.
 

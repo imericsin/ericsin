@@ -40,9 +40,9 @@ theme:
 
 ## Overview
 
-Sage Dermatology is a full-service dermatology centre in Toronto, Canada, focused on evidence-based dermatological treatment. Dr. Ben Kim reached out in 2022 to build a brand for the private practice he wanted to open, seeing a shortage of board-certified dermatologists in Toronto that left many patients without access to professional consults. 
+Sage Dermatology is a full-service dermatology center in Toronto, Canada, focused on evidence-based dermatological treatment. Dr. Ben Kim reached out in 2022 to build a brand for the private practice he wanted to open, seeing a shortage of board-certified dermatologists in Toronto that left many patients without access to professional consults. 
 
-I worked closely with Ben as an ongoing creative partner rather than a one-off vendor — brand and visual decisions, and even some interior direction for the physical space, were run through me before being finalized, keeping the identity consistent from the website down to the clinic itself.
+I worked closely with Ben as an ongoing creative partner rather than a one-off vendor—brand and visual decisions, and even some interior direction for the physical space, were run through me before being finalized, keeping the identity consistent from the website down to the clinic itself.
 
 ::03_FULL
 
@@ -59,6 +59,6 @@ I worked closely with Ben as an ongoing creative partner rather than a one-off v
 ::09_TEXT
 ## Results
 
-Since launch, Sage Dermatology has built a strong reputation in Toronto, holding a 4.1-star rating across 200+ Google reviews, with patients consistently highlighting staff expertise and professionalism — the exact positioning the brand set out to earn. 
+Since launch, Sage Dermatology has built a strong reputation in Toronto, holding a 4.1-star rating across 200+ Google reviews, with patients consistently highlighting staff expertise and professionalism—the exact positioning the brand set out to earn. 
 
 On the design side, the site was recognized by [MaxiBestOf](https://maxibestof.one/websites/49459-sage-dermatology), a design inspiration platform, in 2024, external validation that the brand stood out relative to competitors in a category where most practices default to generic, stock-photo-driven design.

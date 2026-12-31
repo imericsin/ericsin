@@ -43,7 +43,7 @@ theme:
 
 ## The Challenge
 
-Victory+ partners directly with sports franchises to give local fans access to their teams outside legacy cable distribution.
+VICTORY+ partners directly with sports franchises to give local fans access to their teams outside legacy cable distribution.
 
 I inherited a broken design system and fragmented team, and repositioned design from downstream execution to upstream strategy.
 
@@ -67,12 +67,12 @@ The new design system ultimately moved us towards more accurate implementation a
 ::07_TEXT
 ## Constraint as a Design Strategy
 
-Constrained resources forced a more disciplined approach — rather than spreading effort evenly, we invested where it mattered most: structure & direct guidance for Android, autonomy for iOS within HIG, and web running on tokens mapped straight to Tailwind CSS.
+Constrained resources forced a more disciplined approach—rather than spreading effort evenly, we invested where it mattered most: structure & direct guidance for Android, autonomy for iOS within HIG, and web running on tokens mapped straight to Tailwind CSS.
 
-In addition, I introduced a phased process—Concept → Design → Build —that forced alignment upfront instead of endless revisions; the result was work shipping with significantly less rounds of feedback instead of immeasurable iterations.
+In addition, I introduced a phased process—Concept → Design → Build—that forced alignment upfront instead of endless revisions; the result was work shipping with significantly fewer rounds of feedback instead of immeasurable iterations.
 
 ::08_2COLTEXT
-## Contextually-Informed Design Systems at Scale
+## Contextually Informed Design Systems at Scale
 
 Expression points across marketing and in-app, without compromising the clear, simple UX the product depended on.
 
@@ -90,7 +90,7 @@ In addition, we had to rework the core logotype in a way that would be more of a
 ::12_FULL
 
 ::13_2COLTEXT
-## Refinement, not reinvention
+## Refinement, Not Reinvention
 
 VICTORY+ already had built equity amongst a standing audience of 200K+ active users. Any adjustments had to be made in consideration of existing brand equity—forcing restrained, deliberate adjustments.
 

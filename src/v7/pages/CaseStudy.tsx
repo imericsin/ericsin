@@ -36,6 +36,12 @@ function split(text = '') {
   return { label: m?.[1], body: m ? clean.slice(m[0].length).trim() : clean }
 }
 
+/** Straight quotes in the files are set as proper ones, as on Index. */
+const typeset = (s: string) => s
+  .replace(/(^|[\s([—-])"/g, '$1“').replace(/"/g, '”')
+  .replace(/(^|[\s([—“-])'/g, '$1‘').replace(/'/g, '’')
+  .replace(/—/g, '\u2060—') // a dash never starts a line
+
 export function Prose({ children }: { children: string }) {
   return (
     <div className="copy prose">
@@ -47,8 +53,20 @@ export function Prose({ children }: { children: string }) {
           ),
         }}
       >
-        {children}
+        {typeset(children)}
       </ReactMarkdown>
+    </div>
+  )
+}
+
+/** Words about the images above (or, with one image, beside) them. */
+function Caption({ text }: { text?: string }) {
+  const { label, body } = split(text)
+  if (!label && !body) return null
+  return (
+    <div className="study__caption">
+      {label && <h2 className="label">{typeset(label)}</h2>}
+      {body && <Prose>{body}</Prose>}
     </div>
   )
 }
@@ -58,7 +76,7 @@ function Text({ text }: { text?: string }) {
   if (!label && !body) return null
   return (
     <section className="study__text">
-      {label && <h2 className="label">{label}</h2>}
+      {label && <h2 className="label">{typeset(label)}</h2>}
       {body && <Prose>{body}</Prose>}
     </section>
   )
@@ -76,20 +94,10 @@ export function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
       return <Text text={text} />
     case '2COL':
     case '2COLTEXT': {
-      const { label, body } = split(text)
-      const [first, ...rest] = assets
       return (
         <section className="study__pair">
-          <div>{first && <Figure asset={first} />}</div>
-          <div>
-            {rest.map(a => <Figure key={a.src} asset={a} />)}
-            {(label || body) && (
-              <div className="study__caption">
-                {label && <h2 className="label">{label}</h2>}
-                {body && <Prose>{body}</Prose>}
-              </div>
-            )}
-          </div>
+          {assets.map(a => <Figure key={a.src} asset={a} />)}
+          <Caption text={text} />
         </section>
       )
     }
@@ -99,7 +107,7 @@ export function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
       return (
         <section>
           <BeforeAfter beforeImage={before.src} afterImage={after.src} style={{ width: '100%' }} />
-          {text && <Prose>{text}</Prose>}
+          <Caption text={text} />
         </section>
       )
     }
