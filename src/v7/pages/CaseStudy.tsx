@@ -59,12 +59,15 @@ export function Prose({ children }: { children: string }) {
   )
 }
 
-/** Words about the images above (or, with one image, beside) them. */
+/** "Fig.1: …" is a caption, centred under its images. Anything else is copy, set left
+    under (or, with one image, beside) the right-hand one. */
+const isFigure = (text = '') => /^(fig|ex)\b/i.test(text.trim())
+
 function Caption({ text }: { text?: string }) {
   const { label, body } = split(text)
   if (!label && !body) return null
   return (
-    <div className="study__caption">
+    <div className={isFigure(body) ? 'study__caption' : 'study__note'}>
       {label && <h2 className="label">{typeset(label)}</h2>}
       {body && <Prose>{body}</Prose>}
     </div>
@@ -94,10 +97,16 @@ export function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
       return <Text text={text} />
     case '2COL':
     case '2COLTEXT': {
+      const [first, ...rest] = assets
+      const caption = <Caption text={text} />
       return (
         <section className="study__pair">
-          {assets.map(a => <Figure key={a.src} asset={a} />)}
-          <Caption text={text} />
+          <div>{first && <Figure asset={first} />}</div>
+          <div>
+            {rest.map(a => <Figure key={a.src} asset={a} />)}
+            {!isFigure(text) && caption}
+          </div>
+          {isFigure(text) && caption}
         </section>
       )
     }
