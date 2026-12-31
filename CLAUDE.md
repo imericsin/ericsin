@@ -107,7 +107,7 @@ versions after changing any of those.
   page any more, Eric's ask), and the social links go to the end of Index.
 - All type starts on the same edges, from `--cols`: the margin, `--x` (portrait, names, overviews, the page links),
   then halves and quarters of the rest. Eric notices near-misses; don't add an edge or position by eye.
-- PP Neue Montreal 500, four sizes: `--body`, `--small` for Archives captions and all chips, `--lead` for the page links, `--bio` for the bio and project names; black and gray only.
+- PP Neue Montreal 500, four sizes: `--body`, `--small` for Archives captions, text under or beside case study images, and all chips, `--lead` for the page links, `--bio` for the bio and project names; black and gray only.
 - Index's bio sits about 3px below the portrait's top edge on purpose (Eric: aligned "optically"); don't make it exact.
 - Above 2560px the page stops growing and is centred; the bottom blur stays full width.
 - Above 1920px, Index's words use at most 90% of their column (Eric's ask).
@@ -127,7 +127,7 @@ versions after changing any of those.
 - A project (after Eric's old Framer site): from 1024px its name, overview and facts (`.study__side`) stay on the left
   while images and section text scroll from `--x`; the facts are set like Index's jobs, with a light gray line over each and Type and Industry in chips (`.chip`, as in the Archives list; Eric's asks).
   Eric wants it "consistent stylistically with our site". Below that it stacks, under a sticky label. The full-width version before it: commit 013e419. "← Back" returns to Work at that
-  project (`state.at`, read by `useScrollMemory`).
+  project (`state.at`, read by `useScrollMemory`). There is no "Next" at the end (Eric removed it).
 - Before this (commit 71364cf): a fixed left side with the logo, bio and page rows, Home as two columns of work,
   and an About page. Other things tried and dropped: a hand-placed Work grid of mixed widths (commit 00fefa9), a numbered project list, a Directory overlay, time rows,
   one big card per project, project colour squares, mono, all caps, rulers.

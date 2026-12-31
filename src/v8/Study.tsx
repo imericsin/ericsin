@@ -7,7 +7,6 @@ import { Block } from '../v7/pages/CaseStudy'
 import { Overview } from './Copy'
 import { dates } from '../v7/shared'
 import Head from './Head'
-import { short } from './projects'
 import { useStudy } from './useStudy'
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
@@ -42,7 +41,6 @@ export default function Study({ cards }: { cards: WorkCard[] }) {
     ['Industry', chips(study.meta.industry)],
     ['Live Project', live && <a href={live.url} target="_blank" rel="noopener noreferrer">{host(live.url)}</a>],
   ]
-  const next = cards[(n + 1) % cards.length]
 
   return (
     <main className="study study--project" data-enter={entrance}>
@@ -56,7 +54,6 @@ export default function Study({ cards }: { cards: WorkCard[] }) {
       <div className="study__blocks">
         <Block block={hero} hero={slug} />
         {blocks.map(b => <Block key={`${b.order}_${b.type}`} block={b} />)}
-        <Go to={`/work/${next.slug}`} className="study__next"><span>Next</span><span>{short(next.name)}</span></Go>
       </div>
     </main>
   )
