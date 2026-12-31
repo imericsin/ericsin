@@ -138,18 +138,38 @@ export function unleave() {
   document.querySelector('main.leaving')?.classList.remove('leaving')
 }
 
+/** Images arrive one after another, never a whole row at once: across, then down. */
+const queue: HTMLElement[] = []
+let showing = false
+const wait = (t: number) => new Promise<void>(r => setTimeout(r, t))
+
 const arrivals = new IntersectionObserver(entries => {
-  for (const { isIntersecting, target } of entries) {
+  const place = new Map<Element, number>()
+  for (const { isIntersecting, target, boundingClientRect: box } of entries) {
     if (!isIntersecting) continue
     arrivals.unobserve(target)
-    void arrive(target as HTMLElement)
+    place.set(target, box.top + box.left * 0.35) // uneven columns still read left to right
   }
+  queue.push(...([...place.keys()] as HTMLElement[]).sort((a, b) => place.get(a)! - place.get(b)!))
+  if (!showing) void show()
 }, { rootMargin: '0px 0px -6% 0px' })
+
+async function show() {
+  showing = true
+  for (let el = queue.shift(); el; el = queue.shift()) {
+    const box = el.getBoundingClientRect()
+    const seen = el.isConnected && box.bottom > 0 && box.top < window.innerHeight
+    // A slow picture gives up its turn and comes in when it is ready.
+    await Promise.race([arrive(el), wait(seen ? 300 : 0)])
+    if (seen && !reducedMotion()) await wait(ms('stagger') * (queue.length > 6 ? 0.5 : 1))
+  }
+  showing = false
+}
 
 /** Waits for the picture, so the fog clears onto it and not onto an empty box. */
 async function arrive(el: HTMLElement) {
   const img = el.matches('img') ? (el as HTMLImageElement) : el.querySelector('img')
-  if (img && !img.complete) await Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 1200))])
+  if (img && !img.complete) await Promise.race([img.decode().catch(() => {}), wait(1200)])
   el.onanimationend = e => { if (e.target === el) el.dataset.fog = 'done' }
   el.dataset.fog = 'in'
 }

@@ -51,6 +51,7 @@
   --t-leave: 340ms;  /* a page dissolving; the next one starts at about 60% */
   --t-reveal: 800ms; /* a line of type */
   --t-fog: 1800ms;   /* an image clearing; mostly there by a third of this */
+  --t-stagger: 110ms; /* between one image and the next */
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

@@ -72,7 +72,7 @@ Both read the same content: `public/work`, `public/archives`,
   menu can be reopened mid-fade. Closed mid-wipe, it retracts instead.
 - Fog is one mask, `public/v7/fog.webp` (our own, not KEI's file): five times as tall as what
   it covers, sliding past. To give any image the reveal: `ref={fog} data-fog=""`. `leave()`
-  uses it inverted on `main`; `Go` calls it. Directory, logo and gradient stay outside.
+  uses it inverted on `main`; images in view arrive one after another (`--t-stagger`), not a row at once (Eric's ask); `Go` calls it. Directory, logo and gradient stay outside.
   Neither depends on the layout, so both can move to a new one. The thumbnail-to-hero move
   was removed in favour of this.
 - Media sizes and stills come from `npm run media` (needs ffmpeg; output is committed).
