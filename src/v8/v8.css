@@ -88,11 +88,15 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
 }
 .head a { pointer-events: auto; }
 .head :is(p, h1, a, img) { transition: color 160ms ease, filter 160ms ease; }
+.head :is(p, h1) { width: fit-content; }
 @media (min-width: 1024px) {
-  .head [data-on="light"] .quiet { color: rgb(17 17 17 / 0.72); }
-  .head [data-on="dark"], .head [data-on="dark"] h1 { color: #fff; }
-  .head [data-on="dark"] .quiet { color: rgb(255 255 255 / 0.75); }
+  .head :is(p, h1, a) { --on-none: var(--ink); --on-light: var(--ink); --on-dark: #fff; }
+  .head .quiet { --on-none: var(--ink-2); --on-light: rgb(17 17 17 / 0.72); --on-dark: rgb(255 255 255 / 0.75); }
+  .head [data-on="light"] { color: var(--on-light); }
+  .head [data-on="dark"] { color: var(--on-dark); }
   .head [data-on="dark"] img { filter: invert(1); }
+  .head [data-split] { color: transparent; background-clip: text; -webkit-background-clip: text; transition: none; }
+}
 }
 .head > div { grid-column: span 2; }
 .head > .head__role { grid-column: 4 / 6; }

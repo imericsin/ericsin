@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 
 /** The labels over Work, Archives and projects have no background, so each one goes
-    black or white to suit the image passing behind it (`data-on`, styled in v8.css). */
+    black or white to suit the image passing behind it (`data-on`, styled in v8.css), and
+    changes partway along where an image's edge does. */
 const N = 40
 const DARK = 0.24 // luminance; at 0.18 black and white read equally well, and white looks better just above it
 const seen = new WeakMap<Element, { grid: Float32Array; at: number }>()
@@ -29,25 +30,55 @@ function gridOf(el: HTMLImageElement | HTMLVideoElement) {
   return grid
 }
 
-function behind(label: Element) {
-  const box = label.getBoundingClientRect()
-  const under = document.elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2)
-    .find(e => e instanceof HTMLImageElement || e instanceof HTMLVideoElement) as HTMLImageElement | HTMLVideoElement | undefined
-  const fog = under?.closest<HTMLElement>('[data-fog]')
-  if (fog && fog.dataset.fog !== 'done') return '' // still clearing: mostly white
-  const grid = under && !label.contains(under) && gridOf(under)
+type Media = HTMLImageElement | HTMLVideoElement
+type Ink = '' | 'light' | 'dark'
+
+/** Which way the part of a picture inside a box goes. Pictures fill their own box,
+    cropped evenly where the shape differs. */
+function inkOn(el: Media, left: number, right: number, top: number, bottom: number): Ink {
+  const fog = el.closest<HTMLElement>('[data-fog]')
+  const grid = (!fog || fog.dataset.fog === 'done') && gridOf(el) // still clearing: mostly white
   if (!grid) return ''
-  // Pictures fill their box, cropped evenly where the shape differs.
-  const pic = under.getBoundingClientRect()
-  const [w, h] = under instanceof HTMLVideoElement ? [under.videoWidth, under.videoHeight] : [under.naturalWidth, under.naturalHeight]
+  const pic = el.getBoundingClientRect()
+  const [w, h] = el instanceof HTMLVideoElement ? [el.videoWidth, el.videoHeight] : [el.naturalWidth, el.naturalHeight]
   const scale = Math.max(pic.width / w, pic.height / h)
   const cell = (v: number, start: number, size: number, full: number) =>
     Math.min(N - 1, Math.max(0, Math.floor((v - start + (full - size) / 2) / full * N)))
-  const [x0, x1] = [box.left, box.right].map(x => cell(x, pic.left, pic.width, w * scale))
-  const [y0, y1] = [box.top, box.bottom].map(y => cell(y, pic.top, pic.height, h * scale))
+  const [x0, x1] = [left, right].map(x => cell(x, pic.left, pic.width, w * scale))
+  const [y0, y1] = [top, bottom].map(y => cell(y, pic.top, pic.height, h * scale))
   let sum = 0, n = 0
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { sum += grid[y * N + x]; n++ }
   return sum / n < DARK ? 'dark' : 'light'
+}
+
+/** The inks along one line of text, split where a picture starts or ends. */
+function inksOf(line: Element, media: Media[]) {
+  const box = line.getBoundingClientRect(), middle = box.top + box.height / 2
+  const under = media.map(el => ({ el, pic: el.getBoundingClientRect() }))
+    .filter(({ pic }) => pic.top <= middle && pic.bottom >= middle && pic.left < box.right && pic.right > box.left)
+  const edges = [box.left, ...under.flatMap(({ pic }) => [pic.left, pic.right]).filter(x => x > box.left && x < box.right), box.right].sort((a, b) => a - b)
+  const runs: { ink: Ink; from: number; to: number }[] = []
+  for (let i = 1; i < edges.length; i++) {
+    const [a, b] = [edges[i - 1], edges[i]]
+    if (b - a < 0.5) continue
+    let ink: Ink = ''
+    for (const { el, pic } of under) if (pic.left <= a + 0.1 && pic.right >= b - 0.1) ink = inkOn(el, a, b, box.top, box.bottom) || ink
+    const last = runs[runs.length - 1]
+    if (last?.ink === ink) last.to = b - box.left
+    else runs.push({ ink, from: a - box.left, to: b - box.left })
+  }
+  return runs
+}
+
+/** One ink is an attribute; two or more are a hard-edged gradient showing through the letters. */
+function paint(line: HTMLElement, runs: ReturnType<typeof inksOf>) {
+  const on = runs[0]?.ink ?? ''
+  if (line.dataset.on !== on) line.dataset.on = on
+  const stops = runs.length < 2 ? '' : runs.map(r => `var(--on-${r.ink || 'none'}) ${r.from.toFixed(1)}px ${r.to.toFixed(1)}px`).join(', ')
+  if ((line.dataset.split ?? '') === stops) return
+  if (stops) line.dataset.split = stops
+  else delete line.dataset.split
+  line.style.backgroundImage = stops && `linear-gradient(90deg, ${stops})`
 }
 
 export function useInk() {
@@ -58,9 +89,14 @@ export function useInk() {
     const read = () => {
       frame = 0
       if (!ref.current || !wide.matches) return
-      const labels = [...ref.current.children] as HTMLElement[]
-      const on = labels.map(behind)
-      labels.forEach((l, i) => { if (l.dataset.on !== on[i]) l.dataset.on = on[i] })
+      const band = ref.current.getBoundingClientRect()
+      const media = [...document.querySelectorAll<Media>('main img, main video')].filter(el => {
+        const r = el.getBoundingClientRect()
+        return r.top < band.bottom && r.bottom > band.top && !ref.current!.contains(el)
+      })
+      const lines = [...ref.current.querySelectorAll<HTMLElement>('p, h1, a')]
+      const inks = lines.map(l => inksOf(l, media))
+      lines.forEach((l, i) => paint(l, inks[i]))
     }
     const ask = () => { frame ||= requestAnimationFrame(read) }
     ask()
