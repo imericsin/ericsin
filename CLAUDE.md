@@ -109,6 +109,7 @@ versions after changing any of those.
 - On Index the logo stays fixed and the rest scrolls past it (Eric's ask).
 - The portrait keeps its shape at every size; the text under it may scroll (Eric's call, over fitting one screen).
 - Work (`/work`) is whole thumbnails in three columns (two on tablets, one on phones), dealt in order. Archives is equal squares on the same three columns, each piece whole inside.
+- Trial: `/new/work?grid=mixed` shows Work as a hand-placed grid of mixed widths (`collage.ts`, 1024px and up), on the `--cols` edges. The three columns stay the default until Eric picks; then delete the other one.
 - Work and Archives open with one sticky line, `ListHead`: years covered, page name, count (Eric's wording: "56 Pieces", "Case Studies"). Years and counts come from the data; never type them in.
 - A project: sticky labels, its overview under its name, then the images. "← Back" returns to Work at that
   project (`state.at`, read by `useScrollMemory`).
