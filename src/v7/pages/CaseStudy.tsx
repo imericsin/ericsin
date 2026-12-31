@@ -113,9 +113,12 @@ export function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
     case 'COMP': {
       const [before, after] = assets
       if (!before || !after) return null
+      const { width, height } = sizeOf(before.src)
       return (
         <section className="study__comp">
-          <BeforeAfter beforeImage={before.src} afterImage={after.src} style={{ width: '100%' }} />
+          <div ref={fog} data-fog="" style={width ? { aspectRatio: `${width} / ${height}` } : undefined}>
+            <BeforeAfter beforeImage={before.src} afterImage={after.src} style={{ width: '100%' }} />
+          </div>
           <Caption text={text} />
         </section>
       )

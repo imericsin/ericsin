@@ -166,10 +166,14 @@ async function show() {
   showing = false
 }
 
-/** Waits for the picture, so the fog clears onto it and not onto an empty box. */
+/** Waits for the picture, however long it takes, so it never appears half loaded. Over a
+    still, the still is enough; a video on its own needs a frame, which some phones hold back. */
 async function arrive(el: HTMLElement) {
-  const img = el.matches('img') ? (el as HTMLImageElement) : el.querySelector('img')
-  if (img && !img.complete) await Promise.race([img.decode().catch(() => {}), wait(1200)])
+  const still = el.querySelector<HTMLImageElement>('.hero__still')
+  const imgs = still ? [still] : el.matches('img') ? [el as HTMLImageElement] : [...el.querySelectorAll('img')]
+  const video = !imgs.length && el.querySelector('video')
+  await Promise.all(imgs.map(img => img.complete || img.decode().catch(() => {})))
+  if (video && !video.poster && video.readyState < 2) await Promise.race([new Promise(r => video.addEventListener('loadeddata', r, { once: true })), wait(2500)])
   el.onanimationend = e => { if (e.target === el) el.dataset.fog = 'done' }
   el.dataset.fog = 'in'
 }

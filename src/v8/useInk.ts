@@ -36,7 +36,7 @@ type Ink = '' | 'light' | 'dark'
     cropped evenly where the shape differs. */
 function lightOn(el: Media, left: number, right: number, top: number, bottom: number) {
   const fog = el.closest<HTMLElement>('[data-fog]')
-  const cleared = !fog || fog.dataset.fog === 'done' || (fog.getAnimations()[0]?.effect?.getComputedTiming().progress ?? 0) > 0.17 // before that, mostly white
+  const cleared = !fog || fog.dataset.fog === 'done' || (fog.getAnimations({ subtree: true }).find(a => (a.effect as KeyframeEffect).pseudoElement)?.effect?.getComputedTiming().progress ?? 0) > 0.3 // before that, mostly placeholder
   const grid = cleared && gridOf(el)
   if (!grid) return null
   const pic = el.getBoundingClientRect()
