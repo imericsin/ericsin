@@ -30,7 +30,7 @@ function FooterClock() {
     const id = setInterval(() => setNow(new Date()), 1000 * 30)
     return () => clearInterval(id)
   }, [])
-  const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+  const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' })
 
   return (
     <div className="home-footer-rows">
@@ -76,8 +76,8 @@ export default function Home({ cards: allCards, tabs, totalCount = 0, activeTab 
   useReveal([workCards.length])
 
   // Brief flash when the filtered set changes (tab click) so the swap to a
-  // different card list reads as a deliberate update, not a static jump —
-  // allCards is a new array reference each time App.tsx recomputes the filter.
+  // different card list reads as a deliberate update, not a static jump.
+  // Keyed on the tab, not the list, so the first load doesn't flash too.
   const [flash, setFlash] = useState(false)
   const isFirstRender = useRef(true)
   useEffect(() => {
@@ -85,7 +85,7 @@ export default function Home({ cards: allCards, tabs, totalCount = 0, activeTab 
     setFlash(true)
     const t = setTimeout(() => setFlash(false), 200)
     return () => clearTimeout(t)
-  }, [allCards])
+  }, [activeTab])
 
   // Both columns render the SAME full, date-ordered list in the DOM — no
   // JS split. CSS alone decides what's visible in each column, purely via

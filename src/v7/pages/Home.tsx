@@ -11,7 +11,7 @@ export default function Home() {
       </div>
       <section className="grid home__intro">
         <h2 className="label">Intro</h2>
-        <img className="home__portrait" ref={fog} data-fog="" src="/v7/portrait.webp" width={696} height={696} fetchPriority="high" alt="Eric Sin in profile" />
+        <img className="home__portrait" ref={fog} data-fog="" src="/ui/portrait.webp" width={696} height={696} fetchPriority="high" alt="Eric Sin in profile" />
         <div className="at-copy home__copy">
           <Reveal as="p" className="copy" delay={160}>
             I’m currently working at Netflix as a Staff Product Designer on the NCXD during the day. I’ve been doing this design thing for about 20 years now, working on products across industries like GRC, finance, AI, and now streaming services.

@@ -25,6 +25,10 @@ archives manifest and only falls back to mtime for files not yet recorded.
 git config core.hooksPath .githooks
 ```
 
+**After adding, replacing or removing an archive image**, run `npm run thumbs` and
+commit `public/archives/thumbs`. The grid loads those 800px webps; the originals
+only load in the viewer. Without a thumb the grid falls back to the original.
+
 Verify sync without writing: `node scripts/sync-archive-dates.mjs --check`
 
 ## Case study assets
@@ -49,8 +53,7 @@ typeface even though it declares the SF Pro Display family.
 
 ## v7 redesign (`src/v7`)
 
-This branch mounts `src/v7/App.tsx`. The previous site (`src/App.tsx`,
-`src/pages`, `globals.css`, `v65.css`) stays in the tree but is not mounted.
+Not mounted any more, but `src/v8` is built on its parts.
 Both read the same content: `public/work`, `public/archives`,
 `src/lib/aboutData.ts`.
 
@@ -58,7 +61,7 @@ Both read the same content: `public/work`, `public/archives`,
   content from 4, supporting copy from 7. Stacks below 768px.
 - `--display` scales with the viewport, capped at 96px, and the headline box is set in em, so
   line breaks hold until the stack.
-- `public/v7/gradient.webp` is one wide gradient; each route shows a different
+- `public/ui/gradient.webp` is one wide gradient; each route shows a different
   slice of it (`.backdrop[data-page]`).
 - Fonts are PP Neue Montreal Medium (500) and SemiBold (600), Latin subset.
 - Motion language, after kei-inc.jp (Eric's reference): type lifts and fades in, images clear
@@ -73,7 +76,7 @@ Both read the same content: `public/work`, `public/archives`,
 - The Directory closes when the new page has committed, not on click. The dialog really
   closes at once and its exit is CSS transitions, so the page is usable underneath and the
   menu can be reopened mid-fade. Closed mid-wipe, it retracts instead.
-- Fog is one mask, `public/v7/fog.webp` (our own, not KEI's file): five times as tall as what
+- Fog is one mask, `public/ui/fog.webp` (our own, not KEI's file): five times as tall as what
   it covers, sliding past. To give any image the reveal: `ref={fog} data-fog=""`. `leave()`
   uses it inverted on `main`; images in view arrive one after another (`--t-stagger`), not a row at once (Eric's ask); `Go` calls it. Directory, logo and gradient stay outside.
   Neither depends on the layout, so both can move to a new one. The thumbnail-to-hero move
@@ -91,15 +94,15 @@ Both read the same content: `public/work`, `public/archives`,
   are left native, nothing snaps). `useSway.ts` only bows the image edges inward a few px
   with scroll speed; keep it barely visible.
 
-## New layout (`src/v8`), served at `/new`
+## The site (`src/v8`)
 
-A second version for Eric to compare with v7, after helioteles.com. `main.tsx` picks one by
-path; v8 runs under the router basename `/new`. It loads `v7.css` and then `v8.css`, and
-reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks, so check both
-versions after changing any of those.
+After helioteles.com. `main.tsx` mounts it at `/`; old preview links under `/new` still open. The site it replaced
+(`src/App.tsx`, `src/pages`, `globals.css`, `v65.css`) is at `/v7`, and at `/` on any `v7.` host, for when Eric adds v7.ericsin.com. That is not `src/v7`, the redesign that was never live.
+It reads the same `public/work`, `public/archives` and `aboutData.ts`, so content changes show in both. It loads
+`v7.css` and then `v8.css`, and reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks.
 
 - Index (`/`) is who Eric is, from Eric's mockup: large logo, portrait, bio and words, then facts under the
-  portrait and jobs under the words. There is no About; `/new/about` goes to Index. Every other page is
+  portrait and jobs under the words. There is no About; `/about` goes to Index. Every other page is
   only its content, at full width, with no logo or bio (Eric: "made the other pages just purely for the content").
 - One line at the bottom of every page (`Nav.tsx`, outside `main`, so it never dissolves): copyright, YT / LI / TH / IG,
   then Index / Work / Archives at the bio's size. Current page black with a small dot centred under it (one dot that springs from link to link, `useDot`; Eric's ask), others black at 25% (`--off`); a project counts as Work.
@@ -137,4 +140,4 @@ versions after changing any of those.
   and an About page. Other things tried and dropped: a hand-placed Work grid of mixed widths (commit 00fefa9), a numbered project list, a Directory overlay, time rows,
   one big card per project, project colour squares, mono, all caps, rulers.
 - The logo, large and small, is Eric's `public/v8/logo.svg`; its art touches both sides of the file. v7 keeps its own.
-- `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`. The email is only in ⌘K now.
+- `public/ui/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`. The email is only in ⌘K now.

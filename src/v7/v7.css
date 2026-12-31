@@ -117,7 +117,7 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
   bottom: 0;
   width: 136.06vw;
   height: 69.34vh;
-  background: url("/v7/gradient.webp") 0 0 / 100% 100%;
+  background: url("/ui/gradient.webp") 0 0 / 100% 100%;
   pointer-events: none;
   /* Changing page moves along the one gradient */
   transition: transform 700ms var(--ease-drawer);
@@ -317,7 +317,7 @@ dialog[data-instant] { transition: none; }
   width: 136.06vw;
   height: 69.34vh;
   opacity: 0.5;
-  background: url("/v7/gradient.webp") 0 0 / 100% 100%;
+  background: url("/ui/gradient.webp") 0 0 / 100% 100%;
   pointer-events: none;
 }
 .menu .directory { color: var(--ink); }
@@ -372,11 +372,11 @@ p.mask { display: flex; }
 .enter { animation: rise var(--t-reveal) var(--ease-lift) 160ms backwards; }
 [data-fog=""] { opacity: 0; }
 [data-fog="in"] {
-  mask: url("/v7/fog.webp") 0 0 / 100% 500% no-repeat;
+  mask: url("/ui/fog.webp") 0 0 / 100% 500% no-repeat;
   animation: fog var(--t-fog) var(--ease-fog) var(--at, 0ms) both;
 }
 main.leaving {
-  mask: linear-gradient(#000 0 0), url("/v7/fog.webp") 0 0 / 100vw 500vh no-repeat;
+  mask: linear-gradient(#000 0 0), url("/ui/fog.webp") 0 0 / 100vw 500vh no-repeat;
   mask-composite: exclude; /* everything but the fog */
 }
 [data-enter="brief"] { --t-reveal: 500ms; --t-fog: 1200ms; }

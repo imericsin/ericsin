@@ -23,7 +23,7 @@ interface Props {
 /** When line i of n starts to rise. The list's length never makes it slower. */
 const at = (from: number, i = 0, n = 1) => ({ '--at': `${Math.round(from + (60 * i) / Math.max(1, n - 1))}ms` }) as CSSProperties
 
-const Logo = () => <img src="/v7/logo.svg" width={68} height={16} alt="" />
+const Logo = () => <img src="/ui/logo.svg" width={68} height={16} alt="" />
 
 /*
  * Opening is keyframes in the stylesheet: a wipe down, then masked text.
@@ -77,7 +77,7 @@ export default function Directory({ cards, onChat, pages = PAGES, glow = true }:
     <>
       <header className="bar">
         <button type="button" className="directory" aria-haspopup="dialog" onClick={open}>
-          Directory <img src="/v7/plus.svg" width={12} height={12} alt="" />
+          Directory <img src="/ui/plus.svg" width={12} height={12} alt="" />
         </button>
         <Go to="/" className="logo" aria-label="Eric Sin, home"><Logo /></Go>
       </header>
@@ -102,7 +102,7 @@ export default function Directory({ cards, onChat, pages = PAGES, glow = true }:
           {glow && <div className="menu__glow" aria-hidden><Gradient /></div>}
           <div className="grid menu__inner">
             <button type="button" className="directory directory--close" onClick={() => { stay(); close() }}>
-              Directory <img src="/v7/plus.svg" width={12} height={12} alt="" />
+              Directory <img src="/ui/plus.svg" width={12} height={12} alt="" />
               <span className="sr-only">, close</span>
             </button>
             <nav className="menu__pages display" aria-label="Pages">

@@ -21,7 +21,7 @@ export function sortFeatured(cards: WorkCard[]) {
 export const dates = (s: string) => s.replace(/(\d)\s*-\s*(\d)/g, '$1—$2')
 
 export const Slash = () => (
-  <img className="slash" src="/v7/slash.svg" width={7} height={16} alt="" />
+  <img className="slash" src="/ui/slash.svg" width={7} height={16} alt="" />
 )
 
 export function Socials() {
@@ -73,7 +73,7 @@ export function Thumb({ card }: { card: WorkCard }) {
   if (card.thumbType === 'image') return <img src={card.thumb} alt="" decoding="async" />
   return (
     <>
-      <img src={`/v7/posters/${encodeURIComponent(card.slug)}-thumb.webp`} alt="" />
+      <img src={`/ui/posters/${encodeURIComponent(card.slug)}-thumb.webp`} alt="" />
       <LoopVideo src={card.thumb} />
     </>
   )

@@ -16,6 +16,8 @@ html.v65 {
      the existing hardcoded Geist Mono spots (.nav-label, footer rows) had
      ad-hoc already, now named as a real token so future uses reference it
      instead of repeating the raw values. */
+  /* Motion: one strong ease-out for anything that enters, leaves or presses. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --type-label-mono-font: 'Geist Mono', ui-monospace, monospace;
   --type-label-mono-size: 11px;
   --type-label-mono-lh: 12px;
@@ -173,78 +175,22 @@ html.v65 .archive-overlay-wrap {
 }
 
 /* ─── Header row ─────────────────────────────────── */
-/* Logo is a small square (was a plain dot) shown alongside the "Eric Sin"
-   name, per node 3583:39446's updated header — previously the name was
-   hidden entirely in favor of just the mark; now both render together,
-   matching the design's "■ Eric Sin" lockup. .nav-identity__title
-   ("Brand & Product") still isn't part of that lockup, so it stays
-   hidden. Mark still uses --system-hero-primary via currentColor so it
-   tracks whatever theme a case study sets. */
-html.v65 .nav-identity {
-  display: flex;
-  /* main's own unscoped .nav-identity (globals.css) sets flex-direction:
-     column, for its own stacked "Eric Sin / Brand & Product" wordmark —
-     left unset here, that leaked through and stacked the square and name
-     vertically instead of the intended horizontal row. */
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-}
-html.v65 .nav-identity__title { display: none; }
-html.v65 .nav-identity__mark {
-  display: block;
-  width: 10px;
-  height: 10px;
-  color: var(--system-hero-primary);
-}
-html.v65 .nav-identity__name {
-  /* Switched to Geist Mono Medium per node 3625:108109's latest pass —
-     was SF Pro Display Semibold 14px, matching every other LabelMono nav
-     element's family/weight now (tabs, breadcrumbs) instead of standing
-     out as the one nav text still in the site's body font at a heavier
-     weight. */
-  font-family: var(--type-label-mono-font);
-  font-size: 12px;
-  font-weight: var(--type-label-mono-weight);
-  line-height: 16px;
-  letter-spacing: var(--type-label-mono-ls);
-  text-transform: uppercase;
-  color: var(--system-hero-primary);
-}
-/* Same "■ Eric Sin" lockup as desktop's .nav-identity — separate
-   component from NavbarV2, so it needs its own copy of the layout fix.
-   .nav-mobile-title ("Brand & Product") still isn't part of that lockup,
-   so it stays hidden. */
+/* The ES27 wordmark (Logo.tsx), same on desktop and mobile. currentColor, so
+   it tracks whatever theme a case study sets. */
+html.v65 .nav-identity,
 html.v65 .nav-mobile-identity {
   display: flex;
-  /* main's own unscoped .nav-mobile-identity (globals.css) sets
-     flex-direction: column for its own stacked wordmark — left unset
-     here, that leaked through and stacked the square above the name
-     instead of the intended horizontal row (same bug as desktop's
-     .nav-identity, see above). */
   flex-direction: row;
   align-items: center;
-  gap: 8px;
-}
-html.v65 .nav-mobile-title {
-  display: none;
-}
-html.v65 .nav-mobile-name {
-  /* Same Geist Mono Medium switch as desktop's .nav-identity__name — see
-     there for why. */
-  font-family: var(--type-label-mono-font);
-  font-size: 12px;
-  font-weight: var(--type-label-mono-weight);
-  line-height: 16px;
-  letter-spacing: var(--type-label-mono-ls);
-  text-transform: uppercase;
+  position: relative;
+  flex-shrink: 0;
   color: var(--system-hero-primary);
 }
-html.v65 .nav-mobile-identity__mark {
+html.v65 .nav-identity__logo {
   display: block;
-  width: 10px;
-  height: 10px;
-  color: var(--system-hero-primary);
+  /* 68:16 artwork at 12px tall */
+  width: auto;
+  height: 12px;
 }
 /* .nav-mobile-inner now always carries the identity mark (see
    NavMobile.tsx) plus, on case-study/Archives pages, a breadcrumb/label
@@ -377,8 +323,10 @@ html.v65 .nav-label--mono-crumb .nav-label__title--link {
   text-decoration: none;
   transition: opacity 150ms ease;
 }
-html.v65 .nav-label--mono-crumb .nav-label__title--link:hover {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .nav-label--mono-crumb .nav-label__title--link:hover {
+    opacity: 1;
+  }
 }
 html.v65 .nav-label--mono-crumb .nav-label__sep {
   color: var(--component-fg-3);
@@ -414,16 +362,20 @@ html.v65 .nav-tabs-mono__item {
   color: var(--component-fg-1);
   opacity: 0.4;
   cursor: pointer;
-  transition: opacity 150ms ease;
+  transition: opacity 150ms ease, transform 160ms var(--ease-out);
 }
-html.v65 .nav-tabs-mono__item:hover {
-  opacity: 0.7;
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .nav-tabs-mono__item:hover {
+    opacity: 0.7;
+  }
 }
 html.v65 .nav-tabs-mono__item--active {
   opacity: 1;
 }
-html.v65 .nav-tabs-mono__item--active:hover {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .nav-tabs-mono__item--active:hover {
+    opacity: 1;
+  }
 }
 
 /* New nav "Menu" button (node 3583:39446) — replaces the hamburger
@@ -440,10 +392,12 @@ html.v65 .nav-menu-btn {
   border-radius: 6px;
   background: var(--v65-chat-bg);
   cursor: pointer;
-  transition: opacity 150ms ease;
+  transition: opacity 150ms ease, transform 160ms var(--ease-out);
 }
-html.v65 .nav-menu-btn:hover {
-  opacity: 0.85;
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .nav-menu-btn:hover {
+    opacity: 0.85;
+  }
 }
 html.v65 .nav-menu-btn__label {
   font-size: 12px;
@@ -875,8 +829,10 @@ html.v65 .chat-btn__fill {
   transform: translate(-50%, -50%) scale(0);
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-html.v65 .chat-btn--launcher:hover .chat-btn__fill {
-  transform: translate(-50%, -50%) scale(1);
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .chat-btn--launcher:hover .chat-btn__fill {
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 /* Layer 2: the stroke, painted as its own inset:0 box strictly on top of
    the clip layer rather than as a border coexisting with it. Because
@@ -942,7 +898,7 @@ html.v65 [cmdk-overlay] {
   background: color-mix(in srgb, var(--v65-chat-bg) var(--opacity-40), transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  animation: cmdk-fade-in 180ms ease;
+  animation: cmdk-fade-in 200ms var(--ease-out);
 }
 html.v65 [cmdk-dialog] {
   position: fixed;
@@ -952,12 +908,16 @@ html.v65 [cmdk-dialog] {
   z-index: 1001;
   width: 100%;
   max-width: 480px;
-  animation: cmdk-fade-in 180ms ease;
+  animation: cmdk-pop-in 200ms var(--ease-out);
 }
-@keyframes cmdk-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+html.v65 [cmdk-overlay][data-state="closed"] { animation: cmdk-fade-out 140ms var(--ease-out) forwards; }
+html.v65 [cmdk-dialog][data-state="closed"] { animation: cmdk-pop-out 140ms var(--ease-out) forwards; }
+/* Opened or closed with the keyboard shortcut: no animation at all. */
+html.v65 :is([cmdk-overlay], [cmdk-dialog]).cmdk-instant { animation: none !important; }
+@keyframes cmdk-fade-in { from { opacity: 0; } }
+@keyframes cmdk-fade-out { to { opacity: 0; } }
+@keyframes cmdk-pop-in { from { opacity: 0; transform: scale(0.97); } }
+@keyframes cmdk-pop-out { to { opacity: 0; transform: scale(0.98); } }
 html.v65 .cmdk {
   display: flex;
   flex-direction: column;
@@ -1119,9 +1079,11 @@ html.v65 .cmdk-chat__back {
   align-items: center;
   justify-content: center;
 }
-html.v65 .cmdk-chat__back:hover {
-  background: color-mix(in srgb, var(--v65-chat-bg) var(--opacity-5), transparent);
-  color: var(--v65-chat-bg);
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .cmdk-chat__back:hover {
+    background: color-mix(in srgb, var(--v65-chat-bg) var(--opacity-5), transparent);
+    color: var(--v65-chat-bg);
+  }
 }
 /* Same field, same role as the search input above — the header row IS
    the input row in chat mode, not a separate control below it. */
@@ -1262,9 +1224,11 @@ html.v65 .cmdk-chat__zero-label--clear {
   cursor: pointer;
   text-align: left;
 }
-html.v65 .cmdk-chat__zero-label--clear:hover {
-  color: var(--v65-chat-bg);
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .cmdk-chat__zero-label--clear:hover {
+    color: var(--v65-chat-bg);
+    text-decoration: underline;
+  }
 }
 
 /* ─── Suggested prompts (nodes 3632:108334, 3632:108442) ─────
@@ -1291,10 +1255,12 @@ html.v65 .cmdk-chat__suggested {
   background: none;
   cursor: pointer;
   text-align: left;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, transform 160ms var(--ease-out);
 }
-html.v65 .cmdk-chat__suggested:hover {
-  background: color-mix(in srgb, var(--v65-chat-bg) var(--opacity-5), transparent);
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .cmdk-chat__suggested:hover {
+    background: color-mix(in srgb, var(--v65-chat-bg) var(--opacity-5), transparent);
+  }
 }
 html.v65 .cmdk-chat__suggested-text {
   font-size: 14px;
@@ -1380,8 +1346,10 @@ html.v65 .cmdk-chat__message--user {
   opacity: 0.4;
   transition: opacity 150ms ease;
 }
-html.v65 .cmdk-chat__message--user:hover {
-  opacity: 0.8;
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .cmdk-chat__message--user:hover {
+    opacity: 0.8;
+  }
 }
 html.v65 .cmdk-chat__answer-loading {
   color: color-mix(in srgb, var(--v65-chat-bg) var(--opacity-40), transparent);
@@ -1404,8 +1372,10 @@ html.v65 .cmdk-chat__link-card {
   color: var(--v65-chat-bg);
   text-decoration: none;
 }
-html.v65 .cmdk-chat__link-card:hover {
-  background: color-mix(in srgb, var(--v65-chat-bg) var(--opacity-5), transparent);
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .cmdk-chat__link-card:hover {
+    background: color-mix(in srgb, var(--v65-chat-bg) var(--opacity-5), transparent);
+  }
 }
 html.v65 .cmdk-chat__link-favicon { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
 
@@ -2154,5 +2124,75 @@ html.v65 .home-bio .chip {
   vertical-align: top;
   transition: background 0.15s ease;
 }
-html.v65 .home-bio .chip:hover { background: var(--component-bg-4); }
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .home-bio .chip:hover { background: var(--component-bg-4); }
+}
 html.v65 .home-bio .chip img { width: 16px; height: 16px; object-fit: cover; flex: none; }
+
+/* ─── Interaction polish ─────────────────────────── */
+/* Press feedback on everything that acts like a button. */
+html.v65 .home-social-link { transition: opacity 150ms ease, transform 160ms var(--ease-out); }
+html.v65 .tab { transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
+html.v65 :is(.nav-menu-btn, .nav-tabs-mono__item, .tab, .cmdk-chat__suggested, .home-social-link):active {
+  transform: scale(0.97);
+}
+/* The icons are <img>, so the base rule's color change never reached them. */
+@media (hover: hover) and (pointer: fine) {
+  html.v65 .home-social-link:hover { opacity: 0.6; }
+}
+
+/* Larger targets for small controls, with no change to how they look. The
+   sideways reach is half the gap to the neighbour, so they never overlap. */
+html.v65 :is(.nav-identity, .nav-mobile-identity, .nav-tabs-mono__item, .home-social-link, .nav-label__title--link) {
+  position: relative;
+}
+html.v65 :is(.nav-identity, .nav-mobile-identity, .nav-tabs-mono__item, .home-social-link, .nav-label__title--link)::after {
+  content: "";
+  position: absolute;
+  inset: -14px -6px;
+}
+
+/* Archive cards are buttons, so they work from the keyboard. */
+html.v65 .archive-card {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+/* Archive viewer: the image arrives with the backdrop instead of after it, and
+   closing is quicker than opening (OVERLAY_EXIT_MS in Archives.tsx). */
+html.v65 .archive-overlay-wrap { transition: opacity 180ms var(--ease-out); }
+html.v65 .archive-overlay-wrap--visible { transition-duration: 250ms; }
+html.v65 .archive-overlay-wrap .archive-overlay__artwork {
+  transform: scale(0.98);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+html.v65 .archive-overlay-wrap--visible .archive-overlay__artwork {
+  transform: none;
+  transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+/* No Esc key on a touch screen; the × stays. */
+@media (hover: none) {
+  html.v65 .archive-overlay__close-label { display: none; }
+}
+
+/* Reduced motion: things still fade, nothing moves, blurs or wipes. */
+@media (prefers-reduced-motion: reduce) {
+  html.v65 .reveal.in-view:not(.block),
+  html.v65 .reveal.in-view :is(.block-2col__text, .block-2coltext__text, .block-comp__caption) {
+    animation: fadeIn 200ms ease forwards;
+  }
+  html.v65 .clip-reveal { clip-path: none; }
+  html.v65 .reveal.in-view .clip-reveal,
+  html.v65 .reveal.in-view .clip-reveal > * { animation: none; }
+  html.v65 .clip-reveal > * { transform: none; }
+  html.v65 .block-text.reveal.in-view,
+  html.v65 .block-overview.reveal.in-view { animation: none; }
+  html.v65 [cmdk-dialog] { animation-name: cmdk-fade-in; }
+  html.v65 [cmdk-dialog][data-state="closed"] { animation-name: cmdk-fade-out; }
+  html.v65 .archive-overlay-wrap .archive-overlay__artwork { transform: none; }
+  html.v65 :is(.nav-menu-btn, .nav-tabs-mono__item, .tab, .cmdk-chat__suggested, .home-social-link):active { transform: none; }
+}

@@ -138,7 +138,7 @@ export default function Gradient() {
       ready = true
       update()
     }
-    art.src = '/v7/gradient.webp'
+    art.src = '/ui/gradient.webp'
 
     // The menu's copy only runs while the menu is open.
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; update() })

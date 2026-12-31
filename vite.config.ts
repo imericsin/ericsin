@@ -105,6 +105,8 @@ function archivesManifestPlugin(): Plugin {
           date: `${dd}.${mm}.${yyyy}`,
           size,
           ...(dim ? { width: dim.w, height: dim.h } : {}),
+          // Made by `npm run thumbs`; the grid falls back to the original.
+          ...(fs.existsSync(path.join(archivesDir, 'thumbs', `${filename}.webp`)) ? { thumb: `thumbs/${filename}.webp` } : {}),
         }
       })
   }

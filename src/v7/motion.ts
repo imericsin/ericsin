@@ -113,7 +113,7 @@ export function useScrollMemory() {
 }
 
 /* ── Fog: how pages leave and images arrive ──
-   A tall soft-edged mask (public/v7/fog.webp) slides past: clear at the top,
+   A tall soft-edged mask (public/ui/fog.webp) slides past: clear at the top,
    solid at the bottom, with an uneven edge. Modelled on kei-inc.jp. */
 
 let leaving: Animation | null = null

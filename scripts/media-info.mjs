@@ -3,7 +3,7 @@
  *
  *   src/v7/media.json      [width, height] of every case study asset and archive
  *                          video, so pages hold their shape while media arrives
- *   public/v7/posters/     a small still for each case study hero and each video
+ *   public/ui/posters/     a small still for each case study hero and each video
  *                          thumbnail, shown until the real thing has a frame
  *
  * Run it after adding or replacing case study assets or archive videos:
@@ -19,7 +19,7 @@ import path from 'node:path'
 const root = path.resolve(import.meta.dirname, '..')
 const work = path.join(root, 'public/work')
 const archives = path.join(root, 'public/archives')
-const posters = path.join(root, 'public/v7/posters')
+const posters = path.join(root, 'public/ui/posters')
 const MEDIA = /\.(jpe?g|png|webp|gif|mp4|webm|mov)$/i
 const VIDEO = /\.(mp4|webm|mov)$/i
 

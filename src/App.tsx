@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, useCallback, useMemo, createContext, useContext } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { useEffect, useLayoutEffect, useRef, useState, useCallback, useMemo, createContext, useContext } from 'react'
+import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import Nav from './components/Nav'
 import NavMobile from './components/NavMobile'
@@ -12,6 +12,7 @@ import PromptDemo from './pages/PromptDemo'
 import CommandPalette from './components/CommandPalette'
 import { useWorkIndex } from './hooks/useWorkIndex'
 import { usePageContext } from './hooks/usePageContext'
+import { useScrollMemory } from './hooks/useScrollMemory'
 import { PromptContext } from './lib/promptContext'
 
 // WorksPage (the old /work index) is kept in the codebase for possible
@@ -25,6 +26,15 @@ import { PromptContext } from './lib/promptContext'
 // WorkPage/layout.md frontmatter and applyTheme() below are untouched, so
 // this is the only line that needs to change.
 const THEMING_ENABLED = false
+
+const TITLES: Record<string, string> = {
+  '/': 'Eric Sin — Selected Works',
+  '/about': 'About — Eric Sin',
+  '/archives': 'Archives — Eric Sin',
+}
+
+/** How long the old page takes to fade out before the next one is shown. */
+const PAGE_EXIT_MS = 160
 
 const LERP = 0.1
 
@@ -97,13 +107,18 @@ function applyTheme(theme: Record<string, string> | null) {
 
 export default function App() {
   const location = useLocation()
+  const navigationType = useNavigationType()
+  const scroll = useScrollMemory()
   const [displayLocation, setDisplayLocation] = useState(location)
   const [fading, setFading] = useState(false)
   const pendingTheme = useRef<Record<string, string> | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [tooltipVisible, setTooltipVisible] = useState(false)
   const tooltipRef = useMouseTrail(tooltipVisible)
-  const onEnter = useCallback(() => setTooltipVisible(true), [])
+  // Touch fires a mouseenter on tap, with no cursor for the label to follow.
+  const onEnter = useCallback(() => {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setTooltipVisible(true)
+  }, [])
   const onLeave = useCallback(() => setTooltipVisible(false), [])
 
   // v6.5's case-study nav shows "Work / {title}" instead of the site
@@ -122,12 +137,18 @@ export default function App() {
   // switches modes inside the dialog (Tab/Back), so this stays in sync
   // for the next open even without a fresh explicit trigger.
   const [paletteOpen, setPaletteOpen] = useState(false)
+  // ⌘K is used too often to animate, so only a click on Menu fades it in.
+  const [paletteInstant, setPaletteInstant] = useState(false)
   const [paletteMode, setPaletteMode] = useState<'search' | 'chat'>('search')
 
-  const openChat = useCallback(() => {
-    setPaletteMode('chat')
+  const openPalette = useCallback(() => {
+    setPaletteInstant(false)
     setPaletteOpen(true)
   }, [])
+  const openChat = useCallback(() => {
+    setPaletteMode('chat')
+    openPalette()
+  }, [openPalette])
   const promptControls = useMemo(() => ({ open: openChat, toggle: openChat }), [openChat])
 
   useEffect(() => {
@@ -135,6 +156,7 @@ export default function App() {
       const isCmdK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'
       if (!isCmdK) return
       e.preventDefault()
+      setPaletteInstant(true)
       setPaletteOpen(o => !o)
     }
     window.addEventListener('keydown', onKeyDown)
@@ -170,7 +192,17 @@ export default function App() {
   }, [location.pathname])
 
   useEffect(() => {
-    if (location.pathname === displayLocation.pathname) return
+    const title = TITLES[location.pathname] ?? (workTitle ? `${workTitle} — Eric Sin` : null)
+    if (title) document.title = title
+  }, [location.pathname, workTitle])
+
+  useEffect(() => {
+    if (location.pathname === displayLocation.pathname) {
+      // Back pressed mid-fade: this page never left, so bring it straight back.
+      setFading(false)
+      return
+    }
+    scroll.save(displayLocation.key)
     if (!location.pathname.startsWith('/work/')) {
       pendingTheme.current = null
       setWorkTitle(null)
@@ -178,13 +210,22 @@ export default function App() {
 
     setFading(true)
     timer.current = setTimeout(() => {
-      window.scrollTo(0, 0)
       applyTheme(pendingTheme.current)
       setDisplayLocation(location)
       setFading(false)
-    }, 280)
+    }, PAGE_EXIT_MS)
     return () => { if (timer.current) clearTimeout(timer.current) }
   }, [location])
+
+  // Before paint, so a page is never seen at the last one's position. New
+  // pages open at the top; back and forward return to where they were.
+  const shownPath = useRef(displayLocation.pathname)
+  useLayoutEffect(() => {
+    if (shownPath.current === displayLocation.pathname) return
+    shownPath.current = displayLocation.pathname
+    scroll.restore(navigationType === 'POP' ? displayLocation.key : null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [displayLocation])
 
   function handleTheme(theme: Record<string, string> | null) {
     const applied = THEMING_ENABLED ? theme : null
@@ -196,12 +237,12 @@ export default function App() {
     <PromptContext.Provider value={promptControls}>
     <CardTooltipContext.Provider value={{ onEnter, onLeave }}>
       <div className="shell">
-      <Nav tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} workTitle={workTitle} onOpenPalette={() => setPaletteOpen(true)} />
-      <NavMobile workTitle={workTitle} onOpenPalette={() => setPaletteOpen(true)} />
+      <Nav tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} workTitle={workTitle} onOpenPalette={openPalette} />
+      <NavMobile workTitle={workTitle} onOpenPalette={openPalette} />
       <div className="app">
         <div
           key={displayLocation.pathname}
-          style={{ width: '100%', opacity: fading ? 0 : 1, transition: 'opacity 0.28s ease' }}
+          style={{ width: '100%', opacity: fading ? 0 : 1, transition: `opacity ${PAGE_EXIT_MS}ms var(--ease-out)` }}
         >
           <Routes location={displayLocation}>
             <Route path="/" element={
@@ -228,6 +269,7 @@ export default function App() {
       <CommandPalette
         open={paletteOpen}
         onOpenChange={setPaletteOpen}
+        instant={paletteInstant}
         cards={allWorkCards}
         pageContext={pageContext}
         initialMode={paletteMode}

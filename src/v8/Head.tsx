@@ -9,7 +9,7 @@ export default function Head({ card }: { card: WorkCard }) {
   return (
     <>
       <header className="head head--study">
-        <Go to="/work" state={{ at: card.slug }} className="back"><img src="/v7/arrow.svg" width={11} height={11} alt="" />Back</Go>
+        <Go to="/work" state={{ at: card.slug }} className="back"><img src="/ui/arrow.svg" width={11} height={11} alt="" />Back</Go>
       </header>
       <h1 className="study__name">{short(card.name)}</h1>
     </>

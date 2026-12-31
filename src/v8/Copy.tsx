@@ -17,8 +17,8 @@ export const Links = () => (
   </p>
 )
 
-/** The non-breaking spaces keep the lines as Eric drew them. */
-export const BIO = 'Eric Sin is a designer & creator, with 20\u00a0YOE across streaming, finance, AI and GRC. Currently serving as\u00a0Staff Product Designer at\u00a0Netflix.'
+/** The non-breaking spaces keep the title, and the years, on one line. */
+export const BIO = 'Designer & creator, with 20\u00a0YOE across streaming, finance, AI and GRC. Currently serving as Staff\u00a0Product\u00a0Designer at\u00a0Netflix.'
 
 /** A project's overview, at the top of its page. */
 export function Overview({ study }: { study: Study }) {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import LayoutBlockComponent from '../components/LayoutBlock'
+import { useColumns } from '../hooks/useColumns'
 import PageFooter from '../components/PageFooter'
 import { parseLayout, resolveAssets } from '../lib/parseLayout'
 import type { WorkMeta, LayoutBlock } from '../types/work'
@@ -41,6 +42,10 @@ export default function WorkPage({ onTheme, onTitle }: Props) {
     onTheme?.(meta?.theme ?? null)
     onTitle?.(meta?.title ?? null)
   }, [meta])
+
+  // Two hero positions, one per layout (720px, as in v65.css). Only the one in
+  // use is rendered: a hidden video would still download and play.
+  const stacked = useColumns([{ maxWidth: 719, columns: 1 }], 2) === 1
 
   const contentRef = useRef<HTMLDivElement>(null)
 
@@ -85,9 +90,9 @@ export default function WorkPage({ onTheme, onTitle }: Props) {
             like the desktop copy below) so it can bleed full-bleed to the
             page's own edges — .page-content carries the horizontal inset
             at this breakpoint instead of .page, so anything outside it
-            escapes that padding entirely. CSS toggles which of the two
-            copies is visible per breakpoint; both always render. */}
-        {heroBlock && (
+            escapes that padding entirely. `stacked` picks which of
+            the two copies renders. */}
+        {heroBlock && stacked && (
           <div className="work-hero work-hero--mobile">
             <LayoutBlockComponent block={heroBlock} />
           </div>
@@ -121,7 +126,7 @@ export default function WorkPage({ onTheme, onTitle }: Props) {
               <h1 className="work-headliner anim" style={{ animationDelay: '0.2s' }}>{meta.headliner}</h1>
             </section>
 
-            {heroBlock && (
+            {heroBlock && !stacked && (
               <div className="work-hero work-hero--desktop">
                 <LayoutBlockComponent block={heroBlock} />
               </div>

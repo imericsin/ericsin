@@ -19,7 +19,7 @@ export function Job({ job }: { job: (typeof companies)[number] }) {
     <li className="job" data-open={open}>
       <button type="button" className="job__row" aria-expanded={open} onClick={() => setOpen(o => !o)}>
         {summary}
-        <img src="/v7/plus.svg" width={12} height={12} alt="" />
+        <img src="/ui/plus.svg" width={12} height={12} alt="" />
       </button>
       <div className="job__more">
         <div>

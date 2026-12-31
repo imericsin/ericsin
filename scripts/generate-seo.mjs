@@ -8,7 +8,6 @@ const DISALLOW = ['/api/']
 const STATIC = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/work', priority: '0.9', changefreq: 'weekly' },
-  { path: '/about', priority: '0.8', changefreq: 'monthly' },
   { path: '/archives', priority: '0.6', changefreq: 'monthly' },
 ]
 

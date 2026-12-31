@@ -35,7 +35,7 @@ export default function App() {
   useEffect(() => { void prepare('/archives') }, [])
   // The first of Work's pictures, so they are there when the page turns to them.
   useEffect(() => {
-    if (pathname !== '/work') cards.slice(0, 6).forEach(c => { new Image().src = c.thumbType === 'image' ? c.thumb : `/v7/posters/${encodeURIComponent(c.slug)}-thumb.webp` })
+    if (pathname !== '/work') cards.slice(0, 6).forEach(c => { new Image().src = c.thumbType === 'image' ? c.thumb : `/ui/posters/${encodeURIComponent(c.slug)}-thumb.webp` })
   }, [cards])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

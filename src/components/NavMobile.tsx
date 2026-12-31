@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import Logo from './Logo'
 import { getNavLabel } from '../lib/navLabel'
 
 interface Props {
@@ -29,18 +30,8 @@ export default function NavMobile({ workTitle, onOpenPalette }: Props) {
   return (
     <nav className="nav-mobile">
       <div className={`nav-mobile-inner${scrolled ? ' nav-mobile-inner--scrolled' : ''}`}>
-        <Link to="/" className="nav-mobile-identity" aria-label="Home">
-          {/* v6.5's mark — CSS-hidden on main, where the text below renders
-              as the logo instead (see .nav-mobile-identity__mark in
-              v65.css). Always rendered, same as desktop's .nav-identity
-              (a permanent separate slot in NavbarV2.tsx) — this used to be
-              mutually exclusive with the workTitle/navLabel text below, so
-              the mark disappeared entirely on case-study/Archives pages. */}
-          <svg className="nav-mobile-identity__mark" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="10" height="10" fill="currentColor" />
-          </svg>
-          <p className="nav-mobile-name">Eric Sin</p>
-          <p className="nav-mobile-title">Brand & Product</p>
+        <Link to="/" className="nav-mobile-identity" aria-label="Eric Sin, home">
+          <Logo className="nav-identity__logo" />
         </Link>
         {workTitle ? (
           <div className="nav-label nav-label--mono-crumb nav-label--mobile">

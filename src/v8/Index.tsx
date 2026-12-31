@@ -16,7 +16,7 @@ export default function Index() {
   return (
     <main className="index" data-enter={useEntrance()}>
       <h1 className="mark"><img src="/v8/logo.svg" width={692} height={165} alt="Eric Sin" /></h1>
-      <div className="index__photo" ref={fog} data-fog=""><img src="/v7/portrait-full.webp" width={1500} height={1661} alt="Eric Sin in profile" /></div>
+      <div className="index__photo" ref={fog} data-fog=""><img src="/ui/portrait-full.webp" width={1500} height={1661} alt="Eric Sin in profile" /></div>
       <div className="index__words">
         <Reveal as="p" className="bio">{BIO}</Reveal>
         <Reveal as="p" delay={100}>I’ve been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</Reveal>

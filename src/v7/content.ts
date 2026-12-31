@@ -43,7 +43,7 @@ export const studies = once<Study | null>(async slug => {
 export const archives = once<ArchiveItem[]>(() => fetch('/archives/manifest.json').then(r => r.json()))
 
 /** Small still of a case study's hero; see scripts/media-info.mjs. */
-export const heroStill = (slug: string) => `/v7/posters/${encodeURIComponent(slug)}-hero.webp`
+export const heroStill = (slug: string) => `/ui/posters/${encodeURIComponent(slug)}-hero.webp`
 
 const stills = once<void>(src => {
   const img = new Image()

@@ -93,7 +93,7 @@ export function useViewer(items: Item[]) {
           <div className="viewer__bar">
             <p><span className="label">{nameOf(item.filename)}</span> <span className="muted">{item.date}</span></p>
             <button type="button" className="directory directory--close" onClick={() => dialog.current?.close()}>
-              Close <img src="/v7/plus.svg" width={12} height={12} alt="" />
+              Close <img src="/ui/plus.svg" width={12} height={12} alt="" />
             </button>
           </div>
           <div className="viewer__stage">

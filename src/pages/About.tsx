@@ -15,7 +15,7 @@ export default function About() {
     <>
       {/* ── Mobile-only: full-bleed hero photo — sibling of .page, no padding context ── */}
       <div className="about-hero-mobile">
-        <img src="/about/photo-mobile.jpg" alt="Eric Sin" className="about-hero-mobile__img" />
+        <img loading="lazy" src="/about/photo-mobile.jpg" alt="Eric Sin" className="about-hero-mobile__img" />
       </div>
 
     <div className="page page--about">
@@ -38,7 +38,7 @@ export default function About() {
             <div className="v65-about__body">
               <p className="anim" style={{ animationDelay: '0.1s' }}>I'm a multidisciplinary designer that's been working to help businesses scale and build brand and product systems since 2006.</p>
               <p className="anim" style={{ animationDelay: '0.15s' }}>I've been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</p>
-              <p className="anim" style={{ animationDelay: '0.2s' }}>My philosophy for design has always the same no matter the medium or discipline—problem solving at its core with uncompromising craft. This is the way I've been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I've gone.</p>
+              <p className="anim" style={{ animationDelay: '0.2s' }}>My philosophy for design has always been the same no matter the medium or discipline—problem solving at its core with uncompromising craft. This is the way I've been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I've gone.</p>
             </div>
           </div>
         </section>
@@ -87,7 +87,7 @@ export default function About() {
         <div className="about-bio-mobile__body">
           <p>I'm a multidisciplinary designer that's been working to help businesses scale and build brand and product systems since 2006.</p>
           <p>I've been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</p>
-          <p>My philosophy for design has always the same no matter the medium or discipline—problem solving at its core with uncompromising craft.</p>
+          <p>My philosophy for design has always been the same no matter the medium or discipline—problem solving at its core with uncompromising craft.</p>
           <p>This is the way I've been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I've gone.</p>
         </div>
       </div>
@@ -99,7 +99,7 @@ export default function About() {
         </div>
         <div className="about-col-scroll">
           <div className="about-photo-wrap anim" style={{ animationDelay: '0.2s' }}>
-            <img src="/about/photo.jpg" alt="Eric Sin" className="about-photo" />
+            <img loading="lazy" src="/about/photo.jpg" alt="Eric Sin" className="about-photo" />
           </div>
         </div>
         <div aria-hidden />
@@ -107,7 +107,7 @@ export default function About() {
           <div className="about-bio__body">
             <p className="about-bio__p anim" style={{ animationDelay: '0.1s' }}>I'm a multidisciplinary designer that's been working to help businesses scale and build brand and product systems since 2006.</p>
             <p className="about-bio__p anim" style={{ animationDelay: '0.15s' }}>I've been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</p>
-            <p className="about-bio__p anim" style={{ animationDelay: '0.2s' }}>My philosophy for design has always the same no matter the medium or discipline—problem solving at its core with uncompromising craft.</p>
+            <p className="about-bio__p anim" style={{ animationDelay: '0.2s' }}>My philosophy for design has always been the same no matter the medium or discipline—problem solving at its core with uncompromising craft.</p>
             <p className="about-bio__p anim" style={{ animationDelay: '0.25s' }}>This is the way I've been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I've gone.</p>
           </div>
         </div>
@@ -128,6 +128,7 @@ export default function About() {
                   {row.map(({ src, alt }, j) => (
                     <img
                       key={alt}
+                      loading="lazy"
                       src={src}
                       alt={alt}
                       className="about-logo anim"
