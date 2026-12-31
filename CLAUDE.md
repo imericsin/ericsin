@@ -122,7 +122,7 @@ versions after changing any of those.
 - Archives has view controls from the fourth column, set like the page links (current black, others gray): Large, Small (twice the columns) and
   List (names, years and types, the types in chips (Eric's ask), with light gray lines, the one pointed at shown large on the left). Short looping .mp4s are called
   "GIF" there: add new ones to `LOOPS` in `Archives.tsx`. Changing view keeps the piece at the top in place.
-- Only text starting "Fig.1" or "Ex." is a caption, centred under its images (Eric's ask). Titled text in a two-image block is copy: set left, under the right-hand image, or beside a single one. Give it its title with `## `.
+- Only text starting "Fig.1" or "Ex." is a caption, centred under its images (Eric's ask). Titled text in a two-image block is copy: set left, under the right-hand image, or beside a single one. Give it its title with `## `. Section text (`.study__text`) is its title over its copy, 35em at most, the block centred under the images and the lines set left (Eric's ask).
 - Case study text: Title Case headings, unspaced em dashes, US spelling; quotes are typed straight and set curly by `typeset`.
 - A project (after Eric's old Framer site): from 1024px its name, overview and facts (`.study__side`) stay on the left
   while images and section text scroll from `--x`; the facts are set like Index's jobs, with a light gray line over each and Type and Industry in chips (`.chip`, as in the Archives list; Eric's asks).
