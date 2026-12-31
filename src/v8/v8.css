@@ -35,7 +35,7 @@
   --gutter-y: clamp(24px, 2.4vw, 56px);
   --hold: #f7f8f9;                       /* where an image will be, until it is there */
   --t-fog: 450ms;
-  --t-spring: 440ms;                     /* a spring of 280ms with 0.3 bounce, until it is still (450ms felt slow to Eric) */
+  --t-spring: 290ms;                     /* lands at a third of this, 0.1s (Eric's ask), then settles */
   --ease-spring: linear(0, 0.052, 0.174, 0.327, 0.486, 0.632, 0.757, 0.857, 0.932, 0.984, 1.018, 1.037, 1.045, 1.046, 1.042, 1.035, 1.028, 1.021, 1.014, 1.009, 1.005, 1.002, 1, 0.999, 0.998, 0.998, 0.998, 0.998, 1);
   --veil: 0.25;                          /* the white under the bottom line, at its strongest (Eric's ask) */
 }
@@ -56,7 +56,7 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 .dock .logo { display: none; }
 .dock .links, .legal { justify-self: start; margin: 0; }
 .pages { position: relative; display: flex; justify-self: start; gap: 1.7em; font-size: var(--lead); letter-spacing: -0.015em; }
-.pages a { position: relative; color: var(--off); transition: color var(--t-swap) ease; }
+.pages a { position: relative; color: var(--off); transition: color var(--t-press) ease; }
 .pages [aria-current] { color: var(--ink); }
 .pages a::after { content: ""; position: absolute; inset: -14px -0.8em; } /* easier to hit */
 /* One dot marks the current page and springs to the next (`Nav.tsx` gives its place). It hangs under
