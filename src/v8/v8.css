@@ -18,7 +18,7 @@
   --gap: clamp(12px, 0.875vw, 22px);
   --foot: var(--margin);
   --two: calc((var(--x) + var(--margin) - var(--gap) * 1.5) / 2);
-  --lead: clamp(14px, 1.062vw, 26px);     /* the bio, the one larger size */
+  --lead: clamp(15.3px, 1.062vw, 26px);   /* the bio, the one larger size; never below its tablet size */
   --cols: calc(var(--x) - var(--margin) - var(--gap)) repeat(4, minmax(0, 1fr));
   --side: calc(var(--x) - var(--margin) - var(--gap) * 1.5); /* the large logo */
   --mark: calc(var(--side) * 1.004);     /* the 7 stops just short of the file's edge */
@@ -150,12 +150,18 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
 /* On very wide windows the words stop short of their column. */
 @media (min-width: 1921px) { .index__words > * { max-width: 90%; } }
 
+/* Type stops growing near here, so the page does too, and sits in the middle. */
+@media (min-width: 2561px) {
+  :root { --x: 1024px; }
+  main, .dock { max-width: 2560px; margin-inline: auto; }
+}
+
 /* The copyright needs more than the first column; the links move up against the pages. */
 @media (max-width: 1279px) { .dock .links { justify-self: end; padding-right: 2.4em; } }
 
 /* ── Tablet and phone ── */
 @media (max-width: 1023px) {
-  :root { --margin: 24px; --x: var(--margin); --two: var(--margin); --bar: 56px; --head: 64px; --space: 56px; --lead: 15.3px; --cols: repeat(2, minmax(0, 1fr)); }
+  :root { --margin: 24px; --x: var(--margin); --two: var(--margin); --bar: 56px; --head: 64px; --space: 56px; --cols: repeat(2, minmax(0, 1fr)); }
   .dock { inset: 0 0 auto; display: flex; justify-content: space-between; height: var(--bar); padding: 19px var(--margin) 0; background: var(--bg); }
   .legal, .dock .links, .mark { display: none; }
   .dock .logo { display: block; position: relative; inset: auto; }
@@ -180,18 +186,18 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
   .head--list { grid-template-columns: 1fr auto 1fr; }
   .head--list .head__role { display: block; justify-self: end; }
   .study__text > .prose { grid-column: 2; }
-  .archives__grid { grid-template-columns: 1fr 1fr; }
+  .archives__grid, .study__pair { grid-template-columns: 1fr 1fr; }
   .piece { scroll-margin-top: calc(var(--bar) + 44px); }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 599px) {
   :root { --margin: 16px; --gap: 9px; --gutter-y: 32px; --cols: minmax(0, 1fr); }
   .index > * { grid-area: auto / 1 !important; }
   .index__words { margin-top: 24px; }
   .index__words > .bio { max-width: none; text-wrap: pretty; }
   .study__text { gap: 4px; padding-block: 28px; }
   .study__text > .prose { grid-column: 1; }
-  .study__pair { row-gap: 9px; }
+  .study__pair { grid-template-columns: 1fr; row-gap: 9px; }
   .study__next { grid-template-columns: 3.1em 1fr; }
   .archives__grid { row-gap: 28px; }
   .archive__line > :first-child { white-space: normal; text-align: left; text-wrap: pretty; } /* long names take a second line */

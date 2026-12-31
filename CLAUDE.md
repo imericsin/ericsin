@@ -106,10 +106,11 @@ versions after changing any of those.
   then halves and quarters of the rest. Eric notices near-misses; don't add an edge or position by eye.
 - PP Neue Montreal 500, two sizes: `--body`, and `--lead` for the bio and page links; black and gray only.
 - Index's bio sits about 3px below the portrait's top edge on purpose (Eric: aligned "optically"); don't make it exact.
+- Above 2560px the page stops growing and is centred; the bottom blur stays full width.
 - Above 1920px, Index's words use at most 90% of their column (Eric's ask).
 - On Index the logo stays fixed and the rest scrolls past it (Eric's ask).
 - The portrait keeps its shape at every size; the text under it may scroll (Eric's call, over fitting one screen).
-- Work (`/work`) is whole thumbnails in three columns (two on tablets, one on phones), dealt in order. Archives is equal squares on the same three columns, each piece whole inside.
+- Work (`/work`) is whole thumbnails in three columns (two from 600 to 1023px, one on phones), dealt in order. Archives is equal squares on the same three columns, each piece whole inside.
 - The labels over Work, Archives and projects have no background (Eric's ask); `useInk` turns each black or white to suit the image behind it, splitting a word where an image's edge crosses it. `mix-blend-mode: difference` was tried: it tints them on coloured images. Below 1024px they keep a white background, under the top bar.
 - Work and Archives open with one sticky line, `ListHead`: years covered, page name, count (Eric's wording: "56 Pieces", "Case Studies"). Years and counts come from the data; never type them in.
 - A project: sticky labels, its overview under its name, then the images. "← Back" returns to Work at that

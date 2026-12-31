@@ -18,7 +18,7 @@ function Piece({ card }: { card: WorkCard }) {
   )
 }
 
-const wide = matchMedia('(min-width: 1024px)'), middle = matchMedia('(min-width: 768px)')
+const wide = matchMedia('(min-width: 1024px)'), middle = matchMedia('(min-width: 600px)')
 const listen = (f: () => void) => {
   for (const q of [wide, middle]) q.addEventListener('change', f)
   return () => { for (const q of [wide, middle]) q.removeEventListener('change', f) }
