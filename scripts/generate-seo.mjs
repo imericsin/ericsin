@@ -11,7 +11,7 @@ const STATIC = [
   { path: '/archives', priority: '0.6', changefreq: 'monthly' },
 ]
 
-const slugs = JSON.parse(readFileSync('public/work/index.json', 'utf8'))
+const slugs = JSON.parse(readFileSync('public/work/projects.json', 'utf8'))
 
 /** Newest case-study date, used as the sitemap's lastmod. */
 function lastmodFor(slug) {

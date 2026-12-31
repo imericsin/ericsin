@@ -98,7 +98,9 @@ Both read the same content: `public/work`, `public/archives`,
 
 After helioteles.com. `main.tsx` mounts it at `/`; old preview links under `/new` still open. The site it replaced
 (`src/App.tsx`, `src/pages`, `globals.css`, `v65.css`) is at `/v7`, and at `/` on any `v7.` host, for when Eric adds v7.ericsin.com. That is not `src/v7`, the redesign that was never live.
-It reads the same `public/work`, `public/archives` and `aboutData.ts`, so content changes show in both. It loads
+It reads the same `public/work`, `public/archives` and `aboutData.ts`, so content changes show in both.
+Never put an `index.*` file in `public/work` or `public/archives`: Vercel serves it in place of the page (it broke `/work` once,
+and `vite preview` doesn't show it). The project list is `public/work/projects.json` for that reason. It loads
 `v7.css` and then `v8.css`, and reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks.
 
 - Index (`/`) is who Eric is, from Eric's mockup: large logo, portrait, bio and words, then facts under the
