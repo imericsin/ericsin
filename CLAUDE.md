@@ -106,6 +106,7 @@ versions after changing any of those.
   then halves and quarters of the rest. Eric notices near-misses; don't add an edge or position by eye.
 - PP Neue Montreal 500, two sizes: `--body`, and `--lead` for the bio and page links; black and gray only.
 - Index's bio sits about 3px below the portrait's top edge on purpose (Eric: aligned "optically"); don't make it exact.
+- Above 1920px, Index's words use at most 90% of their column (Eric's ask).
 - On Index the logo stays fixed and the rest scrolls past it (Eric's ask).
 - The portrait keeps its shape at every size; the text under it may scroll (Eric's call, over fitting one screen).
 - Work (`/work`) is whole thumbnails in three columns (two on tablets, one on phones), dealt in order. Archives is equal squares on the same three columns, each piece whole inside.
