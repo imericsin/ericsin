@@ -105,7 +105,7 @@ export function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
       const [before, after] = assets
       if (!before || !after) return null
       return (
-        <section>
+        <section className="study__comp">
           <BeforeAfter beforeImage={before.src} afterImage={after.src} style={{ width: '100%' }} />
           <Caption text={text} />
         </section>
