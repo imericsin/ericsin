@@ -47,6 +47,8 @@ export interface WorkCard {
   thumbType: 'image' | 'video'
   date: string
   dateRange: string
+  role: string
+  scope: string
   featured: boolean
 }
 
@@ -115,6 +117,8 @@ export function useWorkIndex({ featuredOnly = true, limit }: WorkIndexOptions = 
             thumbType: hero.type,
             date: meta.date!,
             dateRange: roleLines[1] ?? '',
+            role: roleLines[0] ?? '',
+            scope: meta.workScope ?? '',
             featured: !!meta.featured,
           } satisfies WorkCard
         })

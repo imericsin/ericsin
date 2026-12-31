@@ -55,7 +55,7 @@ After unblocking engineering with a production-accurate design system, we focuse
 ## Strategic Impact
 When our beloved Head of Design left mid-year, I recognized a trust gap forming between leadership and design. Without a clear strategic design leader at the helm, I took initiative by validating stalled initiatives instead of defaulting to order-taking. 
 
-One of those was a two-way Google Sheets sync — risky and resource-intensive, greenlit to close a collaboration gap. Vision prototyping and UXR validation uncovered the real job to be done, leading to a faster, lower-risk concept: Shared Workspaces, built on existing components.
+One of those was a two-way Google Sheets sync—risky and resource-intensive, greenlit to close a collaboration gap. Vision prototyping and UXR validation uncovered the real job to be done, leading to a faster, lower-risk concept: Shared Workspaces, built on existing components.
 
 ::07_FULL
 
@@ -69,6 +69,6 @@ One of those was a two-way Google Sheets sync — risky and resource-intensive, 
 ## Results & Learnings
 When looking for ways to be impactful at a new organization, you can relieve a lot of pressure off of your team if you recognize the non-context heavy options and do the "dirty work" of building, assisting, and being overly communicative.
 
-On the strategic side—our executives who'd worried design couldn't operate without its former leader came away convinced otherwise. The org abandoned the sync work for Shared Workspaces, and Metric Builder (another vision project) gave the roadmap a clearer, less risky direction it hadn't had considered.
+On the strategic side—our executives who'd worried design couldn't operate without its former leader came away convinced otherwise. The org abandoned the sync work for Shared Workspaces, and Metric Builder (another vision project) gave the roadmap a clearer, less risky direction it hadn't considered.
 
 The lesson: in a leadership vacuum, identify the highest source of risk, form a hypothesis for the fix, and let customer conversations drive the solutions. 

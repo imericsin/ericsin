@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "sync:archives": "node scripts/sync-archive-dates.mjs",
     "thumbs": "node scripts/archive-thumbs.mjs",
-    "generate:seo": "node scripts/generate-seo.mjs"
+    "generate:seo": "node scripts/generate-seo.mjs",
+    "media": "node scripts/media-info.mjs"
   },
   "keywords": [],
   "author": "",

@@ -3,11 +3,11 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const ORIGIN = 'https://ericsin.com'
-// Dev sandboxes and the legacy /work index shouldn't be indexed.
-const DISALLOW = ['/toast-demo', '/prompt-demo', '/api/']
+// API routes shouldn't be indexed.
+const DISALLOW = ['/api/']
 const STATIC = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
-  { path: '/about', priority: '0.8', changefreq: 'monthly' },
+  { path: '/work', priority: '0.9', changefreq: 'weekly' },
   { path: '/archives', priority: '0.6', changefreq: 'monthly' },
 ]
 

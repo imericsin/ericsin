@@ -40,7 +40,7 @@ theme:
 
 At Rooster Creatives, I led the team tasked with rebranding OMOMO, a boba shop breaking away from a larger franchise it had once been part of. The challenge was distinctly two-sided: build an identity distinct enough to establish OMOMO as its own brand, while still feeling familiar enough for legacy customers to embrace the change.
 
-I worked directly on naming, identity design, art direction, and photography direction to help turn this vision into reality. By pulling inspiration from luxury and fashion brands, I pushed to embrace and ethos of treating each drink and product like a model—highly photogenic, deliberately crafted, and placed in complementary environments.
+I worked directly on naming, identity design, art direction, and photography direction to help turn this vision into reality. By pulling inspiration from luxury and fashion brands, I pushed to embrace an ethos of treating each drink and product like a model—highly photogenic, deliberately crafted, and placed in complementary environments.
 
 ::03_FULL
 

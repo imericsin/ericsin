@@ -43,12 +43,12 @@ We joined to build a new product from zero to one: third-party risk management (
 ::05_TEXT
 
 ## The Vision
-In Auditboard, TPRM tools already existed, but was often a job hacked together by our users with existing components across different products—disconnected from the broader business risk picture a Chief Risk Officer actually needs. Our bet was that as companies became more interconnected through vendors, third-party risk needed to live inside the same connected risk story as audit and compliance, not stand apart from it.
+In AuditBoard, TPRM tools already existed, but it was often a job hacked together by our users with existing components across different products—disconnected from the broader business risk picture a Chief Risk Officer actually needs. Our bet was that as companies became more interconnected through vendors, third-party risk needed to live inside the same connected risk story as audit and compliance, not stand apart from it.
 
 ::06_2COLTEXT
 
-## Testing with Forward Facing DS Components
-I always used our vision / validation stages to test out new components—collaborating with other teams in our Risk product org and looking to create coverage across use cases beyond our own product in TPRM.
+## Testing with Forward-Facing DS Components
+I always used our vision and validation stages to test out new components—collaborating with other teams in our Risk product org and looking to create coverage across use cases beyond our own product in TPRM.
 
 ::07_TEXT
 
@@ -80,7 +80,7 @@ With our understanding of the problems clarified, we set out to define what the 
 ::15_FULL
 
 ::16_TEXT
-## Conclusions / Learnings
+## Conclusions & Learnings
 
 TPRM launched and hit $1M in ARR in its first year. The core lesson: at scale, a hugely undernoticed type of risk isn't found in just technical debt, it's teams quietly rebuilding the same thing in isolation. Socializing a shared system and getting teams talking to each other early is a cultural choice, and it only gets harder to make as the org grows.
 

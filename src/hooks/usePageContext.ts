@@ -81,11 +81,11 @@ export function usePageContext(cards: WorkCard[], activeTab: string | null) {
             if (extra) parts.push(`Additional notes on this case study:\n${extra}`)
           }
         } catch { /* no context file — fine */ }
-      } else if (pathname === '/') {
+      } else if (pathname === '/' || pathname === '/work') {
         parts.push(
           activeTab
             ? `They are on the work index, filtered to "${activeTab}".`
-            : 'They are on the work index (all projects).'
+            : 'They are on the home page or work directory (all projects).'
         )
         if (cards.length) {
           parts.push(
