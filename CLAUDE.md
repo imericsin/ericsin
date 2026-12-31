@@ -105,6 +105,8 @@ versions after changing any of those.
   then Index / Work / Archives at the bio's size. Current page black, others gray; a project counts as Work.
   Pages blur more and more under it (`Fade`), and a faint white, 25% at most (`--veil`); the words stay black over anything (all Eric's asks; they once turned white over dark images). Below 1024px it is a top bar with the small logo (no dash before the current
   page any more, Eric's ask), and the social links go to the end of Index.
+- Every page is on the ten columns of Eric's Figma frames (`--step` is one column and its gap): Index's portrait starts at column 5 (`--x`), a project's images at column 4 (`--p`), a
+  project's section text at column 7. Eric: the ratio may differ between pages "as long as they follow the same underlying grid".
 - All type starts on the same edges, from `--cols`: the margin, `--x` (portrait, names, overviews, the page links),
   then halves and quarters of the rest. Eric notices near-misses; don't add an edge or position by eye.
 - PP Neue Montreal 500, four sizes: `--body`, `--small` for Archives captions, text under or beside case study images, and all chips, `--lead` for the page links, `--bio` for the bio and project names; black and gray only.
@@ -122,10 +124,10 @@ versions after changing any of those.
 - Archives has view controls from the fourth column, set like the page links (current black, others gray): Large, Small (twice the columns) and
   List (names, years and types, the types in chips (Eric's ask), with light gray lines, the one pointed at shown large on the left). Short looping .mp4s are called
   "GIF" there: add new ones to `LOOPS` in `Archives.tsx`. Changing view keeps the piece at the top in place.
-- Only text starting "Fig.1" or "Ex." is a caption, centred under its images (Eric's ask). Titled text in a two-image block is copy: set left, under the right-hand image, or beside a single one. Give it its title with `## `. Section text (`.study__text`) is its title over its copy, 35em at most, the block centred under the images and the lines set left (Eric's ask).
+- Only text starting "Fig.1" or "Ex." is a caption, centred under its images (Eric's ask). Titled text in a two-image block is copy: set left, under the right-hand image, or beside a single one. Give it its title with `## `. Section text (`.study__text`) has its title on the images' edge and its copy from column 7, as on Brayden's site; below 1024px the title is over the copy, 35em at most, the block centred and the lines set left (Eric's ask; commit 4c685d5 has that at every width).
 - Case study text: Title Case headings, unspaced em dashes, US spelling; quotes are typed straight and set curly by `typeset`.
 - A project (after Eric's old Framer site): from 1024px its name, overview and facts (`.study__side`) stay on the left
-  while images and section text scroll from `--x`; the facts are set like Index's jobs, with a light gray line over each and Type and Industry in chips (`.chip`, as in the Archives list; Eric's asks).
+  while images and section text scroll from column 4: three columns to seven, after braydenpetersen.com's case studies (Eric's reference); the facts sit right under the overview, set like Index's jobs, with a light gray line over each and Type and Industry in chips (`.chip`, as in the Archives list; Eric's asks).
   Eric wants it "consistent stylistically with our site". Below that it stacks, under a sticky label. The full-width version before it: commit 013e419. "← Back" returns to Work at that
   project (`state.at`, read by `useScrollMemory`). There is no "Next" at the end (Eric removed it).
 - Before this (commit 71364cf): a fixed left side with the logo, bio and page rows, Home as two columns of work,
