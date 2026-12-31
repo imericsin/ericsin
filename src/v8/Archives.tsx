@@ -59,7 +59,7 @@ function List({ items, open }: { items: ArchiveItem[]; open: (i: number) => void
               <span className="archive__mat"><Print item={item} /></span>
               <span>{title(item.filename)}</span>
               <span>{yearOf(item)}</span>
-              <span>{kindOf(item)}</span>
+              <span className="chip">{kindOf(item)}</span>
             </button>
           </li>
         ))}

@@ -107,7 +107,7 @@ versions after changing any of those.
   page any more, Eric's ask), and the social links go to the end of Index.
 - All type starts on the same edges, from `--cols`: the margin, `--x` (portrait, names, overviews, the page links),
   then halves and quarters of the rest. Eric notices near-misses; don't add an edge or position by eye.
-- PP Neue Montreal 500, four sizes: `--body`, `--small` for captions under Archives pieces only, `--lead` for the page links, `--bio` for the bio and project names; black and gray only.
+- PP Neue Montreal 500, four sizes: `--body`, `--small` on Archives only (captions, type chips), `--lead` for the page links, `--bio` for the bio and project names; black and gray only.
 - Index's bio sits about 3px below the portrait's top edge on purpose (Eric: aligned "optically"); don't make it exact.
 - Above 2560px the page stops growing and is centred; the bottom blur stays full width.
 - Above 1920px, Index's words use at most 90% of their column (Eric's ask).
@@ -120,7 +120,7 @@ versions after changing any of those.
 - Work and Archives open with `ListHead`, to Eric's layout: years ("2018—26"), from `--x` the page and its count, and from the fourth column a sentence on two
   even lines, level with them. Below 1024px there are no years and no sentence (Eric's ask). The sentence scrolls away; the rest is sticky. Archives has no sentence (Eric removed it). Years and counts come from the data; never type them in.
 - Archives has view controls from the fourth column, set like the page links (current black, others gray): Large, Small (twice the columns) and
-  List (names, years and types with light gray lines, the one pointed at shown large on the left). Short looping .mp4s are called
+  List (names, years and types, the types in chips (Eric's ask), with light gray lines, the one pointed at shown large on the left). Short looping .mp4s are called
   "GIF" there: add new ones to `LOOPS` in `Archives.tsx`. Changing view keeps the piece at the top in place.
 - Only text starting "Fig.1" or "Ex." is a caption, centred under its images (Eric's ask). Titled text in a two-image block is copy: set left, under the right-hand image, or beside a single one. Give it its title with `## `.
 - Case study text: Title Case headings, unspaced em dashes, US spelling; quotes are typed straight and set curly by `typeset`.
