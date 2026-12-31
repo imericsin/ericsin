@@ -32,14 +32,37 @@ interface Props extends Omit<LinkProps, 'to'> {
   to: string
 }
 
+/** Goes to a page the way a pressed link does. The last one asked for wins. */
+export function useGo() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  return async (to: string, state?: unknown) => {
+    const mine = ++latest
+    const slow = setTimeout(() => setHeading(to), 40) // if the page is not ready, at least say we are going
+    await Promise.race([prepare(to), new Promise(r => setTimeout(r, PATIENCE))])
+    clearTimeout(slow)
+    if (mine !== latest) return
+    const same = to === pathname
+    const commit = () => {
+      if (mine === latest) navigate(to, { replace: same, state })
+      return mine === latest
+    }
+    if (!same) {
+      if (turn?.(pathname, to, commit)) return
+      setHeading(to)
+      await leave()
+    }
+    commit()
+  }
+}
+
 /**
  * A link that gets its page ready first: on hover, focus or press, and for a
  * moment on click if need be. What is on screen stays until the next page can
  * replace it whole, then dissolves. The last link pressed wins.
  */
 export default function Go({ to, state, onClick, ...rest }: Props) {
-  const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const go = useGo()
   const warm = () => { void prepare(to) }
   return (
     <Link
@@ -48,26 +71,11 @@ export default function Go({ to, state, onClick, ...rest }: Props) {
       onPointerEnter={warm}
       onPointerDown={warm}
       onFocus={warm}
-      onClick={async e => {
+      onClick={e => {
         onClick?.(e)
         if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         e.preventDefault()
-        const mine = ++latest
-        const slow = setTimeout(() => setHeading(to), 40) // if the page is not ready, at least say we are going
-        await Promise.race([prepare(to), new Promise(r => setTimeout(r, PATIENCE))])
-        clearTimeout(slow)
-        if (mine !== latest) return
-        const same = to === pathname
-        const commit = () => {
-          if (mine === latest) navigate(to, { replace: same, state })
-          return mine === latest
-        }
-        if (!same) {
-          if (turn?.(pathname, to, commit)) return
-          setHeading(to)
-          await leave()
-        }
-        commit()
+        void go(to, state)
       }}
       {...rest}
     />

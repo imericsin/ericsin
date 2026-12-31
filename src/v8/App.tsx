@@ -4,7 +4,7 @@ import CommandPalette from '../components/CommandPalette'
 import { usePageContext } from '../hooks/usePageContext'
 import { useWorkIndex } from '../hooks/useWorkIndex'
 import { prepare } from '../v7/content'
-import { stay } from '../v7/Go'
+import { stay, useGo } from '../v7/Go'
 import { closeNow, useScrollMemory } from '../v7/motion'
 import Archives from './Archives'
 import Index from './Index'
@@ -24,6 +24,7 @@ export default function App() {
   const [palette, setPalette] = useState(false)
   const [mode, setMode] = useState<'search' | 'chat'>('search')
   const context = usePageContext(all, null)
+  const go = useGo()
 
   useScrollMemory()
   useLanding()
@@ -46,6 +47,18 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+
+  // Esc on Work and Archives goes to Index, unless something open is there to be closed first.
+  useEffect(() => {
+    if (pathname !== '/work' && pathname !== '/archives') return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.repeat || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      if (document.fullscreenElement || document.querySelector('dialog[open], [role="dialog"]')) return
+      void go('/')
+    }
+    window.addEventListener('keydown', onKey, true) // before a dialog hears it and is gone
+    return () => window.removeEventListener('keydown', onKey, true)
+  })
 
   // Nav sits outside main, so page changes only dissolve the page.
   return (
