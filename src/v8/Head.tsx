@@ -14,7 +14,7 @@ export default function Head({ card }: { card: WorkCard }) {
   )
 }
 
-interface ListProps { name: string; years: string[]; count: string; children: string; controls?: ReactNode }
+interface ListProps { name: string; years: string[]; count: string; children?: string; controls?: ReactNode }
 
 /** Over Work and Archives: the years covered, the page and how many, and any controls.
     These stay in view; the sentence under them (`children`) scrolls away with the page. */
@@ -27,7 +27,7 @@ export function ListHead({ name, years, count, children, controls }: ListProps) 
         <div className="head__name"><h1 className="label">{name}</h1><p className="quiet">{last && count}</p></div>
         {controls && <div className="head__controls">{controls}</div>}
       </header>
-      <div className="intro"><p>{children}</p></div>
+      <div className="intro">{children && <p>{children}</p>}</div>
     </>
   )
 }

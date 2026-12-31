@@ -93,9 +93,7 @@ export default function Archives() {
 
   return (
     <main className="study archives" data-view={view} data-enter={useEntrance()} ref={page}>
-      <ListHead name="Archives" years={items.map(yearOf)} count={`${items.length} Pieces`} controls={controls}>
-        20 years of ideas, snippets, and small projects that left a trail of my work.
-      </ListHead>
+      <ListHead name="Archives" years={items.map(yearOf)} count={`${items.length} Pieces`} controls={controls} />
       {view === 'List'
         ? <List items={items} open={open} />
         : (

@@ -118,7 +118,7 @@ versions after changing any of those.
 - Images load over a flat `--hold` (#f7f8f9) placeholder in their own shape, which fades off once they are ready: no fog on images here,
   nothing moves (Eric: "something subtler"). Any `data-fog` box needs its size before the image loads. Fog is still how pages leave.
 - Work and Archives open with `ListHead`, to Eric's layout: years ("2018—26"), then from `--x` the page, its count and a sentence on two
-  even lines. The sentence scrolls away; the rest is sticky. Years and counts come from the data; never type them in.
+  even lines. The sentence scrolls away; the rest is sticky. Archives has no sentence (Eric removed it). Years and counts come from the data; never type them in.
 - Archives has view controls from the fourth column, set like the page links (current black, others gray): Large, Small (twice the columns) and
   List (names and years, the one pointed at shown large on the left). Changing view keeps the piece at the top in place.
 - Only text starting "Fig.1" or "Ex." is a caption, centred under its images (Eric's ask). Titled text in a two-image block is copy: set left, under the right-hand image, or beside a single one. Give it its title with `## `.
