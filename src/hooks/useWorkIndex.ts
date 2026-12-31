@@ -88,7 +88,7 @@ export function useWorkIndex({ featuredOnly = true, limit }: WorkIndexOptions = 
 
   useEffect(() => {
     async function load() {
-      const r = await fetch('/work/index.json')
+      const r = await fetch('/work/projects.json')
       if (!r.ok) return
       const slugs: string[] = await r.json()
 
