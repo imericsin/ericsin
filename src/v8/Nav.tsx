@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { useLocation } from 'react-router-dom'
 import Go from '../v7/Go'
 import { Links } from './Copy'
@@ -32,7 +33,7 @@ export default function Nav() {
       <Fade page={{ '/': 'index', '/work': 'work' }[pathname]} />
       <header className="dock" ref={useInk()}>
         <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v7/logo.svg" width={68} height={16} alt="" /></Go>
-        <p className="legal">© 2026 Eric Sin — Selected Works</p>
+        <p className="legal">{['© 2026', 'Eric Sin', '— Selected', 'Works'].map(w => <Fragment key={w}><span>{w}</span> </Fragment>)}</p>
         <Links />
         <nav className="pages" aria-label="Pages">
           {PAGES.map(([label, to]) => <Go key={to} to={to} aria-current={to === pathname ? 'page' : to === here || undefined}>{label}</Go>)}

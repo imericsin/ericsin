@@ -42,12 +42,13 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 .dock { position: fixed; z-index: 11; inset: auto 0 0; display: grid; grid-template-columns: calc(var(--two) - var(--margin)) calc(var(--x) - var(--two)) 1fr; align-items: baseline; padding: 0 var(--margin) var(--foot); line-height: 1.286; white-space: nowrap; pointer-events: none; }
 .dock > * { pointer-events: auto; }
 .dock .logo { display: none; }
-.dock .links, .legal { margin: 0; }
+.dock .links, .legal { justify-self: start; margin: 0; } /* no wider than their words, for useInk */
 .pages { display: flex; justify-self: start; gap: 1.7em; font-size: var(--lead); letter-spacing: -0.015em; }
 .pages a { position: relative; color: var(--ink-2); transition: color var(--t-swap) ease; }
 .pages [aria-current] { color: var(--ink); }
 .pages a::after { content: ""; position: absolute; inset: -14px -0.8em; } /* easier to hit */
 .links, .links a { color: var(--ink-2); }
+.legal span, .links { transition: color 160ms ease; }
 .links a { position: relative; transition: color var(--t-press) ease; }
 .links a::after { content: ""; position: absolute; inset: -10px -4px; }
 .bio { font-size: var(--lead); line-height: 1.33; letter-spacing: -0.015em; }
@@ -89,7 +90,7 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
 .head :is(p, h1, a, img) { transition: color 160ms ease, filter 160ms ease; }
 .head :is(p, h1) { width: fit-content; }
 @media (min-width: 1024px) {
-  .head :is(p, h1, a), .dock :is(p, a) { --on-none: var(--ink); --on-light: var(--ink); --on-dark: #fff; }
+  .head :is(p, h1, a), .dock :is(p, a, .legal span) { --on-none: var(--ink); --on-light: var(--ink); --on-dark: #fff; }
   .head .quiet, .dock .links, .pages a:not([aria-current]) { --on-none: var(--ink-2); --on-light: rgb(17 17 17 / 0.72); --on-dark: rgb(255 255 255 / 0.75); }
   :is(.head, .dock) [data-on="light"] { color: var(--on-light); }
   :is(.head, .dock) [data-on="dark"] { color: var(--on-dark); }
