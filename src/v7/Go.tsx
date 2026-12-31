@@ -1,3 +1,4 @@
+import { useEffect, useSyncExternalStore } from 'react'
 import { Link, useLocation, useNavigate, type LinkProps } from 'react-router-dom'
 import { prepare } from './content'
 import { leave, unleave } from './motion'
@@ -5,8 +6,19 @@ import { leave, unleave } from './motion'
 const PATIENCE = 300 // ms; past this the page opens and finishes loading in view
 
 let latest = 0
+
+/** Where a pressed link is taking us, until that page is there, so navigation can answer the press at once. */
+let heading: string | null = null
+const watchers = new Set<() => void>()
+const setHeading = (to: string | null) => { heading = to; watchers.forEach(w => w()) }
+export function useHeading() {
+  const { pathname } = useLocation()
+  useEffect(() => setHeading(null), [pathname])
+  return useSyncExternalStore(w => { watchers.add(w); return () => { watchers.delete(w) } }, () => heading) ?? pathname
+}
+
 /** Drops a navigation that is still waiting for its page. */
-export const stay = () => { latest++; unleave() }
+export const stay = () => { latest++; setHeading(null); unleave() }
 // Back can cancel a page before it has ever appeared, so no render would do this.
 window.addEventListener('popstate', stay)
 
@@ -35,6 +47,7 @@ export default function Go({ to, state, onClick, ...rest }: Props) {
         if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         e.preventDefault()
         const mine = ++latest
+        setHeading(to)
         await Promise.race([prepare(to), new Promise(r => setTimeout(r, PATIENCE))])
         if (mine !== latest) return
         const same = to === pathname

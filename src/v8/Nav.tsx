@@ -1,5 +1,6 @@
+import { useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
-import Go from '../v7/Go'
+import Go, { useHeading } from '../v7/Go'
 import { Links } from './Copy'
 
 export const PAGES = [['Index', '/'], ['Work', '/work'], ['Archives', '/archives']]
@@ -22,6 +23,30 @@ const ramp = (from: number, over: number) => Array.from({ length: 9 }, (_, i) =>
   return `rgb(0 0 0 / ${(t * t * (3 - 2 * t)).toFixed(3)}) ${(from + t * over).toFixed(1)}%`
 }).join(', ')
 
+/** Puts the dot beside the current page's name. It springs there when the page changes, and
+    just goes there when the words themselves move (first load, fonts, a resize). */
+function useDot(here: string) {
+  const nav = useRef<HTMLElement>(null)
+  const place = (spring: boolean) => {
+    const dot = nav.current?.querySelector<HTMLElement>('.pages__dot')
+    const link = nav.current?.querySelector('[aria-current]')
+    if (!nav.current || !dot) return
+    dot.hidden = !link
+    if (!link) return
+    if (!spring) dot.style.transition = 'none'
+    dot.style.transform = `translateX(${link.getBoundingClientRect().left - nav.current.getBoundingClientRect().left}px)`
+    if (!spring) { void dot.offsetWidth; dot.style.transition = '' }
+  }
+  useLayoutEffect(() => place(true), [here])
+  useLayoutEffect(() => {
+    place(false)
+    const watch = new ResizeObserver(() => place(false))
+    if (nav.current) watch.observe(nav.current)
+    return () => watch.disconnect()
+  }, [])
+  return nav
+}
+
 /**
  * One line at the bottom of every page: copyright, links, then the three pages
  * (Eric's mockup). Below 1024px it is a bar at the top with the small logo.
@@ -29,8 +54,10 @@ const ramp = (from: number, over: number) => Array.from({ length: 9 }, (_, i) =>
  */
 export default function Nav() {
   const { pathname } = useLocation()
-  const here = pathname.startsWith('/work/') ? '/work' : pathname
-  const page = pathname === '/' ? 'index' : pathname === '/work' ? 'work' : here === '/work' ? 'project' : undefined
+  const heading = useHeading()
+  const here = heading.startsWith('/work/') ? '/work' : heading
+  const page = pathname === '/' ? 'index' : pathname === '/work' ? 'work' : pathname.startsWith('/work/') ? 'project' : undefined
+  const nav = useDot(here)
   return (
     <>
       <Fade page={page} />
@@ -38,8 +65,9 @@ export default function Nav() {
         <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v7/logo.svg" width={68} height={16} alt="" /></Go>
         <p className="legal">© 2026 Eric Sin — Selected Works</p>
         <Links />
-        <nav className="pages" aria-label="Pages">
-          {PAGES.map(([label, to]) => <Go key={to} to={to} aria-current={to === pathname ? 'page' : to === here || undefined}>{label}</Go>)}
+        <nav ref={nav} className="pages" aria-label="Pages">
+          {PAGES.map(([label, to]) => <Go key={to} to={to} aria-current={to === heading ? 'page' : to === here || undefined}>{label}</Go>)}
+          <span className="pages__dot" aria-hidden />
         </nav>
       </header>
     </>
