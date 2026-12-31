@@ -1,24 +1,26 @@
-import { Fragment } from 'react'
 import { useLocation } from 'react-router-dom'
 import Go from '../v7/Go'
 import { Links } from './Copy'
-import { useInk } from './useInk'
 
 export const PAGES = [['Index', '/'], ['Work', '/work'], ['Archives', '/archives']]
 
-/** What scrolls under the bottom line blurs, with no white over it (Eric's ask):
-    each layer blurs twice as much as the last, a step further down. */
+/** What scrolls under the bottom line blurs more and more, under a faint white (Eric's ask).
+    Every layer runs to the bottom, on top of the ones before it, so each adds only a little.
+    They start slowly and overlap: a layer that starts fast, or ends, shows as a line. */
 const Fade = ({ page }: { page?: string }) => (
   <div className="fade" data-page={page} aria-hidden>
-    {[0.2, 0.4, 0.8, 1.6, 3.1, 6.3, 12.5, 25].map((blur, i) => {
-      const at = i * STEP
-      // The two strongest run on to the bottom, and the last comes in slowly, or its start shows as a line.
-      const mask = `linear-gradient(transparent ${at}%, #000 ${at + STEP * (i < 7 ? 1 : 4)}%, #000 ${i < 6 ? `${at + 2 * STEP}%, transparent ${at + 3 * STEP}%` : '100%'})`
+    {[0.5, 1, 1.6, 2.5, 4, 6, 8.5, 12].map((blur, i) => {
+      const mask = `linear-gradient(${ramp(i * 7, 44)})`
       return <div key={blur} style={{ backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)`, mask, WebkitMask: mask }} />
     })}
+    <div className="fade__white" />
   </div>
 )
-const STEP = 8 // % of the fade's height
+/** Mask stops from clear to solid, easing at both ends, starting at `from`% and `over`% long. */
+const ramp = (from: number, over: number) => Array.from({ length: 9 }, (_, i) => {
+  const t = i / 8
+  return `rgb(0 0 0 / ${(t * t * (3 - 2 * t)).toFixed(3)}) ${(from + t * over).toFixed(1)}%`
+}).join(', ')
 
 /**
  * One line at the bottom of every page: copyright, links, then the three pages
@@ -32,9 +34,9 @@ export default function Nav() {
   return (
     <>
       <Fade page={page} />
-      <header className="dock" data-page={page} ref={useInk()}>
+      <header className="dock" data-page={page}>
         <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v7/logo.svg" width={68} height={16} alt="" /></Go>
-        <p className="legal">{['© 2026', 'Eric Sin', '— Selected', 'Works'].map(w => <Fragment key={w}><span>{w}</span> </Fragment>)}</p>
+        <p className="legal">© 2026 Eric Sin — Selected Works</p>
         <Links />
         <nav className="pages" aria-label="Pages">
           {PAGES.map(([label, to]) => <Go key={to} to={to} aria-current={to === pathname ? 'page' : to === here || undefined}>{label}</Go>)}

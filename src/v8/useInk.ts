@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-/** The labels over Work, Archives and projects, and the line at the bottom, have no background, so each one goes
+/** The labels over Work and Archives have no background, so each one goes
     black or white to suit the image passing behind it (`data-on`, styled in v8.css), and
     changes partway along where an image's edge does. */
 const N = 40
@@ -75,30 +75,6 @@ function inksOf(line: Element, media: Media[]): Paint {
   return { ink, patches: whole ? '' : [...patches, 'linear-gradient(var(--on-none) 0 0)'].join(', ') }
 }
 
-/** One ink for words on the blur under the bottom line. It mixes in whatever is near, above
-    and below too, and the white between; what is right behind the words counts for more. */
-function inkOnBlur(words: Element, media: Media[]): Paint {
-  const box = words.getBoundingClientRect()
-  let light = 0, any = false
-  for (const reach of [0, REACH / 2, REACH]) {
-    const [left, right, top, bottom] = [box.left - reach, box.right + reach, box.top - reach, Math.min(box.bottom + reach, window.innerHeight)]
-    let covered = 0
-    for (const el of media) {
-      const pic = el.getBoundingClientRect()
-      const [l, r, t, b] = [Math.max(left, pic.left), Math.min(right, pic.right), Math.max(top, pic.top), Math.min(bottom, pic.bottom)]
-      const own = r > l && b > t ? lightOn(el, l, r, t, b) : null
-      if (own === null) continue
-      const share = Math.min((r - l) * (b - t) / ((right - left) * (bottom - top)), 1 - covered)
-      covered += share
-      light += share * own / 3
-    }
-    light += (1 - covered) / 3
-    any ||= covered > 0.02
-  }
-  return { ink: inkFor(any ? light : null), patches: '' }
-}
-const REACH = 26
-
 /** One ink is an attribute; patches show through the letters. */
 function paint(line: HTMLElement, { ink, patches }: Paint) {
   if (line.dataset.on !== ink) line.dataset.on = ink
@@ -119,11 +95,10 @@ export function useInk() {
       const band = ref.current.getBoundingClientRect()
       const media = [...document.querySelectorAll<Media>('main img, main video')].filter(el => {
         const r = el.getBoundingClientRect()
-        return r.top < band.bottom + REACH && r.bottom > band.top - REACH && !ref.current!.contains(el)
+        return r.top < band.bottom && r.bottom > band.top && !ref.current!.contains(el)
       })
-      const blurred = ref.current.matches('.dock')
-      const lines = [...ref.current.querySelectorAll<HTMLElement>(blurred ? '.legal > span, .links, .pages a' : 'p, h1, a, button')]
-      const inks = lines.map(l => blurred ? inkOnBlur(l, media) : inksOf(l, media))
+      const lines = [...ref.current.querySelectorAll<HTMLElement>('p, h1, a, button')]
+      const inks = lines.map(l => inksOf(l, media))
       lines.forEach((l, i) => paint(l, inks[i]))
     }
     const ask = () => { frame ||= requestAnimationFrame(read) }

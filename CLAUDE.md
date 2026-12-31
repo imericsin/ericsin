@@ -103,7 +103,7 @@ versions after changing any of those.
   only its content, at full width, with no logo or bio (Eric: "made the other pages just purely for the content").
 - One line at the bottom of every page (`Nav.tsx`, outside `main`, so it never dissolves): copyright, YT / LI / TH / IG,
   then Index / Work / Archives at the bio's size. Current page black, others gray; a project counts as Work.
-  Pages blur more and more under it (`Fade`), with no white fade (Eric dropped it); `useInk` keeps the links readable (one ink per word, weighing what the blur mixes in). Below 1024px it is a top bar with the small logo (no dash before the current
+  Pages blur more and more under it (`Fade`), and a faint white, 25% at most (`--veil`); the words stay black over anything (all Eric's asks; they once turned white over dark images). Below 1024px it is a top bar with the small logo (no dash before the current
   page any more, Eric's ask), and the social links go to the end of Index.
 - All type starts on the same edges, from `--cols`: the margin, `--x` (portrait, names, overviews, the page links),
   then halves and quarters of the rest. Eric notices near-misses; don't add an edge or position by eye.

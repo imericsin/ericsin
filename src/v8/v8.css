@@ -32,6 +32,7 @@
   --gutter-y: clamp(24px, 2.4vw, 56px);
   --hold: #f7f8f9;                       /* where an image will be, until it is there */
   --t-fog: 450ms;
+  --veil: 0.25;                          /* the white under the bottom line, at its strongest (Eric's ask) */
 }
 [data-enter="brief"] { --t-fog: 300ms; }
 body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
@@ -44,16 +45,16 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
    so it shares their baseline. Its S dips 0.3px below the other letters. */
 .logo { display: block; line-height: 1.286; white-space: nowrap; }
 .logo img { display: inline; width: auto; height: 14px; margin-top: -0.6em; vertical-align: -0.3px; }
-.dock { position: fixed; z-index: 11; inset: auto 0 0; display: grid; grid-template-columns: calc(var(--two) - var(--margin)) calc(var(--x) - var(--two)) 1fr; align-items: baseline; padding: 0 var(--margin) var(--foot); line-height: 1.286; white-space: nowrap; pointer-events: none; }
+/* Always black, whatever is behind it (Eric's ask). The quieter words are see-through black: #808080 on white, still darker than an image. */
+.dock { --ink-2: rgb(17 17 17 / 0.534); position: fixed; z-index: 11; inset: auto 0 0; display: grid; grid-template-columns: calc(var(--two) - var(--margin)) calc(var(--x) - var(--two)) 1fr; align-items: baseline; padding: 0 var(--margin) var(--foot); line-height: 1.286; white-space: nowrap; pointer-events: none; }
 .dock > * { pointer-events: auto; }
 .dock .logo { display: none; }
-.dock .links, .legal { justify-self: start; margin: 0; } /* no wider than their words, for useInk */
+.dock .links, .legal { justify-self: start; margin: 0; }
 .pages { display: flex; justify-self: start; gap: 1.7em; font-size: var(--lead); letter-spacing: -0.015em; }
 .pages a { position: relative; color: var(--ink-2); transition: color var(--t-swap) ease; }
 .pages [aria-current] { color: var(--ink); }
 .pages a::after { content: ""; position: absolute; inset: -14px -0.8em; } /* easier to hit */
 .links, .links a { color: var(--ink-2); }
-.legal span, .links { transition: color 160ms ease; }
 .links a { position: relative; transition: color var(--t-press) ease; }
 .links a::after { content: ""; position: absolute; inset: -10px -4px; }
 .bio { font-size: var(--bio); line-height: 1.33; letter-spacing: -0.015em; }
@@ -98,14 +99,12 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
 .head :is(p, h1) { width: fit-content; }
 .head--list p { white-space: nowrap; }
 @media (min-width: 1024px) {
-  .head :is(p, h1, a, button), .dock :is(p, a, .legal span) { --on-none: var(--ink); --on-light: var(--ink); --on-dark: #fff; }
-  .head :is(.quiet, [aria-pressed="false"]), .dock .links, .pages a:not([aria-current]) { --on-none: var(--ink-2); --on-light: rgb(17 17 17 / 0.72); --on-dark: rgb(255 255 255 / 0.75); }
-  :is(.head, .dock) [data-on="light"] { color: var(--on-light); }
-  :is(.head, .dock) [data-on="dark"] { color: var(--on-dark); }
-  .dock .links a { color: inherit; }
-  .dock [data-on="dark"]:is(a:hover, [aria-current]), .dock [data-on="dark"] a:hover { color: #fff; }
+  .head :is(p, h1, a, button) { --on-none: var(--ink); --on-light: var(--ink); --on-dark: #fff; }
+  .head :is(.quiet, [aria-pressed="false"]) { --on-none: var(--ink-2); --on-light: rgb(17 17 17 / 0.72); --on-dark: rgb(255 255 255 / 0.75); }
+  .head [data-on="light"] { color: var(--on-light); }
+  .head [data-on="dark"] { color: var(--on-dark); }
   .head [data-on="dark"] img { filter: invert(1); }
-  :is(.head, .dock) [data-split] { color: transparent; background-clip: text !important; -webkit-background-clip: text !important; transition: none; }
+  .head [data-split] { color: transparent; background-clip: text !important; -webkit-background-clip: text !important; transition: none; }
 }
 /* Over Work and Archives */
 .head--list { height: auto; }
@@ -132,6 +131,7 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
 .cover > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .fade { position: fixed; z-index: 3; inset: auto 0 0; height: calc(var(--foot) * 6); pointer-events: none; }
 .fade > div { position: absolute; inset: 0; }
+.fade > .fade__white { background: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / calc(var(--veil) * 0.16)) 22%, rgb(255 255 255 / calc(var(--veil) * 0.5)) 38%, rgb(255 255 255 / calc(var(--veil) * 0.84)) 54%, rgb(255 255 255 / var(--veil)) 70%); }
 /* Index ends closer to the links (half the space, Eric's ask), so its blur is shorter too. */
 @media (min-width: 1024px) {
   .index { padding-bottom: calc(var(--foot) * 3.4); }
