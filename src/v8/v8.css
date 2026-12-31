@@ -245,13 +245,12 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
   .facts > :first-child { padding-top: 0; border: 0; } /* level with the overview beside it */
   .head { top: var(--bar); height: auto; padding-block: 12px 14px; grid-template-columns: auto 1fr; column-gap: 1.6em; background: var(--bg); pointer-events: auto; }
   .head--list { grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
-  .head > .head__name { grid-area: 1 / 1 / 3 / 2; }
-  .head > .head__years { grid-area: 1 / 2; }
-  .head > .head__controls { grid-area: 2 / 2; }
-  .intro { padding: 4px 0 32px; }
-  .intro:empty { padding-bottom: 14px; }
+  .head > .head__name { grid-column: 1; }
+  .head > .head__controls { grid-column: 2; }
+  .head__years, .intro p { display: none; } /* Eric's ask */
+  .intro { padding: 4px 0 14px; }
   [data-view="List"] .head { padding-bottom: 14px; }
-  .intro p { grid-column: 1 / -1; margin-top: 0; }
+  [data-view="List"] .intro { padding-bottom: 14px; }
   .archives__list { grid-template-columns: minmax(0, 1fr); }
   .archive__preview { display: none; }
   .archive__row { grid-template-columns: 48px 1fr 2.5em 3em; align-items: center; column-gap: 12px; padding: 6px 0; color: var(--ink); }
