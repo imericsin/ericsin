@@ -116,7 +116,7 @@ versions after changing any of those.
 - Only text starting "Fig.1" or "Ex." is a caption, centred under its images (Eric's ask). Titled text in a two-image block is copy: set left, under the right-hand image, or beside a single one. Give it its title with `## `.
 - Case study text: Title Case headings, unspaced em dashes, US spelling; quotes are typed straight and set curly by `typeset`.
 - A project (after Eric's old Framer site): from 1024px its name, overview and facts (`.study__side`) stay on the left
-  while images and section text scroll from `--x`; the facts are set like Index's jobs, no lines or pills
+  while images and section text scroll from `--x`; the facts are set like Index's jobs, with a light gray line over each (Eric's ask), no pills
   (Eric: "consistent stylistically with our site"). Below that it stacks, under a sticky label. The full-width version before it: commit 013e419. "← Back" returns to Work at that
   project (`state.at`, read by `useScrollMemory`).
 - Before this (commit 71364cf): a fixed left side with the logo, bio and page rows, Home as two columns of work,
