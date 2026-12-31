@@ -3,6 +3,8 @@ import type { WorkCard } from '../hooks/useWorkIndex'
 import Go from '../v7/Go'
 import { fog, useEntrance } from '../v7/motion'
 import { dates, sizeOf, Thumb } from '../v7/shared'
+import { ListHead } from './Head'
+import { years } from './projects'
 
 /** One project: its thumbnail, whole, over its name. */
 function Piece({ card }: { card: WorkCard }) {
@@ -32,7 +34,7 @@ export default function Work({ cards }: { cards: WorkCard[] }) {
 
   return (
     <main className="wall" data-enter={entrance}>
-      <h1 className="sr-only">Eric Sin, selected work</h1>
+      <ListHead name="Work" years={cards.flatMap(years)} count={`${cards.length} Case Studies`} />
       <div className="feed">
         {Array.from({ length: columns }, (_, side) => (
           <div className="feed__column" key={side}>

@@ -17,3 +17,15 @@ export default function Head({ card }: { card: WorkCard }) {
     </header>
   )
 }
+
+/** The same row over Work and Archives: the years covered, the page, how many. */
+export function ListHead({ name, years, count }: { name: string; years: string[]; count: string }) {
+  const [first, last] = [years.reduce((a, b) => a < b ? a : b, '9999'), years.reduce((a, b) => a > b ? a : b, '')]
+  return (
+    <header className="head head--list">
+      <p>{last && `${first}—${last}`}</p>
+      <div><h1 className="label">{name}</h1></div>
+      <div className="head__role"><p>{last && count}</p></div>
+    </header>
+  )
+}
