@@ -69,6 +69,7 @@ html:has(dialog[open]) { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 img, video { display: block; max-width: 100%; }
+.before img { max-width: none; } /* the comparison slider's left image, cut off by its box, not squeezed into it */
 /* Chromium skips painting whatever an opaque video covers, then sometimes has no
    frame ready for the video either, which leaves a blank rectangle (it was the
    white box under APMC). Just short of opaque, the still behind always paints. */

@@ -515,3 +515,7 @@ html.v7 .cmdk__footer-hint--primary {
   }
 }
 
+/* Phones and tablets zoom the page into any field set smaller than 16px. */
+@media (pointer: coarse) {
+  html.v7 :is(.cmdk__input, .cmdk-chat__header .cmdk-chat__input) { font-size: 16px; }
+}
