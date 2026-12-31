@@ -161,7 +161,7 @@ async function show() {
     const seen = el.isConnected && box.bottom > 0 && box.top < window.innerHeight
     // A slow picture gives up its turn and comes in when it is ready.
     await Promise.race([arrive(el), wait(seen ? 300 : 0)])
-    if (seen && !reducedMotion()) await wait(ms('stagger') * (queue.length > 6 ? 0.5 : 1))
+    if (seen && !reducedMotion()) await wait(ms('stagger') * (queue.length > 6 || el.closest('[data-enter="brief"]') ? 0.5 : 1)) // quicker on repeat visits
   }
   showing = false
 }

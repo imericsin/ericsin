@@ -52,28 +52,31 @@ function lightOn(el: Media, left: number, right: number, top: number, bottom: nu
 
 const inkFor = (light: number | null): Ink => light === null ? '' : light ** 2.2 < DARK ? 'dark' : 'light'
 
-/** The inks along one line of text, split where a picture starts or ends. */
-function inksOf(line: Element, media: Media[]) {
-  const box = line.getBoundingClientRect(), middle = box.top + box.height / 2
-  const under = media.map(el => ({ el, pic: el.getBoundingClientRect() }))
-    .filter(({ pic }) => pic.top <= middle && pic.bottom >= middle && pic.left < box.right && pic.right > box.left)
-  const edges = [box.left, ...under.flatMap(({ pic }) => [pic.left, pic.right]).filter(x => x > box.left && x < box.right), box.right].sort((a, b) => a - b)
-  const runs: { ink: Ink; from: number; to: number }[] = []
-  for (let i = 1; i < edges.length; i++) {
-    const [a, b] = [edges[i - 1], edges[i]]
-    if (b - a < 0.5) continue
-    let ink: Ink = ''
-    for (const { el, pic } of under) if (pic.left <= a + 0.1 && pic.right >= b - 0.1) ink = inkFor(lightOn(el, a, b, box.top, box.bottom)) || ink
-    const last = runs[runs.length - 1]
-    if (last?.ink === ink) last.to = b - box.left
-    else runs.push({ ink, from: a - box.left, to: b - box.left })
+/** What a line of text should be painted with: one ink, or, where a picture's edge crosses
+    it either way, a patch for each picture (CSS backgrounds, the top one first). */
+interface Paint { ink: Ink; patches: string }
+
+function inksOf(line: Element, media: Media[]): Paint {
+  const box = line.getBoundingClientRect()
+  let ink: Ink = '', whole = true
+  const patches: string[] = []
+  for (const el of media) {
+    const pic = el.getBoundingClientRect()
+    const [l, r, t, b] = [Math.max(box.left, pic.left), Math.min(box.right, pic.right), Math.max(box.top, pic.top), Math.min(box.bottom, pic.bottom)]
+    const own = r - l > 0.5 && b - t > 0.5 ? inkFor(lightOn(el, l, r, t, b)) : ''
+    if (!own) continue
+    const [x, y] = [box.left + box.width / 2, box.top + box.height / 2]
+    if (l <= x && r >= x && t <= y && b >= y) ink = own
+    if (r - l > box.width - 0.5 && b - t > box.height - 0.5) { patches.length = 0; whole = true; continue } // hides the ones before it
+    whole = false
+    patches.unshift(`linear-gradient(var(--on-${own}) 0 0) ${(l - box.left).toFixed(1)}px ${(t - box.top).toFixed(1)}px / ${(r - l).toFixed(1)}px ${(b - t).toFixed(1)}px no-repeat`)
   }
-  return runs
+  return { ink, patches: whole ? '' : [...patches, 'linear-gradient(var(--on-none) 0 0)'].join(', ') }
 }
 
 /** One ink for words on the blur under the bottom line. It mixes in whatever is near, above
     and below too, and the white between; what is right behind the words counts for more. */
-function inkOnBlur(words: Element, media: Media[]) {
+function inkOnBlur(words: Element, media: Media[]): Paint {
   const box = words.getBoundingClientRect()
   let light = 0, any = false
   for (const reach of [0, REACH / 2, REACH]) {
@@ -91,19 +94,17 @@ function inkOnBlur(words: Element, media: Media[]) {
     light += (1 - covered) / 3
     any ||= covered > 0.02
   }
-  return [{ ink: inkFor(any ? light : null), from: 0, to: box.width }]
+  return { ink: inkFor(any ? light : null), patches: '' }
 }
 const REACH = 26
 
-/** One ink is an attribute; two or more are a hard-edged gradient showing through the letters. */
-function paint(line: HTMLElement, runs: ReturnType<typeof inksOf>) {
-  const on = runs[0]?.ink ?? ''
-  if (line.dataset.on !== on) line.dataset.on = on
-  const stops = runs.length < 2 ? '' : runs.map(r => `var(--on-${r.ink || 'none'}) ${r.from.toFixed(1)}px ${r.to.toFixed(1)}px`).join(', ')
-  if ((line.dataset.split ?? '') === stops) return
-  if (stops) line.dataset.split = stops
+/** One ink is an attribute; patches show through the letters. */
+function paint(line: HTMLElement, { ink, patches }: Paint) {
+  if (line.dataset.on !== ink) line.dataset.on = ink
+  if ((line.dataset.split ?? '') === patches) return
+  line.style.background = patches
+  if (patches) line.dataset.split = patches
   else delete line.dataset.split
-  line.style.backgroundImage = stops && `linear-gradient(90deg, ${stops})`
 }
 
 export function useInk() {
