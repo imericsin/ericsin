@@ -235,6 +235,7 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
 .study__text { display: grid; grid-template-columns: var(--three-cols) 1fr; gap: var(--gap); padding-block: calc(var(--section) * 0.5); }
 .study__text .prose { grid-column: 2; max-width: 34em; }
 .study__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.study__comp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
 .study__caption { grid-column: 1 / -1; justify-self: center; max-width: 34em; margin-inline: auto; padding-block: 8px calc(var(--section) * 0.4); text-align: center; text-wrap: balance; }
 .study__pair > :first-child:nth-last-child(2) + .study__caption { grid-column: auto; align-self: center; padding-block: 0; } /* beside a single image */
 .study__caption .label { margin-bottom: 4px; }
