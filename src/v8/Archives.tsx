@@ -9,6 +9,11 @@ import { ListHead } from './Head'
 const title = (file: string) => nameOf(file).replace(/[-_\s]+/g, ' ').replace(/^./, c => c.toUpperCase())
 const yearOf = (item: ArchiveItem) => item.date.slice(-4)
 
+/** Short animations that loop, kept as .mp4 for their size. Any other .mp4 is a video. */
+const LOOPS = ['within-logo-animation', 'producer-logo-3d', 'chatbot-interaction', 'LVLUP-Logo_Dithered-Concept', 'Portfolio Fox Interaction', 'Day-One-Variable-Logo']
+const kindOf = ({ filename }: ArchiveItem) =>
+  /\.gif$/i.test(filename) || LOOPS.includes(nameOf(filename)) ? 'GIF' : isVideo(filename) ? 'Video' : 'Image'
+
 const VIEWS = ['Large', 'Small', 'List'] as const
 type View = (typeof VIEWS)[number]
 let chosen: View = 'Large' // kept while the site is open
@@ -40,7 +45,7 @@ function Piece({ item, onOpen }: PieceProps) {
   )
 }
 
-/** List: names and years, with the one pointed at shown large on the left. Below
+/** List: names, years and types, with the one pointed at shown large on the left. Below
     1024px there is no room for that, so each row has its own small picture. */
 function List({ items, open }: { items: ArchiveItem[]; open: (i: number) => void }) {
   const [at, setAt] = useState(0)
@@ -54,6 +59,7 @@ function List({ items, open }: { items: ArchiveItem[]; open: (i: number) => void
               <span className="archive__mat"><Print item={item} /></span>
               <span>{title(item.filename)}</span>
               <span>{yearOf(item)}</span>
+              <span>{kindOf(item)}</span>
             </button>
           </li>
         ))}

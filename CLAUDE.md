@@ -120,7 +120,8 @@ versions after changing any of those.
 - Work and Archives open with `ListHead`, to Eric's layout: years ("2018—26"), then from `--x` the page, its count and a sentence on two
   even lines. The sentence scrolls away; the rest is sticky. Archives has no sentence (Eric removed it). Years and counts come from the data; never type them in.
 - Archives has view controls from the fourth column, set like the page links (current black, others gray): Large, Small (twice the columns) and
-  List (names and years, the one pointed at shown large on the left). Changing view keeps the piece at the top in place.
+  List (names, years and types with light gray lines, the one pointed at shown large on the left). Short looping .mp4s are called
+  "GIF" there: add new ones to `LOOPS` in `Archives.tsx`. Changing view keeps the piece at the top in place.
 - Only text starting "Fig.1" or "Ex." is a caption, centred under its images (Eric's ask). Titled text in a two-image block is copy: set left, under the right-hand image, or beside a single one. Give it its title with `## `.
 - Case study text: Title Case headings, unspaced em dashes, US spelling; quotes are typed straight and set curly by `typeset`.
 - A project (after Eric's old Framer site): from 1024px its name, overview and facts (`.study__side`) stay on the left
