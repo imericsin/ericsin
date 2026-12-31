@@ -116,6 +116,7 @@ versions after changing any of those.
 - On Index the logo stays fixed and the rest scrolls past it (Eric's ask).
 - The portrait keeps its shape at every size; the text under it may scroll (Eric's call, over fitting one screen).
 - Work (`/work`) is whole thumbnails in three columns (two from 600 to 1023px, one on phones), dealt in order; what is left after the last full row goes in the shortest column (Eric's ask). Archives is equal squares on the same three columns, each piece whole inside.
+- Work and Archives cards zoom 3% inside their frame on hover and give 1.5% under a press (Eric's ask: they must read as clickable), by the `emil-design-eng` rules: transforms only, hover only for a mouse, none with reduced motion.
 - The labels over Work and Archives have no background (Eric's ask); `useInk` turns each black or white to suit the image behind it, splitting a word where an image's edge crosses it. `mix-blend-mode: difference` was tried: it tints them on coloured images. Below 1024px they keep a white background, under the top bar.
 - Images load over a flat `--hold` (#f7f8f9) placeholder in their own shape, which fades off once they are ready: no fog on images here,
   nothing moves (Eric: "something subtler"). Any `data-fog` box needs its size before the image loads. Fog is still how pages leave.
