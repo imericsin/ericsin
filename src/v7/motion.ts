@@ -178,6 +178,12 @@ async function arrive(el: HTMLElement) {
   el.dataset.fog = 'in'
 }
 
+/** Shows a picture at once, without waiting its turn. */
+export function ready(el: HTMLElement) {
+  arrivals.unobserve(el)
+  el.dataset.fog = 'done'
+}
+
 /** ref for anything with data-fog: it appears out of the fog, once, when scrolled to. */
 export function fog(el: HTMLElement | null) {
   if (!el || el.dataset.fog) return

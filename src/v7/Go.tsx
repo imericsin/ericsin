@@ -17,6 +17,12 @@ export function useHeading() {
   return useSyncExternalStore(w => { watchers.add(w); return () => { watchers.delete(w) } }, () => heading) ?? pathname
 }
 
+/** Another way for pages to change, instead of dissolving. It calls `commit` when it is ready for the next
+    page (false if that is no longer wanted), and returns false to leave the change to the dissolve. */
+type Turn = (from: string, to: string, commit: () => boolean) => boolean
+let turn: Turn | null = null
+export const setTurn = (t: Turn) => { turn = t }
+
 /** Drops a navigation that is still waiting for its page. */
 export const stay = () => { latest++; setHeading(null); unleave() }
 // Back can cancel a page before it has ever appeared, so no render would do this.
@@ -47,12 +53,21 @@ export default function Go({ to, state, onClick, ...rest }: Props) {
         if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         e.preventDefault()
         const mine = ++latest
-        setHeading(to)
+        const slow = setTimeout(() => setHeading(to), 40) // if the page is not ready, at least say we are going
         await Promise.race([prepare(to), new Promise(r => setTimeout(r, PATIENCE))])
+        clearTimeout(slow)
         if (mine !== latest) return
         const same = to === pathname
-        if (!same) await leave()
-        if (mine === latest) navigate(to, { replace: same, state })
+        const commit = () => {
+          if (mine === latest) navigate(to, { replace: same, state })
+          return mine === latest
+        }
+        if (!same) {
+          if (turn?.(pathname, to, commit)) return
+          setHeading(to)
+          await leave()
+        }
+        commit()
       }}
       {...rest}
     />
