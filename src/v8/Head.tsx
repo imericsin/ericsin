@@ -4,13 +4,16 @@ import Go from '../v7/Go'
 import { short } from './projects'
 import { useInk } from './useInk'
 
-/** Back, which goes to Work at this project, and the project's name. */
+/** Back, which goes to Work at this project, and under it the project's name. On narrow windows only Back
+    stays in view. */
 export default function Head({ card }: { card: WorkCard }) {
   return (
-    <header className="head head--study">
-      <Go to="/work" state={{ at: card.slug }} className="back"><img src="/v7/arrow.svg" width={11} height={11} alt="" />Back</Go>
-      <h1 className="label">{short(card.name)}</h1>
-    </header>
+    <>
+      <header className="head head--study">
+        <Go to="/work" state={{ at: card.slug }} className="back"><img src="/v7/arrow.svg" width={11} height={11} alt="" />Back</Go>
+      </header>
+      <h1 className="study__name">{short(card.name)}</h1>
+    </>
   )
 }
 

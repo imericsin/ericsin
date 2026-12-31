@@ -131,7 +131,7 @@ versions after changing any of those.
 - Case study text: Title Case headings, unspaced em dashes, US spelling; quotes are typed straight and set curly by `typeset`.
 - A project (after Eric's old Framer site): from 1024px its name, overview and facts (`.study__side`) stay on the left
   while images and section text scroll from column 4: three columns to seven, after braydenpetersen.com's case studies (Eric's reference); the facts sit right under the overview, set like Index's jobs, with a light gray line over each and Type and Industry in chips (`.chip`, as in the Archives list; Eric's asks).
-  Eric wants it "consistent stylistically with our site". Below that it stacks, under a sticky label. The full-width version before it: commit 013e419. "← Back" returns to Work at that
+  Eric wants it "consistent stylistically with our site". Below that it stacks: "← Back" stays in view, and the name is under it at `--bio`, as on wide windows, and scrolls away (Eric's ask: stacked, a size up). The full-width version before it: commit 013e419. "← Back" returns to Work at that
   project (`state.at`, read by `useScrollMemory`). There is no "Next" at the end (Eric removed it).
 - Before this (commit 71364cf): a fixed left side with the logo, bio and page rows, Home as two columns of work,
   and an About page. Other things tried and dropped: a hand-placed Work grid of mixed widths (commit 00fefa9), a numbered project list, a Directory overlay, time rows,
