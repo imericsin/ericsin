@@ -22,9 +22,12 @@ export default function Index() {
         <Reveal as="p" delay={100}>I’ve been extremely lucky to be able to work across all sorts of verticals in a close manner—often working directly with founders, directors, and CEOs.</Reveal>
         <Reveal as="p" delay={200}>My philosophy for design has always been the same no matter the medium or discipline—problem solving at its core with uncompromising craft. This is the way I’ve been able to adapt across all teams and shifts in the industry and contribute at a high level everywhere I’ve gone.</Reveal>
       </div>
-      <ul className="index__jobs" aria-label="Experience">
-        {companies.map(c => <li key={c.name + c.status}><span>{c.name.replace(/( Inc\.|, LLC)$/, '')}</span><span className="quiet">{dates(c.status)}</span></li>)}
-      </ul>
+      <section className="index__jobs">
+        <h2 className="label quiet">Work Experience</h2>
+        <ul>
+          {companies.map(c => <li key={c.name + c.status}><span>{c.name.replace(/( Inc\.|, LLC)$/, '')}</span><span className="quiet">{dates(c.status)}</span></li>)}
+        </ul>
+      </section>
       <dl className="index__facts">
         {FACTS.map(([k, v]) => <div key={k}><dt className="quiet">{k}</dt>{v.map(x => <dd key={x}>{x}</dd>)}</div>)}
       </dl>
