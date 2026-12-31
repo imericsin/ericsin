@@ -111,11 +111,13 @@ versions after changing any of those.
 - On Index the logo stays fixed and the rest scrolls past it (Eric's ask).
 - The portrait keeps its shape at every size; the text under it may scroll (Eric's call, over fitting one screen).
 - Work (`/work`) is whole thumbnails in three columns (two from 600 to 1023px, one on phones), dealt in order. Archives is equal squares on the same three columns, each piece whole inside.
-- The labels over Work, Archives and projects have no background (Eric's ask); `useInk` turns each black or white to suit the image behind it, splitting a word where an image's edge crosses it. `mix-blend-mode: difference` was tried: it tints them on coloured images. Below 1024px they keep a white background, under the top bar.
+- The labels over Work and Archives have no background (Eric's ask); `useInk` turns each black or white to suit the image behind it, splitting a word where an image's edge crosses it. `mix-blend-mode: difference` was tried: it tints them on coloured images. Below 1024px they keep a white background, under the top bar.
 - Work and Archives open with one sticky line, `ListHead`: years covered, page name, count (Eric's wording: "56 Pieces", "Case Studies"). Years and counts come from the data; never type them in.
 - Captions: one style (`Caption` in `CaseStudy.tsx`), centred under all the images of their block, or in the empty half beside a single one (Eric's ask). Give a caption a title with `## `.
 - Case study text: Title Case headings, unspaced em dashes, US spelling; quotes are typed straight and set curly by `typeset`.
-- A project: sticky labels, its overview under its name, then the images. "← Back" returns to Work at that
+- A project (after Eric's old Framer site): from 1024px its name, overview and facts (`.study__side`) stay on the left
+  while images and section text scroll from `--x`; the facts are set like Index's jobs, no lines or pills
+  (Eric: "consistent stylistically with our site"). Below that it stacks, under a sticky label. The full-width version before it: commit 013e419. "← Back" returns to Work at that
   project (`state.at`, read by `useScrollMemory`).
 - Before this (commit 71364cf): a fixed left side with the logo, bio and page rows, Home as two columns of work,
   and an About page. Other things tried and dropped: a hand-placed Work grid of mixed widths (commit 00fefa9), a numbered project list, a Directory overlay, time rows,

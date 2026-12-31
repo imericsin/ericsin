@@ -28,10 +28,11 @@ const STEP = 8 // % of the fade's height
 export default function Nav() {
   const { pathname } = useLocation()
   const here = pathname.startsWith('/work/') ? '/work' : pathname
+  const page = pathname === '/' ? 'index' : pathname === '/work' ? 'work' : here === '/work' ? 'project' : undefined
   return (
     <>
-      <Fade page={{ '/': 'index', '/work': 'work' }[pathname]} />
-      <header className="dock" ref={useInk()}>
+      <Fade page={page} />
+      <header className="dock" data-page={page} ref={useInk()}>
         <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v7/logo.svg" width={68} height={16} alt="" /></Go>
         <p className="legal">{['© 2026', 'Eric Sin', '— Selected', 'Works'].map(w => <Fragment key={w}><span>{w}</span> </Fragment>)}</p>
         <Links />

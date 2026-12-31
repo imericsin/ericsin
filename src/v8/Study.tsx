@@ -1,15 +1,19 @@
-import { useEffect } from 'react'
+import { type ReactNode, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import type { WorkCard } from '../hooks/useWorkIndex'
 import Go from '../v7/Go'
 import { useEntrance } from '../v7/motion'
 import { Block } from '../v7/pages/CaseStudy'
 import { Overview } from './Copy'
+import { dates } from '../v7/shared'
 import Head from './Head'
 import { short } from './projects'
 import { useStudy } from './useStudy'
 
-/** One project, at the full width of the window. */
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+
+/** One project: its words and details stay on the left while the images scroll
+    past on the right (Eric's old site had this). Archives reuses `.study`. */
 export default function Study({ cards }: { cards: WorkCard[] }) {
   const { slug = '' } = useParams()
   const entrance = useEntrance()
@@ -22,15 +26,32 @@ export default function Study({ cards }: { cards: WorkCard[] }) {
   if (!study || n < 0) return <main className="study" />
 
   const [hero, ...blocks] = study.blocks.filter(b => b.type !== 'OVERVIEW')
+  const card = cards[n]
+  // Most links are press; the project's own site is the one with its name in it.
+  const live = study.meta.links?.find(l => host(l.url).includes(slug.toLowerCase().replace(/\W/g, '')))
+  const facts: [string, ReactNode][] = [
+    ['Role', card.role],
+    ['Year', dates(card.dateRange)],
+    ['Type', card.scope],
+    ['Industry', study.meta.industry?.split('\n').map(s => s.trim()).filter(Boolean).join(', ')],
+    ['Live Project', live && <a href={live.url} target="_blank" rel="noopener noreferrer">{host(live.url)}</a>],
+  ]
   const next = cards[(n + 1) % cards.length]
 
   return (
-    <main className="study" data-enter={entrance}>
-      <Head card={cards[n]} />
-      <div className="overview"><Overview study={study} /></div>
-      <Block block={hero} hero={slug} />
-      {blocks.map(b => <Block key={`${b.order}_${b.type}`} block={b} />)}
-      <Go to={`/work/${next.slug}`} className="study__next"><span>Next</span><span>{short(next.name)}</span></Go>
+    <main className="study study--project" data-enter={entrance}>
+      <div className="study__side">
+        <Head card={card} />
+        <div className="overview"><Overview study={study} /></div>
+        <dl className="facts">
+          {facts.map(([k, v]) => v && <div key={k}><dt className="quiet">{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+      <div className="study__blocks">
+        <Block block={hero} hero={slug} />
+        {blocks.map(b => <Block key={`${b.order}_${b.type}`} block={b} />)}
+        <Go to={`/work/${next.slug}`} className="study__next"><span>Next</span><span>{short(next.name)}</span></Go>
+      </div>
     </main>
   )
 }
