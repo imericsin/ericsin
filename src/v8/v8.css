@@ -11,6 +11,7 @@
   --ink-80: var(--ink);
   --ink-2: #808080;
   --ink-meta: var(--ink-2);
+  --off: rgb(0 0 0 / 0.25);              /* a page or view you are not on (Eric's ask) */
   --line: #dcdcdc;
   --body: clamp(13px, 0.8125vw, 18px);
   --small: calc(var(--body) * 0.875);    /* captions and chips, as 14 is to 16 (Eric's ask) */
@@ -52,10 +53,13 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 .dock > * { pointer-events: auto; }
 .dock .logo { display: none; }
 .dock .links, .legal { justify-self: start; margin: 0; }
-.pages { display: flex; justify-self: start; gap: 1.7em; font-size: var(--lead); letter-spacing: -0.015em; }
-.pages a { position: relative; color: var(--ink-2); transition: color var(--t-swap) ease; }
+.pages { display: flex; justify-self: start; gap: 1.9em; font-size: var(--lead); letter-spacing: -0.015em; }
+.pages a { position: relative; color: var(--off); transition: color var(--t-swap) ease; }
 .pages [aria-current] { color: var(--ink); }
-.pages a::after { content: ""; position: absolute; inset: -14px -0.8em; } /* easier to hit */
+.pages a::after { content: ""; position: absolute; inset: -14px -0.9em; } /* easier to hit */
+/* A dot marks the current page. It hangs outside the word, so nothing moves (Eric's ask); painted, because a box this small gets rounded out of shape. */
+.pages a::before { content: ""; position: absolute; right: calc(100% + 0.16em); top: calc(50% - 0.29em); width: 0.6em; height: 0.6em; background: radial-gradient(circle, currentColor calc(0.14em - 0.25px), transparent calc(0.14em + 0.25px)); pointer-events: none; opacity: 0; transition: opacity var(--t-swap) ease; }
+.pages [aria-current]::before { opacity: 1; }
 .links, .links a { color: var(--ink-2); }
 .links a { position: relative; transition: color var(--t-press) ease; }
 .links a::after { content: ""; position: absolute; inset: -10px -4px; }
@@ -116,7 +120,7 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
 .head__controls > div { display: flex; gap: 1.3em; }
 .head__controls button { position: relative; padding: 0; line-height: inherit; }
 .head__controls button::after { content: ""; position: absolute; inset: -12px -0.6em; } /* easier to hit */
-.head__controls [aria-pressed="false"] { color: var(--ink-2); }
+.head__controls [aria-pressed="false"] { color: var(--off); }
 .intro { display: grid; grid-template-columns: var(--cols); column-gap: var(--gap); padding-bottom: calc(var(--margin) * 2); }
 .intro p { grid-column: 4 / 6; max-width: 29em; margin-top: -2.572em; line-height: 1.286; text-wrap: balance; } /* two even lines, level with the two beside them */
 .feed { display: flex; align-items: flex-start; gap: var(--gutter); }
@@ -235,8 +239,8 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
   .legal, .dock .links, .mark { display: none; }
   .dock .logo { display: block; position: relative; inset: auto; }
   .dock .logo::after { content: ""; position: absolute; inset: -14px; } /* easier to hit */
-  .pages { gap: 1.2em; font-size: inherit; letter-spacing: inherit; }
-  .pages a::after { inset: -14px -0.55em; }
+  .pages { gap: 1.45em; font-size: inherit; letter-spacing: inherit; }
+  .pages a::after { inset: -14px -0.7em; }
   .fade { height: min(112px, 16svh); }
   .fade:not([data-page="work"]) { display: none; } /* no line at the bottom to clear */
   main { padding-top: var(--bar); padding-bottom: 56px; }
