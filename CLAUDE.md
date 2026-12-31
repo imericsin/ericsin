@@ -117,8 +117,8 @@ versions after changing any of those.
 - The labels over Work and Archives have no background (Eric's ask); `useInk` turns each black or white to suit the image behind it, splitting a word where an image's edge crosses it. `mix-blend-mode: difference` was tried: it tints them on coloured images. Below 1024px they keep a white background, under the top bar.
 - Images load over a flat `--hold` (#f7f8f9) placeholder in their own shape, which fades off once they are ready: no fog on images here,
   nothing moves (Eric: "something subtler"). Any `data-fog` box needs its size before the image loads. Fog is still how pages leave.
-- Work and Archives open with `ListHead`, to Eric's layout: years ("2018—26"), then from `--x` the page, its count and a sentence on two
-  even lines. The sentence scrolls away; the rest is sticky. Archives has no sentence (Eric removed it). Years and counts come from the data; never type them in.
+- Work and Archives open with `ListHead`, to Eric's layout: years ("2018—26"), from `--x` the page and its count, and from the fourth column a sentence on two
+  even lines, level with them (under them below 1024px). The sentence scrolls away; the rest is sticky. Archives has no sentence (Eric removed it). Years and counts come from the data; never type them in.
 - Archives has view controls from the fourth column, set like the page links (current black, others gray): Large, Small (twice the columns) and
   List (names, years and types with light gray lines, the one pointed at shown large on the left). Short looping .mp4s are called
   "GIF" there: add new ones to `LOOPS` in `Archives.tsx`. Changing view keeps the piece at the top in place.
