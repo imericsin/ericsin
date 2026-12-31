@@ -12,6 +12,12 @@ import { useStudy } from './useStudy'
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 
+/** "Brand, Product", or one to a line, as a chip each. */
+const chips = (text = '') => {
+  const items = text.split(/[\n,]/).map(s => s.trim()).filter(Boolean)
+  return items.length > 0 && <span className="chips">{items.map(s => <span key={s} className="chip">{s}</span>)}</span>
+}
+
 /** One project: its words and details stay on the left while the images scroll
     past on the right (Eric's old site had this). Archives reuses `.study`. */
 export default function Study({ cards }: { cards: WorkCard[] }) {
@@ -32,8 +38,8 @@ export default function Study({ cards }: { cards: WorkCard[] }) {
   const facts: [string, ReactNode][] = [
     ['Role', card.role],
     ['Year', dates(card.dateRange)],
-    ['Type', card.scope],
-    ['Industry', study.meta.industry?.split('\n').map(s => s.trim()).filter(Boolean).join(', ')],
+    ['Type', chips(card.scope)],
+    ['Industry', chips(study.meta.industry)],
     ['Live Project', live && <a href={live.url} target="_blank" rel="noopener noreferrer">{host(live.url)}</a>],
   ]
   const next = cards[(n + 1) % cards.length]
