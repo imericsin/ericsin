@@ -36,7 +36,8 @@ type Ink = '' | 'light' | 'dark'
     cropped evenly where the shape differs. */
 function lightOn(el: Media, left: number, right: number, top: number, bottom: number) {
   const fog = el.closest<HTMLElement>('[data-fog]')
-  const grid = (!fog || fog.dataset.fog === 'done') && gridOf(el) // still clearing: mostly white
+  const cleared = !fog || fog.dataset.fog === 'done' || (fog.getAnimations()[0]?.effect?.getComputedTiming().progress ?? 0) > 0.17 // before that, mostly white
+  const grid = cleared && gridOf(el)
   if (!grid) return null
   const pic = el.getBoundingClientRect()
   const [w, h] = el instanceof HTMLVideoElement ? [el.videoWidth, el.videoHeight] : [el.naturalWidth, el.naturalHeight]
