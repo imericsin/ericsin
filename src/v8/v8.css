@@ -35,7 +35,7 @@
   --gutter-y: clamp(24px, 2.4vw, 56px);
   --hold: #f7f8f9;                       /* where an image will be, until it is there */
   --t-fog: 450ms;
-  --t-spring: 700ms;                     /* a spring of 450ms with 0.3 bounce, until it is still */
+  --t-spring: 440ms;                     /* a spring of 280ms with 0.3 bounce, until it is still (450ms felt slow to Eric) */
   --ease-spring: linear(0, 0.052, 0.174, 0.327, 0.486, 0.632, 0.757, 0.857, 0.932, 0.984, 1.018, 1.037, 1.045, 1.046, 1.042, 1.035, 1.028, 1.021, 1.014, 1.009, 1.005, 1.002, 1, 0.999, 0.998, 0.998, 0.998, 0.998, 1);
   --veil: 0.25;                          /* the white under the bottom line, at its strongest (Eric's ask) */
 }
@@ -55,13 +55,13 @@ body { font-weight: 500; line-height: 1.43; letter-spacing: -0.005em; }
 .dock > * { pointer-events: auto; }
 .dock .logo { display: none; }
 .dock .links, .legal { justify-self: start; margin: 0; }
-.pages { position: relative; display: flex; justify-self: start; gap: 1.9em; font-size: var(--lead); letter-spacing: -0.015em; }
+.pages { position: relative; display: flex; justify-self: start; gap: 1.7em; font-size: var(--lead); letter-spacing: -0.015em; }
 .pages a { position: relative; color: var(--off); transition: color var(--t-swap) ease; }
 .pages [aria-current] { color: var(--ink); }
-.pages a::after { content: ""; position: absolute; inset: -14px -0.9em; } /* easier to hit */
-/* One dot marks the current page and springs to the next (`Nav.tsx` gives its place). It hangs outside
+.pages a::after { content: ""; position: absolute; inset: -14px -0.8em; } /* easier to hit */
+/* One dot marks the current page and springs to the next (`Nav.tsx` gives its place). It hangs under
    the words, so nothing moves (Eric's asks); painted, because a box this small gets rounded out of shape. */
-.pages__dot { position: absolute; left: -0.76em; top: calc(50% - 0.29em); width: 0.6em; height: 0.6em; background: radial-gradient(circle, var(--ink) calc(0.14em - 0.25px), transparent calc(0.14em + 0.25px)); pointer-events: none; transition: transform var(--t-spring) var(--ease-spring); }
+.pages__dot { position: absolute; left: -0.3em; top: calc(50% + 0.625em); width: 0.6em; height: 0.6em; background: radial-gradient(circle, var(--ink) calc(0.14em - 0.25px), transparent calc(0.14em + 0.25px)); pointer-events: none; transition: transform var(--t-spring) var(--ease-spring); }
 @media (prefers-reduced-motion: reduce) { .pages__dot { transition: none; } }
 .links, .links a { color: var(--ink-2); }
 .links a { position: relative; transition: color var(--t-press) ease; }
@@ -243,8 +243,8 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
   .legal, .dock .links, .mark { display: none; }
   .dock .logo { display: block; position: relative; inset: auto; }
   .dock .logo::after { content: ""; position: absolute; inset: -14px; } /* easier to hit */
-  .pages { gap: 1.45em; font-size: inherit; letter-spacing: inherit; }
-  .pages a::after { inset: -14px -0.7em; }
+  .pages { gap: 1.2em; font-size: inherit; letter-spacing: inherit; }
+  .pages a::after { inset: -14px -0.55em; }
   .fade { height: min(112px, 16svh); }
   .fade:not([data-page="work"]) { display: none; } /* no line at the bottom to clear */
   main { padding-top: var(--bar); padding-bottom: 56px; }

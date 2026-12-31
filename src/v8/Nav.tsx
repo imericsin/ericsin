@@ -23,7 +23,7 @@ const ramp = (from: number, over: number) => Array.from({ length: 9 }, (_, i) =>
   return `rgb(0 0 0 / ${(t * t * (3 - 2 * t)).toFixed(3)}) ${(from + t * over).toFixed(1)}%`
 }).join(', ')
 
-/** Puts the dot beside the current page's name. It springs there when the page changes, and
+/** Puts the dot under the middle of the current page's name. It springs there when the page changes, and
     just goes there when the words themselves move (first load, fonts, a resize). */
 function useDot(here: string) {
   const nav = useRef<HTMLElement>(null)
@@ -34,7 +34,8 @@ function useDot(here: string) {
     dot.hidden = !link
     if (!link) return
     if (!spring) dot.style.transition = 'none'
-    dot.style.transform = `translateX(${link.getBoundingClientRect().left - nav.current.getBoundingClientRect().left}px)`
+    const { left, width } = link.getBoundingClientRect()
+    dot.style.transform = `translateX(${left + width / 2 - nav.current.getBoundingClientRect().left}px)`
     if (!spring) { void dot.offsetWidth; dot.style.transition = '' }
   }
   useLayoutEffect(() => place(true), [here])

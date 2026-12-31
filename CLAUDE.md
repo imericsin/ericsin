@@ -102,7 +102,7 @@ versions after changing any of those.
   portrait and jobs under the words. There is no About; `/new/about` goes to Index. Every other page is
   only its content, at full width, with no logo or bio (Eric: "made the other pages just purely for the content").
 - One line at the bottom of every page (`Nav.tsx`, outside `main`, so it never dissolves): copyright, YT / LI / TH / IG,
-  then Index / Work / Archives at the bio's size. Current page black with a small dot hanging to its left (one dot that springs from link to link, `useDot`; Eric's ask), others black at 25% (`--off`); a project counts as Work.
+  then Index / Work / Archives at the bio's size. Current page black with a small dot centred under it (one dot that springs from link to link, `useDot`; Eric's ask), others black at 25% (`--off`); a project counts as Work.
   Pages blur more and more under it (`Fade`), and a faint white, 25% at most (`--veil`); the words stay black over anything (all Eric's asks; they once turned white over dark images). Below 1024px it is a top bar with the small logo (no dash before the current
   page any more, Eric's ask), and the social links go to the end of Index.
 - Every page is on the ten columns of Eric's Figma frames (`--step` is one column and its gap): Index's portrait starts at column 5 (`--x`), a project's images at column 4 (`--p`), a
