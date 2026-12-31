@@ -122,7 +122,7 @@ export function useInk() {
         return r.top < band.bottom + REACH && r.bottom > band.top - REACH && !ref.current!.contains(el)
       })
       const blurred = ref.current.matches('.dock')
-      const lines = [...ref.current.querySelectorAll<HTMLElement>(blurred ? '.legal > span, .links, .pages a' : 'p, h1, a')]
+      const lines = [...ref.current.querySelectorAll<HTMLElement>(blurred ? '.legal > span, .links, .pages a' : 'p, h1, a, button')]
       const inks = lines.map(l => blurred ? inkOnBlur(l, media) : inksOf(l, media))
       lines.forEach((l, i) => paint(l, inks[i]))
     }

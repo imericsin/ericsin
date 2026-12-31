@@ -45,7 +45,9 @@ export default function Work({ cards }: { cards: WorkCard[] }) {
 
   return (
     <main className="wall" data-enter={entrance}>
-      <ListHead name="Work" years={cards.flatMap(years)} count={`${cards.length} Case Studies`} />
+      <ListHead name="Work" years={cards.flatMap(years)} count={`${cards.length} Case Studies`}>
+        A collection of some work I’ve done across disciplines over the past few years.
+      </ListHead>
       <div className="feed">
         {deal(cards, columns).map((column, side) => (
           <div className="feed__column" key={side}>

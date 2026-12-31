@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { WorkCard } from '../hooks/useWorkIndex'
 import Go from '../v7/Go'
 import { short } from './projects'
@@ -13,14 +14,20 @@ export default function Head({ card }: { card: WorkCard }) {
   )
 }
 
-/** The same row over Work and Archives: the years covered, the page, how many. */
-export function ListHead({ name, years, count }: { name: string; years: string[]; count: string }) {
+interface ListProps { name: string; years: string[]; count: string; children: string; controls?: ReactNode }
+
+/** Over Work and Archives: the years covered, the page and how many, and any controls.
+    These stay in view; the sentence under them (`children`) scrolls away with the page. */
+export function ListHead({ name, years, count, children, controls }: ListProps) {
   const [first, last] = [years.reduce((a, b) => a < b ? a : b, '9999'), years.reduce((a, b) => a > b ? a : b, '')]
   return (
-    <header className="head head--list" ref={useInk()}>
-      <p>{last && `${first}—${last}`}</p>
-      <div><h1 className="label">{name}</h1></div>
-      <div className="head__role"><p>{last && count}</p></div>
-    </header>
+    <>
+      <header className="head head--list" ref={useInk()}>
+        <p className="head__years">{last && `${first}—${last.slice(-2)}`}</p>
+        <div className="head__name"><h1 className="label">{name}</h1><p className="quiet">{last && count}</p></div>
+        {controls && <div className="head__controls">{controls}</div>}
+      </header>
+      <div className="intro"><p>{children}</p></div>
+    </>
   )
 }
