@@ -15,7 +15,7 @@ const FACTS: [string, string[]][] = [
 export default function Index() {
   return (
     <main className="index" data-enter={useEntrance()}>
-      <h1 className="mark"><img src="/v7/logo.svg" width={68} height={16} alt="Eric Sin" /></h1>
+      <h1 className="mark"><img src="/v8/logo.svg" width={692} height={165} alt="Eric Sin" /></h1>
       <div className="index__photo" ref={fog} data-fog=""><img src="/v7/portrait-full.webp" width={1500} height={1661} alt="Eric Sin in profile" /></div>
       <div className="index__words">
         <Reveal as="p" className="bio">{BIO}</Reveal>

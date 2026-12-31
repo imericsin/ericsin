@@ -118,7 +118,7 @@ versions after changing any of those.
 - Work (`/work`) is whole thumbnails in three columns (two from 600 to 1023px, one on phones), dealt in order; what is left after the last full row goes in the shortest column (Eric's ask). Archives is equal squares on the same three columns, each piece whole inside.
 - Work and Archives cards zoom 3% inside their frame on hover and give 1.5% under a press (Eric's ask: they must read as clickable), by the `emil-design-eng` rules: transforms only, hover only for a mouse, none with reduced motion.
 - The labels over Work and Archives have no background (Eric's ask); `useInk` turns each black or white to suit the image behind it, splitting a word where an image's edge crosses it. `mix-blend-mode: difference` was tried: it tints them on coloured images. Below 1024px they keep a white background, under the top bar.
-- Pages change by `turn.ts` (View Transitions; Eric asked for "something a bit more interesting" than the fog; not yet approved): Index, Work and Archives lie side by side and slide the way the dot moves; a Work card grows into its case study's first image and back.
+- Pages change by `turn.ts` (View Transitions; Eric asked for "something a bit more interesting" than the fog; "i mostly like it"): Index, Work and Archives lie side by side and slide the way the dot moves; a Work card grows into its case study's first image and back. The two pictures swap out of focus, because the artwork rarely matches.
   Browsers without it get the fog dissolve, and reduced motion a fade. Browser back/forward and ⌘K are instant. Undo it by removing `setTurn` from `turn.ts`.
 - Images load over a flat `--hold` (#f7f8f9) placeholder in their own shape, which fades off once they are ready: no fog on images here,
   nothing moves (Eric: "something subtler"). Any `data-fog` box needs its size before the image loads. Fog is still how pages leave where `turn.ts` can't run.
@@ -136,4 +136,5 @@ versions after changing any of those.
 - Before this (commit 71364cf): a fixed left side with the logo, bio and page rows, Home as two columns of work,
   and an About page. Other things tried and dropped: a hand-placed Work grid of mixed widths (commit 00fefa9), a numbered project list, a Directory overlay, time rows,
   one big card per project, project colour squares, mono, all caps, rulers.
+- The logo, large and small, is Eric's `public/v8/logo.svg`; its art touches both sides of the file. v7 keeps its own.
 - `public/v7/portrait-full.webp` is cut from `public/about/photo-mobile.jpg`. The email is only in ⌘K now.

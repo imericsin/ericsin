@@ -63,7 +63,7 @@ export default function Nav() {
     <>
       <Fade page={page} />
       <header className="dock" data-page={page}>
-        <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v7/logo.svg" width={68} height={16} alt="" /></Go>
+        <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v8/logo.svg" width={692} height={165} alt="" /></Go>
         <p className="legal">© 2026 Eric Sin — Selected Works</p>
         <Links />
         <nav ref={nav} className="pages" aria-label="Pages">

@@ -6,7 +6,7 @@ import { PAGES } from './Nav'
 
 /* How pages change (Eric: "something a bit more interesting"). Index, Work and Archives lie side by
    side in the order of their links, so a page comes in from the side the dot moves to. A card opens
-   into its case study: the picture grows into the first image, and shrinks back on the way out.
+   into its case study: the frame grows from one picture to the other, and shrinks back on the way out.
    The browser's View Transitions draw it, styled in v8.css; without them, or with reduced motion,
    the page dissolves as before (`leave` in v7/motion.ts). */
 

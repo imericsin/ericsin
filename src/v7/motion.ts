@@ -78,12 +78,17 @@ export function useScrollMemory() {
     const where = () => {
       if (back) return place(key)
       const piece = at && document.querySelector(`[data-slug="${CSS.escape(at)}"]`)
-      return piece ? Math.round(piece.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(piece).scrollMarginTop)) : 0
+      if (!piece) return 0
+      // Where the page was left, if the piece can be seen from there.
+      const { top, bottom } = piece.getBoundingClientRect(), y = window.scrollY, left = place(pathname)
+      if (bottom + y > left && top + y < left + window.innerHeight * 0.9) return left
+      return Math.round(top + y - parseFloat(getComputedStyle(piece).scrollMarginTop))
     }
     const target = where()
     window.scrollTo(0, target)
 
-    const onScroll = () => remember(key, window.scrollY)
+    const onScroll = () => { remember(key, window.scrollY); remember(pathname, window.scrollY) }
+    remember(pathname, window.scrollY)
     window.addEventListener('scroll', onScroll, { passive: true })
 
     // Content that is still loading may not be tall enough yet. Keep trying as
