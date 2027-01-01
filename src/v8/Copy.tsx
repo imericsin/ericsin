@@ -5,7 +5,10 @@ import { Prose } from '../v7/pages/CaseStudy'
 
 const SHORT: Record<string, string> = { YouTube: 'YT', LinkedIn: 'LI', Threads: 'TH', Instagram: 'IG' }
 
-/** YT / LI / TH / IG, beside the copyright line; at the end of Index below 1024px. */
+/** On the bottom line of every page; at the end of Index below 1024px, with the social links. */
+export const Email = () => <p className="email"><a href="mailto:hello@ericsin.com">hello@ericsin.com</a></p>
+
+/** YT / LI / TH / IG, beside the email. */
 export const Links = () => (
   <p className="links">
     {SOCIALS.map((s, i) => (
@@ -18,7 +21,7 @@ export const Links = () => (
 )
 
 /** The non-breaking spaces keep the title, and the years, on one line. */
-export const BIO = 'Designer & creator, with 20\u00a0YOE across streaming, finance, AI and GRC. Currently serving as Staff\u00a0Product\u00a0Designer at\u00a0Netflix.'
+export const BIO = 'Eric Sin is a designer & creator, with 20\u00a0YOE across streaming, finance, AI and GRC. Currently serving as Staff\u00a0Product\u00a0Designer at\u00a0Netflix.'
 
 /** A project's overview, at the top of its page. */
 export function Overview({ study }: { study: Study }) {
