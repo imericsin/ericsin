@@ -1,9 +1,7 @@
-import { Children, cloneElement, Fragment, isValidElement, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import type { WorkCard } from '../hooks/useWorkIndex'
 import sizes from './media.json'
 import { reducedMotion } from './motion'
-
-export const EMAIL = 'hello@ericsin.com'
 
 export const SOCIALS = [
   { label: 'YouTube', href: 'https://www.youtube.com/@ericysin' },
@@ -12,38 +10,8 @@ export const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/imericsin' },
 ]
 
-/** Featured first, each group newest-first (the hook already sorts by date). */
-export function sortFeatured(cards: WorkCard[]) {
-  return [...cards.filter(c => c.featured), ...cards.filter(c => !c.featured)]
-}
-
 /** "2024-2026" in the content reads "2024—2026" in the design. */
 export const dates = (s: string) => s.replace(/(\d)\s*-\s*(\d)/g, '$1—$2')
-
-export const Slash = () => (
-  <img className="slash" src="/ui/slash.svg" width={7} height={16} alt="" />
-)
-
-export function Socials() {
-  return (
-    <p className="socials">
-      {SOCIALS.map((s, i) => (
-        <Fragment key={s.label}>
-          {i > 0 && <Slash />}
-          <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
-        </Fragment>
-      ))}
-    </p>
-  )
-}
-
-export function Footer() {
-  return (
-    <footer className="grid footer">
-      <div className="at-copy"><Socials /></div>
-    </footer>
-  )
-}
 
 /** Width and height of a file, so its box is right before it loads. */
 export const sizeOf = (src: string) => {

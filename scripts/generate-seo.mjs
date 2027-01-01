@@ -22,13 +22,12 @@ function lastmodFor(slug) {
   } catch { return null }
 }
 
-const today = new Date().toISOString().slice(0, 10)
-
 const urls = [
-  ...STATIC.map(s => ({ loc: `${ORIGIN}${s.path}`, lastmod: today, ...s })),
+  // No lastmod: nothing records when these really changed, and today's date would be wrong.
+  ...STATIC.map(s => ({ loc: `${ORIGIN}${s.path}`, ...s })),
   ...slugs.map(slug => ({
     loc: `${ORIGIN}/work/${encodeURIComponent(slug)}`,
-    lastmod: lastmodFor(slug) ?? today,
+    lastmod: lastmodFor(slug),
     priority: '0.7',
     changefreq: 'yearly',
   })),
@@ -37,8 +36,8 @@ const urls = [
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod}</lastmod>
+    <loc>${u.loc}</loc>${u.lastmod ? `
+    <lastmod>${u.lastmod}</lastmod>` : ''}
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`).join('\n')}

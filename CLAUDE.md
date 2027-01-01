@@ -26,7 +26,7 @@ git config core.hooksPath .githooks
 ```
 
 **After adding, replacing or removing an archive image**, run `npm run thumbs` and
-commit `public/archives/thumbs`. The grid loads those 800px webps; the originals
+commit `public/archives/thumbs`. The grid loads those 1200px webps; the originals
 only load in the viewer. Without a thumb the grid falls back to the original.
 
 Verify sync without writing: `node scripts/sync-archive-dates.mjs --check`
@@ -51,48 +51,28 @@ asset renders half-width against an empty text column.
 is macOS's system font (internal name `.SF NS`) and renders as a different
 typeface even though it declares the SF Pro Display family.
 
-## v7 redesign (`src/v7`)
+## Shared parts (`src/v7`)
 
-Not mounted any more, but `src/v8` is built on its parts.
-Both read the same content: `public/work`, `public/archives`,
-`src/lib/aboutData.ts`.
+What `src/v8` is built on: motion, links (`Go`), content loading, case study blocks and the archive viewer. The rest of
+that redesign (Directory menu, moving gradient, Work strip, its pages) was never live and has been deleted; it is in git
+history at 32b7723.
 
-- One 10-column grid, from the Figma frames at 1600 × 900: rail in 1–3, main
-  content from 4, supporting copy from 7. Stacks below 768px.
-- `--display` scales with the viewport, capped at 96px, and the headline box is set in em, so
-  line breaks hold until the stack.
-- `public/ui/gradient.webp` is one wide gradient; each route shows a different
-  slice of it (`.backdrop[data-page]`).
 - Fonts are PP Neue Montreal Medium (500) and SemiBold (600), Latin subset.
-- Motion language, after kei-inc.jp (Eric's reference): type lifts and fades in, images clear
-  out of fog, pages dissolve bottom to top, navigation reveals and conceals, the grid
-  never moves. Durations and curves are the `--t-*` and `--ease-*` tokens in `v7.css`;
+- Motion language, after kei-inc.jp (Eric's reference): type lifts and fades in, pages dissolve bottom to top, the grid
+  never moves. Durations and curves are the `--t-*` and `--ease-*` tokens in `v7.css` (`v8.css` overrides some);
   `motion.ts` reads them for anything animated from script. Don't hard-code new ones.
   ⌘K is instant. A colour ripple and a leaning card strip were tried and dropped.
 - `useEntrance` (on each `main` as `data-enter`): full intro on first visit, brief on
-  repeat visits, none on back/forward or when returning to Work from a case study.
+  repeat visits, none on back/forward.
 - Internal links use `Go`, not `Link`: it fetches the next page's data and hero still first
   (300ms at most), so pages never open empty. The last link pressed wins.
-- The Directory closes when the new page has committed, not on click. The dialog really
-  closes at once and its exit is CSS transitions, so the page is usable underneath and the
-  menu can be reopened mid-fade. Closed mid-wipe, it retracts instead.
 - Fog is one mask, `public/ui/fog.webp` (our own, not KEI's file): five times as tall as what
-  it covers, sliding past. To give any image the reveal: `ref={fog} data-fog=""`. `leave()`
-  uses it inverted on `main`; images in view arrive one after another (`--t-stagger`), not a row at once (Eric's ask); `Go` calls it. Directory, logo and gradient stay outside.
-  Neither depends on the layout, so both can move to a new one. The thumbnail-to-hero move
-  was removed in favour of this.
+  it covers, sliding past. `leave()` uses it inverted on `main`; `Go` calls it. To give any image its reveal: `ref={fog} data-fog=""`;
+  images in view arrive one after another (`--t-stagger`), not a row at once (Eric's ask).
 - Media sizes and stills come from `npm run media` (needs ffmpeg; output is committed).
   **Run it after adding or replacing case study assets or archive videos.** Without it
   they still load, but shift the layout and have no still.
 - `main video` is 0.999 opaque on purpose; see the comment in `v7.css` before touching it.
-- `Gradient.tsx` animates `gradient.webp` in a small canvas; the image is the
-  fallback. It follows the cursor and surges on scroll. Its top must always fade to
-  zero, or a hard line shows across the page. The menu is dark by overriding the colour tokens on `.menu`, so use
-  tokens, not hex values, for anything placed in it.
-- Work strip: card images sit on the window's vertical centre line (`.work` grid).
-  `useStrip.ts` is input (mouse wheel, mouse drag, arrow keys; trackpad and touch momentum
-  are left native, nothing snaps). `useSway.ts` only bows the image edges inward a few px
-  with scroll speed; keep it barely visible.
 
 ## The site (`src/v8`)
 
@@ -101,7 +81,8 @@ After helioteles.com. `main.tsx` mounts it at `/`; old preview links under `/new
 It reads the same `public/work`, `public/archives` and `aboutData.ts`, so content changes show in both.
 Never put an `index.*` file in `public/work` or `public/archives`: Vercel serves it in place of the page (it broke `/work` once,
 and `vite preview` doesn't show it). The project list is `public/work/projects.json` for that reason. It loads
-`v7.css` and then `v8.css`, and reuses v7's motion, `Go`, `Thumb`, archive viewer and case study blocks.
+`v7.css` and then `v8.css`. ⌘K and its chat (`Palette.tsx`) load two seconds after the page.
+`index.html` has no canonical or og:url, because it is served for every page; `App.tsx` adds the canonical.
 
 - Index (`/`) is who Eric is, from Eric's mockup: large logo, portrait, bio and words, then facts under the
   portrait and jobs under the words. There is no About; `/about` goes to Index. Every other page is

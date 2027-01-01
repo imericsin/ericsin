@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import Card from '../components/Card'
 import FilterControls from '../components/FilterControls'
 import PageFooter from '../components/PageFooter'
