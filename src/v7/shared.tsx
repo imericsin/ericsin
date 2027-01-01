@@ -1,5 +1,6 @@
 import { Children, cloneElement, Fragment, isValidElement, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import type { WorkCard } from '../hooks/useWorkIndex'
+import type { AssetFile } from '../types/work'
 import sizes from './media.json'
 import { reducedMotion } from './motion'
 
@@ -49,6 +50,12 @@ export function Footer() {
 export const sizeOf = (src: string) => {
   const [width, height] = (sizes as Record<string, number[]>)[src] ?? []
   return { width, height }
+}
+
+/** The file a case study opens with, known before its layout has loaded. */
+export function heroOf(slug: string): AssetFile | undefined {
+  const src = Object.keys(sizes).find(f => f.startsWith(`/work/${slug}/assets/01_`))
+  return src ? { src, kind: /\.(mp4|webm|mov)$/i.test(src) ? 'Video' : 'Image' } as AssetFile : undefined
 }
 
 /** Muted loop that only loads and plays while it is near the viewport. */

@@ -159,7 +159,10 @@ main { min-height: 100svh; padding: 0 var(--margin) calc(var(--foot) * 6); } /* 
 .study { display: flex; flex-direction: column; gap: var(--gap); }
 .study > :is(.head, .intro) { margin-bottom: calc(var(--gap) * -1); }
 .hero, .media { border-radius: 0; }
-.hero { clip-path: none; }
+.hero { clip-path: none; overflow: hidden; background-size: cover; background-position: center; }
+.hero__still { transition: opacity var(--t-swap) ease; }
+.hero__still[data-late] { opacity: 0; }
+.hero__full { animation: fade var(--t-swap) ease; }
 :is(.overview, .study__text) p { text-wrap: pretty; } /* no word left alone on the last line */
 :is(.overview, .study__text) p + p { margin-top: 0.7em; } /* apart, but not airy (Eric's ask) */
 .overview p { text-wrap: balance; } /* Eric's ask */

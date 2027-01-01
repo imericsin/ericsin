@@ -1,30 +1,52 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkBreaks from 'remark-breaks'
 import { BeforeAfter } from 'react-simple-before-after'
 import type { WorkCard } from '../../hooks/useWorkIndex'
 import type { AssetFile, LayoutBlock } from '../../types/work'
-import { heroStill, studies } from '../content'
+import { hasStill, heroStill, studies } from '../content'
 import Go from '../Go'
-import { fog, useEntrance } from '../motion'
+import { fog, settled, useEntrance } from '../motion'
 import { dates, Footer, LoopVideo, Reveal, sizeOf } from '../shared'
+import tiny from '../tiny.json'
 
-function Media({ asset, eager }: { asset: AssetFile; eager?: boolean }) {
+function Media({ asset }: { asset: AssetFile }) {
   return asset.kind === 'Video'
     ? <LoopVideo className="media" src={asset.src} poster={asset.fallback} />
-    : <img className="media" src={asset.src} {...sizeOf(asset.src)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    : <img className="media" src={asset.src} {...sizeOf(asset.src)} alt="" loading="lazy" decoding="async" />
 }
 
 const Figure = ({ asset }: { asset: AssetFile }) => <div ref={fog} data-fog=""><Media asset={asset} /></div>
 
-/** The opening image, over a small still that is there before it. */
-function Hero({ slug, asset }: { slug: string; asset: AssetFile }) {
+/** The opening image, over a small still that is there before it, over a few blurred pixels that
+    are always there. The large one comes in whole, and only once the page has finished arriving:
+    unpacking it during the change is what made that stutter. */
+export function Hero({ slug, asset }: { slug: string; asset: AssetFile }) {
   const { width, height } = sizeOf(asset.src)
+  const video = asset.kind === 'Video'
+  const blur = (tiny as Record<string, string>)[slug]
+  const [late] = useState(() => !hasStill(slug))
+  const [full, setFull] = useState(false)
+  const kept = useRef<HTMLImageElement>(null) // so it is not unpacked twice
+  const picture = {
+    sizes: '(min-width: 1024px) 70vw, 100vw',
+    srcSet: `${heroStill(slug).replace('.webp', '-full.webp')} ${Math.min(2800, width ?? 2800)}w${width && width > 2800 ? `, ${encodeURI(asset.src)} ${width}w` : ''}`,
+  }
+  useEffect(() => {
+    let live = true
+    const img = video ? null : Object.assign(new Image(), picture)
+    void settled().then(async () => {
+      await img?.decode().catch(() => {})
+      if (live) { kept.current = img; setFull(true) }
+    })
+    return () => { live = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug, video])
   return (
-    <div ref={fog} data-fog="" className="hero" style={width ? { aspectRatio: `${width} / ${height}` } : undefined}>
-      <img className="hero__still" src={heroStill(slug)} alt="" onError={e => { e.currentTarget.hidden = true }} />
-      <Media asset={asset} eager />
+    <div ref={fog} data-fog="" className="hero" style={{ aspectRatio: width ? `${width} / ${height}` : undefined, backgroundImage: blur && `url(${blur})` }}>
+      <img className="hero__still" src={heroStill(slug)} alt="" data-late={late || undefined} onLoad={e => { delete e.currentTarget.dataset.late }} onError={e => { e.currentTarget.hidden = true }} />
+      {full && (video ? <Media asset={asset} /> : <img className="media hero__full" src={asset.src} {...picture} alt="" />)}
     </div>
   )
 }
