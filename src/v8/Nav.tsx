@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import Go, { useHeading } from '../v7/Go'
-import { Links } from './Copy'
+import { Email, Links } from './Copy'
 
 /** The project a page is about, so Work can open at it. */
 export const projectAt = (path: string) => path.startsWith('/work/') ? decodeURIComponent(path.slice(6)) : ''
@@ -52,7 +52,7 @@ function useDot(here: string) {
 }
 
 /**
- * One line at the bottom of every page: copyright, links, then the three pages
+ * One line at the bottom of every page: the email, links, then the three pages
  * (Eric's mockup). Below 1024px it is a bar at the top with the small logo.
  * Only the page you are on is black; a project is part of Work.
  */
@@ -68,7 +68,7 @@ export default function Nav() {
       <Fade page={page} />
       <header className="dock" data-page={page}>
         <Go to="/" className="logo" aria-label="Eric Sin, home"><img src="/v8/logo.svg" width={692} height={165} alt="" /></Go>
-        <p className="legal">© 2026 Eric Sin — Selected Works</p>
+        <Email />
         <Links />
         <nav ref={nav} className="pages" aria-label="Pages">
           {PAGES.map(([label, to]) => <Go key={to} to={to} state={at && to === '/work' ? { at } : undefined} aria-current={to === heading ? 'page' : to === here || undefined}>{label}</Go>)}
