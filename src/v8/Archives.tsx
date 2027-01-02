@@ -29,7 +29,7 @@ function Print({ item }: { item: ArchiveItem }) {
   return (
     <span className="archive__print" style={size}>
       {!isVideo(item.filename)
-        ? <img src={src} alt="" loading="lazy" decoding="async" />
+        ? <img src={item.thumb ? `/archives/${encodeURI(item.thumb)}` : src} alt="" loading="lazy" decoding="async" />
         : item.size <= INLINE_VIDEO_MAX_BYTES ? <LoopVideo src={src} /> : <video src={src} muted playsInline preload="metadata" />}
     </span>
   )

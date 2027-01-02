@@ -26,8 +26,9 @@ export async function askEric(query: string, history: ChatMessage[], pageContext
   return data.text
 }
 
+/** Without the full stop or comma that follows one in a sentence. */
 export function extractUrls(text: string) {
-  return text.match(/(https?:\/\/[^\s)]+)/g) ?? []
+  return text.match(/https?:\/\/[^\s)]*[^\s).,;:!?'"*]/g) ?? []
 }
 
 /**

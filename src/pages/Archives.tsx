@@ -36,10 +36,6 @@ function isVideo(filename: string) {
   return VIDEO_RE.test(filename)
 }
 
-function ext(filename: string) {
-  return filename.split('.').pop()?.toLowerCase() ?? ''
-}
-
 
 // Distribute items into N columns in order (top to bottom, left to right)
 function toColumns(items: ArchiveItem[], n: number): ArchiveItem[][] {

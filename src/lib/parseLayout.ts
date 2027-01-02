@@ -1,7 +1,7 @@
 import type { LayoutBlock, LayoutType, AssetFile, WorkMeta } from '../types/work'
 
 // Inline YAML frontmatter parser — avoids gray-matter Node.js dep in browser
-function parseFrontmatter(raw: string): { meta: WorkMeta; content: string } {
+export function parseFrontmatter(raw: string): { meta: WorkMeta; content: string } {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
   if (!match) return { meta: { title: '' }, content: raw }
 
@@ -45,7 +45,6 @@ function parseFrontmatter(raw: string): { meta: WorkMeta; content: string } {
     if (line.trim() === 'links:') { inLinks = true; inTheme = false; continue }
 
     if (inLinks) {
-      const listItem = line.match(/^\s+-\s+(\w+):\s*(.+)$/)
       const listProp = line.match(/^\s{4,}(\w+):\s*(.+)$/)
       if (line.match(/^\s+-\s+/)) {
         // new list item starting with "- key: val"

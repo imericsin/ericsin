@@ -1,42 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { WorkMeta } from '../types/work'
-
-// Minimal YAML frontmatter parser (avoids gray-matter Node.js deps in browser).
-// Only handles the block-scalar ("|") case for keys we actually read here
-// (role) — theme/links parsing lives in parseLayout.ts for the full page.
-function parseFrontmatter(raw: string): Partial<WorkMeta> {
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
-  if (!match) return {}
-  const result: Record<string, unknown> = {}
-  let blockKey: string | null = null
-  const blockLines: string[] = []
-  const flushBlock = () => {
-    if (blockKey) result[blockKey] = blockLines.join('\n').trimEnd()
-    blockKey = null
-    blockLines.length = 0
-  }
-  for (const line of match[1].split('\n')) {
-    if (blockKey !== null) {
-      if (line.match(/^\s+/) || line === '') {
-        blockLines.push(line.trim())
-        continue
-      }
-      flushBlock()
-    }
-    const m = line.match(/^(\w+):\s*(.*)$/)
-    if (!m) continue
-    const [, key, val] = m
-    if (val.trim() === '|') {
-      blockKey = key
-      continue
-    }
-    if (val === 'true') result[key] = true
-    else if (val === 'false') result[key] = false
-    else result[key] = val.replace(/^["']|["']$/g, '')
-  }
-  flushBlock()
-  return result as Partial<WorkMeta>
-}
+import { parseFrontmatter } from '../lib/parseLayout'
 
 export interface WorkCard {
   slug: string
@@ -88,17 +51,18 @@ export function useWorkIndex({ featuredOnly = true, limit }: WorkIndexOptions = 
 
   useEffect(() => {
     async function load() {
-      const r = await fetch('/work/projects.json')
-      if (!r.ok) return
+      const r = await fetch('/work/projects.json').catch(() => null)
+      if (!r?.ok) return
       const slugs: string[] = await r.json()
 
       const results = await Promise.all(
         slugs.map(async (slug) => {
           const base = `/work/${slug.replaceAll(' ', '%20')}`
-          const mdRes = await fetch(`${base}/layout.md`)
-          if (!mdRes.ok) return null
+          // One that fails to load leaves the others alone.
+          const mdRes = await fetch(`${base}/layout.md`).catch(() => null)
+          if (!mdRes?.ok) return null
           const raw = await mdRes.text()
-          const meta = parseFrontmatter(raw)
+          const meta = parseFrontmatter(raw).meta
 
           if (featuredOnly && !meta.featured) return null
           if (!meta.date) return null

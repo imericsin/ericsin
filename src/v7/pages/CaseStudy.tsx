@@ -1,14 +1,10 @@
-import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkBreaks from 'remark-breaks'
 import { BeforeAfter } from 'react-simple-before-after'
-import type { WorkCard } from '../../hooks/useWorkIndex'
 import type { AssetFile, LayoutBlock } from '../../types/work'
-import { heroStill, studies } from '../content'
-import Go from '../Go'
-import { fog, useEntrance } from '../motion'
-import { dates, Footer, LoopVideo, Reveal, sizeOf } from '../shared'
+import { heroStill } from '../content'
+import { fog } from '../motion'
+import { LoopVideo, sizeOf } from '../shared'
 
 function Media({ asset, eager }: { asset: AssetFile; eager?: boolean }) {
   return asset.kind === 'Video'
@@ -127,72 +123,4 @@ export function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
       if (!assets[0]) return null
       return hero ? <Hero slug={hero} asset={assets[0]} /> : <Figure asset={assets[0]} />
   }
-}
-
-const lines = (s?: string) => (s ?? '').split('\n').map(l => l.trim()).filter(Boolean)
-
-export default function CaseStudy({ cards }: { cards: WorkCard[] }) {
-  const { slug = '' } = useParams()
-  const entrance = useEntrance()
-  // Usually fetched before the link was even pressed, so there from the first frame.
-  const [study, setStudy] = useState(() => studies.peek(slug))
-
-  useEffect(() => {
-    let live = true
-    studies.load(slug).catch(() => null).then(s => { if (live) setStudy(s) })
-    return () => { live = false }
-  }, [slug])
-
-  const title = study?.meta.title
-  useEffect(() => { if (title) document.title = `${title} — Eric Sin` }, [title])
-
-  if (study === null) {
-    return (
-      <main className="page">
-        <div className="grid">
-          <h1 className="display at-main">Not found. <Go to="/work"><span>Back to work</span></Go></h1>
-        </div>
-      </main>
-    )
-  }
-  if (!study) return <main className="page" />
-
-  const { meta, blocks } = study
-  const role = lines(meta.role)
-  const rail = [
-    { label: 'Client', items: [meta.title] },
-    { label: 'Role', items: role.slice(0, 1) },
-    { label: 'Year', items: role.slice(1).map(dates) },
-    { label: 'Scope', items: (meta.workScope ?? '').split(',').map(s => s.trim()).filter(Boolean) },
-    { label: 'Industry', items: lines(meta.industry) },
-  ].filter(r => r.items.length)
-  const next = cards.length ? cards[(cards.findIndex(c => c.slug === slug) + 1) % cards.length] : null
-
-  return (
-    <main className="page study" data-enter={entrance}>
-      <header className="grid">
-        <Reveal as="h1" className="display at-main">{meta.headliner ?? meta.title}</Reveal>
-      </header>
-      <div className="grid study__body">
-        <dl className="study__rail enter">
-          {rail.map(r => (
-            <div key={r.label}>
-              <dt className="label">{r.label}</dt>
-              {r.items.map(i => <dd key={i} className="copy">{i}</dd>)}
-            </div>
-          ))}
-        </dl>
-        <div className="study__blocks">
-          {blocks.map((b, i) => <Block key={`${b.order}_${b.type}`} block={b} hero={i === 0 ? slug : undefined} />)}
-        </div>
-      </div>
-      {next && next.slug !== slug && (
-        <Go to={`/work/${next.slug}`} className="grid next">
-          <span className="label">Next</span>
-          <span className="display at-main">{next.name}</span>
-        </Go>
-      )}
-      <Footer />
-    </main>
-  )
 }

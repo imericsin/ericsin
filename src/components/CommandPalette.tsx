@@ -51,7 +51,7 @@ function MessageText({ text }: { text: string }) {
   const urls = extractUrls(text)
   let clean = text
   urls.forEach(u => { clean = clean.replace(u, '') })
-  clean = clean.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).join('\n').replace(/\(\s*\)/g, '').trim()
+  clean = clean.split('\n').map(l => l.replace(/\s+/g, ' ').trim()).join('\n').replace(/\(\s*\)/g, '').replace(/ +([.,;:!?])/g, '$1').trim()
 
   return (
     <>
@@ -108,10 +108,8 @@ export default function CommandPalette({ open, onOpenChange, instant, cards, pag
   const [chatInput, setChatInput] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const chatInputRef = useRef<HTMLTextAreaElement>(null)
-  const messagesRef = useRef<HTMLDivElement>(null)
   const activeQueryRef = useRef<HTMLDivElement>(null)
   const { messages, streaming, loading, isAwaitingResponse, send, cancel, clear } = useChat(pageContext)
-
 
   // Every turn has min-height: 100% of the scroll container (see
   // .cmdk-chat__turn in v65.css) — so even a one-line exchange is at
@@ -390,7 +388,7 @@ export default function CommandPalette({ open, onOpenChange, instant, cards, pag
               are pushed out of view above it rather than the log resting
               at the bottom. */}
           <div className="cmdk-chat__messages-wrap">
-          <div className="cmdk-chat__messages" ref={messagesRef}>
+          <div className="cmdk-chat__messages">
             {/* Zero-state header (node 3632:108334) — persists at the top
                 of the scrollable history for the whole session (scrolling
                 up always reveals it), not just before the first message.
@@ -475,7 +473,7 @@ export default function CommandPalette({ open, onOpenChange, instant, cards, pag
                           <span className="cmdk-chat__answer-loading">Thinking…</span>
                         ) : (
                           <MessageText
-                            text={[...replies.map(r => r.text), ...(showStreaming ? [streaming] : [])].join(' ')}
+                            text={[...replies.map(r => r.text), ...(showStreaming ? [streaming.replace(/https?:\S*$/, '')] : [])].join(' ') /* a link waits until it is typed out */}
                           />
                         )}
                       </div>
