@@ -105,6 +105,11 @@ export function useScrollMemory() {
   useEffect(() => { loaded = true; seen.add(pathname) }, [pathname])
 }
 
+/** Settles when no page change is being drawn, so heavy pictures can wait for it. */
+let turning: Promise<unknown> = Promise.resolve()
+export const setTurning = (until: Promise<unknown>) => { turning = until.catch(() => {}) }
+export const settled = () => turning
+
 /* ── Fog: how pages leave and images arrive ──
    A tall soft-edged mask (public/ui/fog.webp) slides past: clear at the top,
    solid at the bottom, with an uneven edge. Modelled on kei-inc.jp. */

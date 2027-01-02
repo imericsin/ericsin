@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useWorkIndex } from '../hooks/useWorkIndex'
-import { prepare } from '../v7/content'
+import { prepare, prepareAll } from '../v7/content'
 import { stay, useGo } from '../v7/Go'
 import { closeNow, useScrollMemory } from '../v7/motion'
 import Archives from './Archives'
@@ -44,6 +44,7 @@ export default function App() {
   useEffect(() => {
     if (pathname !== '/work') cards.slice(0, 6).forEach(c => { new Image().src = c.thumbType === 'image' ? c.thumb : `/ui/posters/${encodeURIComponent(c.slug)}-thumb.webp` })
   }, [cards])
+  useEffect(() => (pathname === '/work' ? prepareAll(cards.map(c => c.slug)) : undefined), [pathname, cards])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') return

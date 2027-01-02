@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { setTurn } from '../v7/Go'
-import { ready, reducedMotion } from '../v7/motion'
+import { ready, reducedMotion, setTurning } from '../v7/motion'
 import { PAGES, projectAt } from './Nav'
 
 /* How pages change (Eric: "something a bit more interesting"). Index, Work and Archives lie side by
@@ -47,13 +47,14 @@ setTurn((from, to, commit) => {
     const main = document.querySelector('main')
     main?.setAttribute('data-turned', '')
     main?.querySelectorAll<HTMLElement>('[data-fog=""]').forEach(el => {
-      const still = el.querySelector<HTMLImageElement>('.hero__still')
-      const imgs = still ? [still] : [...el.querySelectorAll('img')]
-      if (imgs.length && imgs.every(i => i.complete && i.naturalWidth) && onScreen(el)) ready(el)
+      const imgs = [...el.querySelectorAll('img')]
+      if (el.matches('.hero') && onScreen(el)) ready(el) // it always has something to show
+      else if (imgs.length && imgs.every(i => i.complete && i.naturalWidth) && onScreen(el)) ready(el)
     })
     picture = picture && pictureOf(slug)
     if (picture) picture.style.viewTransitionName = 'picture'
   })
+  setTurning(turn.finished)
   turn.ready.catch(() => {}) // overtaken by another, or the window is hidden: the page is simply there
   void turn.finished.catch(() => {}).then(() => {
     if (picture) picture.style.viewTransitionName = ''

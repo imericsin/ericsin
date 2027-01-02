@@ -46,11 +46,14 @@ export const archives = once<ArchiveItem[]>(() => fetch('/archives/manifest.json
 /** Small still of a case study's hero; see scripts/media-info.mjs. */
 export const heroStill = (slug: string) => `/ui/posters/${encodeURIComponent(slug)}-hero.webp`
 
-const stills = once<void>(src => {
+/** The image itself is kept, so that the browser has it at hand for the page that shows it. */
+const stills = once<HTMLImageElement>(async src => {
   const img = new Image()
   img.src = src
-  return img.decode().catch(() => {}) // some have none
+  await img.decode().catch(() => {}) // some have none
+  return img
 })
+export const hasStill = (slug: string) => !!stills.peek(heroStill(slug))?.naturalWidth
 
 /** Everything a page needs in order to appear whole. */
 export async function prepare(path: string) {
@@ -61,4 +64,13 @@ export async function prepare(path: string) {
       await Promise.all([studies.load(slug), stills.load(heroStill(slug))])
     }
   } catch { /* the page shows its own error */ }
+}
+
+/** Gets every case study on Work ready while nobody is waiting, one at a time, so a card pressed
+    without a pause opens onto its picture. About 30 KB each. Returns a way to stop. */
+export function prepareAll(slugs: string[]) {
+  let on = !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  const start = async () => { for (const s of slugs) if (on) await prepare(`/work/${s}`) }
+  const timer = setTimeout(() => { void start() }, 400) // after the thumbnails have been asked for
+  return () => { on = false; clearTimeout(timer) }
 }

@@ -1,6 +1,7 @@
 import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import type { WorkCard } from '../hooks/useWorkIndex'
 import copies from './copies.json'
+import type { AssetFile } from '../types/work'
 import sizes from './media.json'
 import { reducedMotion } from './motion'
 
@@ -27,6 +28,12 @@ const copiesIn = (src: string) => ((copies as Record<string, number[]>)[src] ?? 
 export const copiesOf = (src: string) => copiesIn(src).map(c => `${c.url} ${c.width}w`).join(', ') || undefined
 /** One that suits most screens, where there can be no srcset. */
 export const copyOf = (src: string) => copiesIn(src).filter(c => c.width <= 2400).pop()?.url ?? src
+
+/** The file a case study opens with, known before its layout has loaded. */
+export function heroOf(slug: string): AssetFile | undefined {
+  const src = Object.keys(sizes).find(f => f.startsWith(`/work/${slug}/assets/01_`))
+  return src ? { src, kind: /\.(mp4|webm|mov)$/i.test(src) ? 'Video' : 'Image' } as AssetFile : undefined
+}
 
 /** Muted loop that only loads and plays while it is near the viewport. */
 export function LoopVideo({ src, poster, className }: { src: string; poster?: string; className?: string }) {
