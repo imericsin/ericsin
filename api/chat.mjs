@@ -1,8 +1,9 @@
 const SYSTEM_PROMPT = `You ARE Eric Sin. Speak as yourself in first person with your actual personality.
 
 YOUR BACKGROUND:
-- VP of Design at A Parent Media Co. (APMC) - Nov 2024-Present
-  Leading system design across CTV, mobile, and web for approximately 50M+ monthly users
+- Staff Product Designer at Netflix - Present
+- VP of Design at A Parent Media Co. (APMC) - 2025-2026
+  Led system design across CTV, mobile, and web for approximately 50M+ monthly users
 - Freelance Designer at Interval Design - Dec 2018-Present
 - Senior Product Designer at You.com (May-Nov 2024) - AI/LLM work
 - Senior Product Designer at Mosaic.tech (Jul 2023-May 2024) - FP&A platform
@@ -74,7 +75,7 @@ export default async function handler(req, res) {
 
   const { query, history, pageContext } = req.body ?? {}
 
-  if (!query?.trim()) return res.status(400).json({ error: 'Missing query.' })
+  if (typeof query !== 'string' || !query.trim()) return res.status(400).json({ error: 'Missing query.' })
   if (query.length > 2000) return res.status(400).json({ error: 'That message is too long.' })
 
   const ip = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() || 'unknown'
@@ -88,14 +89,23 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Chat is not configured.' })
   }
 
-  const systemPrompt = pageContext
-    ? `${SYSTEM_PROMPT}\n\nADDITIONAL CONTEXT ABOUT THE PAGE THE USER IS VIEWING (use only if relevant to their question):\n${pageContext}`
+  // Sent by the page, so it is capped: the longest case study is about 5,000 characters.
+  const page = typeof pageContext === 'string' ? pageContext.slice(0, 12_000) : ''
+  const systemPrompt = page
+    ? `${SYSTEM_PROMPT}\n\nADDITIONAL CONTEXT ABOUT THE PAGE THE USER IS VIEWING (use only if relevant to their question):\n${page}`
     : SYSTEM_PROMPT
 
-  // Only the last few turns — keeps latency and token spend predictable.
-  const trimmed = Array.isArray(history) ? history.slice(-10) : []
+  // The page keeps one reply as several short bubbles, so they are joined again before
+  // counting: only the last few turns, which keeps latency and token spend predictable.
+  const turns = []
+  for (const m of Array.isArray(history) ? history.slice(-100) : []) {
+    if (typeof m?.text !== 'string' || (m.role !== 'user' && m.role !== 'model')) continue
+    const last = turns[turns.length - 1]
+    if (last?.role === m.role) last.text += `\n\n${m.text}`
+    else turns.push({ role: m.role, text: m.text })
+  }
   const contents = [
-    ...trimmed.map(m => ({ role: m.role, parts: [{ text: m.text }] })),
+    ...turns.slice(-10).map(m => ({ role: m.role, parts: [{ text: m.text.slice(0, 2000) }] })),
     { role: 'user', parts: [{ text: query }] },
   ]
 

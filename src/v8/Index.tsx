@@ -1,9 +1,9 @@
 import { companies } from '../lib/aboutData'
 import { fog, useEntrance } from '../v7/motion'
-import { SKILLS } from '../v7/pages/About'
 import { dates, Reveal } from '../v7/shared'
 import { BIO, Email, Links } from './Copy'
 
+const SKILLS = ['Brand Design', 'Product Design', 'Brand Strategy', 'Marketing', 'Web Design', 'Front End Development', 'Design Systems']
 const FACTS: [string, string[]][] = [
   ['Education', ['Bachelor of Fine Arts, Graphic Design']],
   ['Years Active', ['2006—2026']],

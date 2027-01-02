@@ -6,6 +6,7 @@ export interface ArchiveItem {
   filename: string
   date: string // DD.MM.YYYY
   size: number
+  thumb?: string // a small copy, for the grid
   width?: number
   height?: number
 }

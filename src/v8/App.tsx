@@ -1,20 +1,23 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import CommandPalette from '../components/CommandPalette'
-import { usePageContext } from '../hooks/usePageContext'
 import { useWorkIndex } from '../hooks/useWorkIndex'
 import { prepare, prepareAll } from '../v7/content'
 import { stay, useGo } from '../v7/Go'
 import { closeNow, useScrollMemory } from '../v7/motion'
 import Archives from './Archives'
 import Index from './Index'
-import Nav, { PAGES, projectAt } from './Nav'
+import Nav, { projectAt } from './Nav'
 import { ordered } from './projects'
 import Study from './Study'
 import { useLanding } from './turn'
 import Work from './Work'
 
-const COMMANDS = PAGES.map(([label, to]) => ({ label, to }))
+// ⌘K and its chat are fetched once the page has settled, so they never hold it up.
+const loadPalette = () => import('./Palette')
+const Palette = lazy(() => loadPalette().catch(() => ({ default: () => <></> }))) // offline, ⌘K does nothing
+
+const canonical = document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' }))
+
 const TITLES: Record<string, string> = { '/': 'Eric Sin — Selected Works', '/work': 'Work — Eric Sin', '/archives': 'Archives — Eric Sin' }
 
 export default function App() {
@@ -22,16 +25,20 @@ export default function App() {
   const all = useWorkIndex({ featuredOnly: false })
   const cards = useMemo(() => ordered(all), [all])
   const [palette, setPalette] = useState(false)
-  const [mode, setMode] = useState<'search' | 'chat'>('search')
-  const context = usePageContext(all, null)
+  const [asked, setAsked] = useState(false) // stays mounted after that, to keep the chat
   const go = useGo()
 
   useScrollMemory()
   useLanding()
   useEffect(() => {
     if (TITLES[pathname]) document.title = TITLES[pathname]
+    canonical.href = `https://ericsin.com${pathname}` // also reached at www. and vercel.app
     return stay
   }, [pathname, key])
+  useEffect(() => {
+    const t = setTimeout(() => { loadPalette().catch(() => {}) }, 2000)
+    return () => clearTimeout(t)
+  }, [])
   useEffect(() => { void prepare('/archives') }, [])
   // The first of Work's pictures, so they are there when the page turns to them.
   useEffect(() => {
@@ -43,6 +50,7 @@ export default function App() {
       if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') return
       e.preventDefault()
       closeNow()
+      setAsked(true)
       setPalette(o => !o)
     }
     window.addEventListener('keydown', onKey)
@@ -76,7 +84,7 @@ export default function App() {
         <Route path="/archives" element={<Archives />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <CommandPalette open={palette} onOpenChange={setPalette} cards={all} pageContext={context} initialMode={mode} onModeChange={setMode} pages={COMMANDS} />
+      {asked && <Suspense><Palette open={palette} onOpenChange={setPalette} cards={all} /></Suspense>}
     </>
   )
 }

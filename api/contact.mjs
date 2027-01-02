@@ -34,7 +34,7 @@ export default async function handler(req, res) {
   // bot can't distinguish rejection from success.
   if (company) return res.status(200).json({ ok: true })
 
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
+  if (![name, email, message].every(v => typeof v === 'string' && v.trim())) {
     return res.status(400).json({ error: 'Name, email, and message are required.' })
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {

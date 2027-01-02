@@ -7,8 +7,7 @@ const MESSAGE_GAP_MS = 420
 /** Soft character budget per bubble — long answers arrive as a few texts. */
 const MESSAGE_SOFT_LIMIT = 40
 
-export const ZERO_STATE_MESSAGE = 'Hi, nice to meet you.\nHow can I help you?'
-export const CHAT_STORAGE_KEY = 'prompt-chat-state'
+const CHAT_STORAGE_KEY = 'prompt-chat-state'
 
 function loadStoredMessages(): ChatMessage[] {
   try {
@@ -32,11 +31,13 @@ export function useChat(pageContext?: string) {
   const [messages, setMessages] = useState<ChatMessage[]>(() => loadStoredMessages())
   const [streaming, setStreaming] = useState('')
   const [loading, setLoading] = useState(false)
+  // True until the last bubble is in, including the pauses between them.
+  const [playing, setPlaying] = useState(false)
   const streamTimer = useRef<ReturnType<typeof setInterval> | null>(null)
   const gapTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const abortRef = useRef<{ cancelled: boolean } | null>(null)
 
-  const isAwaitingResponse = loading || streaming.length > 0
+  const isAwaitingResponse = loading || playing
 
   useEffect(() => {
     try {
@@ -58,6 +59,7 @@ export function useChat(pageContext?: string) {
     clearTimers()
     if (abortRef.current) abortRef.current.cancelled = true
     setLoading(false)
+    setPlaying(false)
     setStreaming('')
   }
 
@@ -77,6 +79,7 @@ export function useChat(pageContext?: string) {
    */
   function playMessages(parts: string[], token: { cancelled: boolean }) {
     let index = 0
+    setPlaying(true)
 
     const playNext = () => {
       if (token.cancelled || index >= parts.length) {
@@ -103,6 +106,8 @@ export function useChat(pageContext?: string) {
         if (index < parts.length) {
           // Brief pause between bubbles reads as thinking, not lag.
           gapTimer.current = setTimeout(playNext, MESSAGE_GAP_MS)
+        } else {
+          setPlaying(false)
         }
       }, STREAM_MS)
     }

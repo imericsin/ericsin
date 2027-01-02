@@ -9,11 +9,8 @@ export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 
 const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 /** The build may rewrite 180ms as .18s, so both are read. */
-export const ms = (name: string) => { const v = token(`--t-${name}`); return parseFloat(v) * (v.endsWith('ms') ? 1 : 1000) }
-export const ease = (name: string) => token(`--ease-${name}`)
-
-/** `covered` is true while the Directory hides the page, so the page can rest. */
-export const stage = { covered: false }
+const ms = (name: string) => { const v = token(`--t-${name}`); return parseFloat(v) * (v.endsWith('ms') ? 1 : 1000) }
+const ease = (name: string) => token(`--ease-${name}`)
 
 /** Closes every dialog with no exit. ⌘K is pressed too often to animate. */
 export function closeNow() {
@@ -26,23 +23,19 @@ export function closeNow() {
 /* ── Where we have been ── */
 
 let loaded = false
-let last = '' // the page before this one, until App's effect below has run
 const seen = new Set<string>()
-export const cameFrom = () => last
 
 /**
  * How much of an introduction a page gets, decided once as it mounts:
- * full the first time, brief when it is visited again, none on back/forward or
- * when the Directory's own exit is already the transition.
+ * full the first time, brief when it is visited again, none on back/forward.
  */
-export function useEntrance(returning = false) {
+export function useEntrance() {
   const { pathname } = useLocation()
   const type = useNavigationType()
   const [entrance] = useState(() => {
     if (!loaded) return 'full'
-    if (returning || type === 'POP') return 'none'
-    if (!seen.has(pathname)) return 'full'
-    return document.querySelector('.menu[open]') ? 'none' : 'brief'
+    if (type === 'POP') return 'none'
+    return seen.has(pathname) ? 'brief' : 'full'
   })
   return entrance
 }
@@ -54,8 +47,8 @@ const places: Record<string, number> = (() => {
   try { return JSON.parse(sessionStorage.getItem(STORE) ?? '{}') } catch { return {} }
 })()
 /** Remembered for the life of the tab, so it survives a reload. */
-export const place = (name: string) => places[name] ?? 0
-export const remember = (name: string, at: number) => { places[name] = at }
+const place = (name: string) => places[name] ?? 0
+const remember = (name: string, at: number) => { places[name] = at }
 
 /** New pages open at the top, or at the piece named by `state.at`; back, forward
     and reload return to where they were. */
@@ -108,8 +101,8 @@ export function useScrollMemory() {
     return () => { window.removeEventListener('scroll', onScroll); give() }
   }, [key, type, at])
 
-  // After the new page has mounted, so it could still ask where it came from.
-  useEffect(() => { loaded = true; last = pathname; seen.add(pathname) }, [pathname])
+  // After the new page has mounted, so it could still ask whether it is a first visit.
+  useEffect(() => { loaded = true; seen.add(pathname) }, [pathname])
 }
 
 /** Settles when no page change is being drawn, so heavy pictures can wait for it. */
@@ -127,7 +120,7 @@ let leaving: Animation | null = null
     but gone, so the next page starts to appear in the tail of this one. */
 export async function leave() {
   const main = document.querySelector('main')
-  if (!main || document.querySelector('.menu[open]')) return // the menu already hides it
+  if (!main) return
   if (!leaving) {
     const options = { duration: ms('leave'), easing: ease('lift'), fill: 'forwards' } as const
     if (reducedMotion()) leaving = main.animate({ opacity: [1, 0] }, options)

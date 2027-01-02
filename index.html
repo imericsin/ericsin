@@ -11,16 +11,15 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Canonical: both apex and the vercel.app subdomain serve this site;
-         point crawlers at the real domain so ranking signal isn't split. -->
-    <link rel="canonical" href="https://ericsin.com/" />
+    <!-- No canonical or og:url here: this file is served for every page, and naming
+         the home page would tell search engines and share cards that they are all it.
+         v8/App.tsx adds the canonical for the page being shown. -->
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Eric Sin" />
     <meta property="og:title" content="Eric Sin — Selected Works" />
     <meta property="og:description" content="Designer in practice, engineer at heart. 20+ years shipping consumer experiences and enterprise software." />
-    <meta property="og:url" content="https://ericsin.com/" />
     <meta property="og:image" content="https://ericsin.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

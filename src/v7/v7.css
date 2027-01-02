@@ -1,6 +1,5 @@
-/* v7: from Figma "Home" (3968:169) and "Work" (3968:198), drawn at 1600 × 900.
-   Everything hangs off one 10-column grid: rail in 1–3, main content from 4,
-   supporting copy from 7. Below 768px it stacks. */
+/* The base v8.css is laid on: reset, type, motion, the blocks of a case study and the archive
+   viewer. What is left of an earlier redesign, v7, whose pages are in git history (32b7723). */
 
 @font-face {
   font-family: "PP Neue Montreal";
@@ -16,38 +15,15 @@
 }
 
 :root {
-  --bg: #fafafa;
-  --ink: #121212;
-  --ink-80: rgb(18 18 18 / 0.8);
-  --ink-2: #848484;
-  --ink-meta: #464646;
-  --line: rgb(18 18 18 / 0.15);
-
-  --margin: clamp(20px, 1.875vw, 44px);
-  --gap: var(--margin);
-  --foot: 24px;
-  /* 76px at 1600 wide. The height term keeps short windows from being all
-     headline. The headline box is set in em, so its line breaks hold while it
-     scales; only the stacked layout re-wraps it. */
-  --display: clamp(34px, min(4.75vw, 9.6svh), 96px);
-  --body: clamp(15px, 0.94vw, 19px);
-  --section: clamp(72px, 8vw, 160px);
-  /* Left edge of column 4 */
-  --col: calc((100vw - 2 * var(--margin) + var(--gap)) / 10);
-  --three-cols: calc(3 * var(--col) - var(--gap));
-  --main-x: calc(var(--margin) + 3 * var(--col));
-
   /* Motion. Type lifts and fades in (--ease-lift); images clear out of fog (--ease-fog);
      pages dissolve. The curves and proportions are from kei-inc.jp, run faster.
      motion.ts reads these too, so change them here only. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-lift: cubic-bezier(0.33, 1, 0.68, 1);
   --ease-fog: cubic-bezier(0.16, 1, 0.3, 1);
   --t-press: 160ms;  /* a control answering the pointer */
   --t-exit: 180ms;   /* anything leaving */
   --t-swap: 240ms;   /* one state for another: accordion, crossfade, repeat visits */
-  --t-menu: 320ms;   /* the Directory arriving */
   --t-leave: 340ms;  /* a page dissolving; the next one starts at about 60% */
   --t-reveal: 800ms; /* a line of type */
   --t-fog: 1800ms;   /* an image clearing; mostly there by a third of this */
@@ -76,17 +52,8 @@ img, video { display: block; max-width: 100%; }
 main video { opacity: 0.999; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ── Type ── */
-.display {
-  font-size: var(--display);
-  font-weight: 600;
-  line-height: 1.0263;
-  letter-spacing: -0.035em;
-}
-h1.display { max-width: 11.7em; text-wrap: pretty; }
-.display span:not(.mask, .menu__line) { color: var(--ink-2); }
 .label { font-size: var(--body); font-weight: 600; line-height: inherit; letter-spacing: -0.015em; }
 .copy { color: var(--ink-80); }
 .muted { color: var(--ink-meta); }
@@ -95,45 +62,7 @@ h1.display { max-width: 11.7em; text-wrap: pretty; }
 .prose ul { list-style: disc; padding-left: 1.2em; }
 .link { white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color 150ms ease; }
 
-/* ── Grid ── */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  column-gap: var(--gap);
-  padding-inline: var(--margin);
-}
-.at-main { grid-column: 4 / -1; }
-.at-copy { grid-column: 7 / span 3; }
-.at-copy.copy, .at-copy .copy { max-width: 24.5em; }
-/* Copy that shares a row with the page title */
-h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
-.page-copy { padding-top: 9px; }
-
-/* ── Backdrop: one wide gradient; each page rests on a different part of it ── */
-.backdrop {
-  position: fixed;
-  z-index: -1;
-  left: 0;
-  bottom: 0;
-  width: 136.06vw;
-  height: 69.34vh;
-  background: url("/ui/gradient.webp") 0 0 / 100% 100%;
-  pointer-events: none;
-  /* Changing page moves along the one gradient */
-  transition: transform 700ms var(--ease-drawer);
-}
-/* Gradient.tsx draws the same artwork, moving, and takes over once it runs */
-:is(.backdrop, .menu__glow):not([data-live]) { mask: linear-gradient(transparent, #000 45%); }
-:is(.backdrop, .menu__glow)[data-live] { background: none; }
-:is(.backdrop, .menu__glow) canvas { position: absolute; bottom: 0; width: 100%; height: 100vh; }
-.backdrop[data-page="home"] { transform: translateX(-36.06vw); }
-.backdrop[data-page="about"] { transform: translateX(-27vw); }
-.backdrop[data-page="archives"] { transform: translateX(-18vw); }
-.backdrop[data-page="study"] { transform: translateX(-9vw); }
-
-/* ── Fixed bar ── */
-.bar { position: fixed; z-index: 10; inset: 0; pointer-events: none; }
-.bar > * { position: absolute; left: var(--margin); pointer-events: auto; }
+/* The viewer's Close */
 .directory {
   display: inline-flex;
   align-items: center;
@@ -149,199 +78,24 @@ h1.display:has(+ .page-copy) { grid-column: 4 / 7; }
 .directory:active { transform: scale(0.97); }
 .directory--close { position: relative; }
 .directory--close img { transform: rotate(45deg); }
-.menu:not([open]) .directory--close img { transform: none; }
-@starting-style { .menu[open] .directory--close img { transform: none; } }
-.bar .directory { top: var(--margin); }
-.logo { bottom: var(--foot); }
-
-/* ── Socials / footer ── */
-.socials { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; line-height: 24px; color: var(--ink-80); }
-.slash { flex: none; }
-.footer { margin-top: auto; padding-bottom: var(--foot); }
-.footer .at-copy { grid-column: 7 / -1; }
-
-/* ── Home ── */
-.home {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 64px;
-  min-height: 100svh;
-  padding-block: var(--margin) var(--foot);
-}
-.home__intro .label { line-height: 1; }
-.home__portrait { grid-column: 4 / span 3; width: min(100%, clamp(180px, 14.5vw, 300px)); height: auto; }
-.home__copy { grid-column: 7 / -1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-
-/* ── Work ── */
-/* Equal rows above and below hold the card images on the window's centre line,
-   as in the 1600 × 900 frame. Captions hang below it, into the footer's row. */
-.work { --caption: 96px; display: grid; grid-template: 1fr auto 1fr / minmax(0, 1fr); min-height: 100svh; }
-.work > header { align-self: start; padding-block: var(--margin) 32px; }
-.work > .footer { align-self: end; padding-top: calc(var(--caption) + 8px); }
-.strip {
-  display: flex;
-  gap: 34px;
-  padding-bottom: var(--caption);
-  margin-bottom: calc(-1 * var(--caption));
-  /* Right padding lets the last card come to rest clear of the edge blur */
-  padding-inline: var(--main-x) 60px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain; /* running out of cards is not a swipe back */
-  scroll-padding-inline: var(--margin) 60px;
-  scrollbar-width: none;
-}
-.strip[data-dragging] { cursor: grabbing; user-select: none; }
-.strip[data-dragging] .card { pointer-events: none; }
-.strip::-webkit-scrollbar { display: none; }
-/* Height term keeps the card, its caption and the footer inside one screen. */
-.card { flex: none; width: min(38.94vw, calc((100svh - 400px) * 1.573)); min-width: 300px; min-height: 0; aspect-ratio: 623 / 396; }
-.card:focus-visible { outline-offset: -2px; }
-/* One clip does the corners and the bowed edges from
-   useSway.ts, and it is always on, so nothing about the box is rebuilt when
-   scrolling starts. No backing colour: a video's still is its backing. */
-.card__media { position: relative; aspect-ratio: 623 / 396; clip-path: inset(0 round 4px); }
-.card__media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-swap) var(--ease-out); }
-.card__title { margin-top: 16px; font-size: inherit; font-weight: 600; line-height: 24px; color: #000; text-wrap: pretty; }
-.card__meta { display: flex; align-items: center; gap: 6px; line-height: 24px; color: var(--ink-meta); }
-.card__meta span:first-child { opacity: 0.8; }
-.edge-blur { position: fixed; z-index: 5; inset: 0 0 0 auto; width: 49px; pointer-events: none; }
-.edge-blur i { position: absolute; inset: 0; }
-.edge-blur i:nth-child(1) { backdrop-filter: blur(2px); mask: linear-gradient(90deg, transparent, #000 40%); }
-.edge-blur i:nth-child(2) { backdrop-filter: blur(6px); mask: linear-gradient(90deg, transparent 30%, #000 70%); }
-.edge-blur i:nth-child(3) { backdrop-filter: blur(12px); mask: linear-gradient(90deg, transparent 60%, #000); }
-
-/* ── Long pages ── */
-.page { display: flex; flex-direction: column; min-height: 100svh; padding-top: var(--margin); }
-.row { margin-top: var(--section); }
 
 /* ── Case study ── */
-.study__body { margin-top: var(--section); }
-.study__rail {
-  grid-column: 1 / 4;
-  position: sticky;
-  top: calc(var(--margin) + 66px);
-  align-self: start;
-  display: grid;
-  gap: 16px;
-  /* Never slides under the fixed logo */
-  padding-bottom: 72px;
-}
-.study__blocks { grid-column: 4 / -1; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.study__blocks { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
 .media { width: 100%; height: auto; border-radius: 4px; }
 .hero { position: relative; clip-path: inset(0 round 4px); }
 .hero .media { position: relative; border-radius: 0; }
 .hero__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.study__text { display: grid; grid-template-columns: var(--three-cols) 1fr; gap: var(--gap); padding-block: calc(var(--section) * 0.5); }
-.study__text .prose { grid-column: 2; max-width: 34em; }
+.study__text { display: grid; }
 .study__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .study__pair > div { display: flex; flex-direction: column; gap: var(--gap); }
 .study__note { max-width: 30em; }
 .study__comp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
 .study__caption { grid-column: 1 / -1; justify-self: center; max-width: 34em; margin-inline: auto; padding-block: 8px calc(var(--section) * 0.4); text-align: center; text-wrap: balance; }
 .study__note .label { margin-bottom: 4px; }
-.next { margin-top: var(--section); padding-top: var(--margin); align-items: baseline; }
-.next .display { color: var(--ink-2); transition: color var(--t-press) ease; }
-.page > .footer { padding-top: var(--section); }
 
-/* ── Archives ── */
-.year { margin-top: clamp(48px, 5vw, 96px); }
-.year__label { grid-column: 1 / 4; position: sticky; top: calc(var(--margin) + 66px); align-self: start; }
-.year__cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap); }
-.year__cols > div { display: flex; flex-direction: column; gap: var(--gap); }
-.tile { display: block; width: 100%; }
-.tile__media { display: block; overflow: hidden; border-radius: 4px; background: #ececec; }
-.tile__media > * { width: 100%; height: auto; transition: transform var(--t-swap) var(--ease-out); }
-.tile__name { display: block; margin-top: 8px; color: var(--ink-meta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-/* ── About ── */
-.about__photo { grid-column: 4 / span 3; width: 100%; height: auto; border-radius: 4px; }
-.job { border-top: 1px solid var(--line); }
-.job:last-child { border-bottom: 1px solid var(--line); }
-.job__row {
-  display: grid;
-  grid-template-columns: var(--three-cols) 1fr 6.5em 12px;
-  column-gap: var(--gap);
-  align-items: center;
-  width: 100%;
-  padding-block: 14px;
-}
-.job__row img { transition: transform var(--t-swap) var(--ease-out); }
-.job[data-open="true"] .job__row img { transform: rotate(45deg); }
-.job__more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--t-swap) var(--ease-out), visibility var(--t-swap); }
-.job__more > div { overflow: hidden; }
-.job__more .prose { max-width: 34em; margin-left: calc(3 * var(--col)); padding-block: 4px 28px; }
-.job[data-open="true"] .job__more { grid-template-rows: 1fr; visibility: visible; }
-.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; }
-.logos img { height: 32px; width: auto; }
-.about__skills { grid-column: 4 / span 3; }
-
-.row > .label:has(+ .jobs) { padding-top: 15px; }
-
-/* ── Directory menu ── */
 dialog { border: 0; color: inherit; max-width: none; max-height: none; width: 100%; height: 100dvh; background: none; }
 dialog::backdrop { background: none; }
-/* Inverted: the same tokens, turned over. It wipes open from
-   the top; reduced motion gets a plain fade. */
-.menu {
-  --bg: #080808;
-  --ink: #fafafa;
-  --ink-80: rgb(250 250 250 / 0.8);
-  --ink-2: #8a8a8a;
-  --ink-meta: #a6a6a6;
-  --line: rgb(250 250 250 / 0.2);
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  color: var(--ink);
-  /* Black past the screen edge, so the closing blur has no pale rim */
-  box-shadow: 0 0 0 40px var(--bg);
-  /* Closed: a blur and fade, still on screen but no longer in the way */
-  z-index: 20;
-  opacity: 0;
-  filter: blur(8px);
-  pointer-events: none;
-  transition: opacity var(--t-exit) var(--ease-out), filter var(--t-exit) var(--ease-out), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete;
-}
-.menu[open] { opacity: 1; filter: none; pointer-events: auto; }
-/* Closed before the wipe had finished: it retracts instead (Directory.tsx) */
-.menu[data-retract] { opacity: 1; filter: none; box-shadow: none; }
-@starting-style { .menu[open] { opacity: 1; filter: none; } }
 dialog[data-instant] { transition: none; }
-.menu__sheet { height: 100%; clip-path: inset(0); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); }
-.menu__glow {
-  position: fixed;
-  z-index: 0;
-  left: -18vw;
-  bottom: 0;
-  width: 136.06vw;
-  height: 69.34vh;
-  opacity: 0.5;
-  background: url("/ui/gradient.webp") 0 0 / 100% 100%;
-  pointer-events: none;
-}
-.menu .directory { color: var(--ink); }
-.menu :is(.directory img, .logo img) { filter: invert(1); }
-.menu .slash { filter: invert(1) brightness(1.4); }
-.menu .logo { position: fixed; z-index: 1; left: var(--margin); }
-
-.menu__inner { position: relative; min-height: 100%; grid-template-rows: 1fr auto; row-gap: 48px; padding-block: var(--margin) var(--foot); }
-.menu__inner > .directory { grid-column: 1 / 4; justify-self: start; align-self: start; }
-.menu__pages { grid-column: 4 / 7; display: flex; flex-direction: column; align-items: flex-start; }
-.menu__pages a { color: var(--ink-2); transition: color 150ms ease; }
-.menu__pages a[aria-current] { color: var(--ink); }
-.menu__work { grid-column: 7 / -1; padding-top: 9px; display: flex; flex-direction: column; }
-.menu__work .menu__line { display: flex; justify-content: space-between; gap: 16px; }
-.menu__work a { padding-block: 5px; transition: color 150ms ease; }
-.menu__contact { grid-column: 4 / 7; grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; line-height: 24px; color: var(--ink-80); }
-.menu__socials { grid-column: 7 / -1; grid-row: 2; align-self: end; }
-
-/* Opening: black wipes down from the top edge and every line of text rises out
-   of its own mask, all inside 450ms. The links themselves never move, only the
-   words in them, so they can be pressed from the first frame. These run when
-   the dialog appears, not on [open], so reopening mid-exit does not replay. */
-.menu__sheet { animation: wipe var(--t-menu) var(--ease-drawer) backwards; }
-.menu__line { display: block; animation: mask var(--t-menu) var(--ease-out) var(--at, 120ms) backwards; }
 
 /* ── Archive viewer ── */
 .viewer {
@@ -365,11 +119,9 @@ dialog[data-instant] { transition: none; }
 
 /* ── Entrance: lines of text lift and fade in, images clear out of fog ──
    [data-enter] on main (motion.ts): "full" on a first visit, "brief" on later
-   ones, "none" on back/forward and under the Directory's own exit. */
+   ones, "none" on back/forward. */
 main { animation: fade 400ms var(--ease-lift) backwards; }
 .mask { display: inline-block; animation: lift var(--t-reveal) var(--ease-lift) var(--at, 0ms) backwards; }
-p.mask { display: flex; }
-.enter { animation: rise var(--t-reveal) var(--ease-lift) 160ms backwards; }
 [data-fog=""] { opacity: 0; }
 [data-fog="in"] {
   mask: url("/ui/fog.webp") 0 0 / 100% 500% no-repeat;
@@ -380,107 +132,21 @@ main.leaving {
   mask-composite: exclude; /* everything but the fog */
 }
 [data-enter="brief"] { --t-reveal: 500ms; --t-fog: 1200ms; }
-[data-enter="none"], [data-enter="none"] :is(.mask, .enter) { animation: none; }
+[data-enter="none"], [data-enter="none"] .mask { animation: none; }
 @keyframes fog { from { mask-position: 0 0; } to { mask-position: 0 100%; } }
 @keyframes lift {
   from { transform: translateY(100%); clip-path: inset(-20% -10% 100%); opacity: 0; }
   to { transform: none; clip-path: inset(-20% -10% -20%); opacity: 1; }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-/* Both move at one rate, so the mask's lower edge stays put while the text
-   passes it. The extra 20% leaves room for descenders. */
-@keyframes mask {
-  from { transform: translateY(120%); clip-path: inset(-20% -10% 100%); }
-  to { transform: none; clip-path: inset(-20% -10% -20%); }
-}
-/* Ends on the element's own clip-path, so rounded corners stay rounded */
-@keyframes wipe { from { clip-path: inset(0 0 100%); } }
 @keyframes fade { from { opacity: 0; } }
 
 @media (hover: hover) and (pointer: fine) {
   .link:hover, .link:focus-visible { text-decoration-color: currentColor; }
-  .socials a, .menu__contact > * { transition: color 150ms ease; }
-  .socials a:hover, .menu__contact > *:hover { color: var(--ink); }
-  .card:hover .card__media > *, .tile:hover .tile__media > * { transform: scale(1.015); }
-  .menu__pages a:hover, .next:hover .display { color: var(--ink); }
-  .menu__work:hover a:not(:hover) { color: var(--ink-2); }
-}
-
-/* ── Narrow desktop and tablet: copy column needs the spare tenth column ── */
-@media (max-width: 1023px) {
-  .at-copy { grid-column: 7 / -1; }
-  /* Keeps the intro clear of the edge blur */
-  .work .page-copy { padding-right: 32px; }
-}
-
-@media (min-width: 768px) and (max-width: 880px) {
-  .socials { column-gap: 1px; }
-  .edge-blur { width: 32px; }
-}
-/* Upright tablets have height to spare, so the cards take it */
-@media (min-width: 768px) and (orientation: portrait) {
-  .card { width: 60vw; }
-}
-
-/* ── Stacked ── */
-@media (max-width: 767px) {
-  :root {
-    --display: clamp(36px, 11.2vw, 68px);
-    --bar: 56px;
-    --section: 72px;
-    --gap: 16px;
-  }
-  h1.display { max-width: none; }
-  .grid > *, .grid > :is(.at-main, .at-copy), h1.display:has(+ .page-copy) { grid-column: 1 / -1; }
-  .at-copy.copy, .at-copy .copy { max-width: 34em; }
-  .page-copy, .work .page-copy { padding: 20px 0 0; }
-
-  .bar { bottom: auto; height: var(--bar); }
-  .bar::before { content: ""; position: absolute; left: 0; width: 100%; inset-block: 0 -12px; backdrop-filter: blur(12px); mask: linear-gradient(#000 60%, transparent); }
-  .bar .directory { top: 19px; }
-  :is(.bar, .menu) .logo { left: auto; right: var(--margin); top: 20px; bottom: auto; }
-  .home, .work, .page { padding-top: calc(var(--bar) + 24px); }
-  .work { display: flex; flex-direction: column; }
-  .work > header, .work > .footer { align-self: auto; padding-top: 0; }
-  .work > header { padding-bottom: 0; }
-
-  .home__intro { row-gap: 20px; }
-  .home__portrait { width: min(60%, 260px); }
-  .home__copy { gap: 32px; }
-
-  .strip { flex-direction: column; gap: 36px; margin-block: 48px 72px; padding: 0 var(--margin); overflow: visible; }
-  .card { width: 100%; min-width: 0; aspect-ratio: auto; }
-  .card__title { margin-top: 12px; }
-  .edge-blur { display: none; }
-
-  .study__rail { position: static; grid-template-columns: 1fr 1fr; padding-bottom: 40px; }
-  .study__body { margin-top: 48px; }
-  .study__text { grid-template-columns: 1fr; gap: 8px; padding-block: 32px; }
-  .study__text .prose { grid-column: 1; }
-  .study__pair { grid-template-columns: 1fr; }
-  .next { row-gap: 8px; }
-
-  .year { row-gap: 12px; }
-  .year__label { top: calc(var(--bar) + 8px); z-index: 1; }
-
-  .row { row-gap: 20px; }
-  .job__row { grid-template-columns: 1fr 12px; }
-  .job__row > .copy { grid-column: 1; }
-  .job__row > img { grid-column: 2; grid-row: 1; }
-  .job__more .prose { margin-left: 0; }
-  .logos img { height: 26px; }
-  .logos { gap: 24px 32px; }
-
-  .menu__inner { grid-template-rows: auto; align-content: start; row-gap: 36px; padding-top: 19px; }
-  .menu__inner > * { grid-row: auto !important; }
 }
 
 /* Nothing moves; things fade, so it is still clear that something changed. */
 @media (prefers-reduced-motion: reduce) {
-  .enter, .mask, [data-fog="in"] { animation-name: fade; animation-delay: 0ms; animation-duration: var(--t-swap); mask: none; }
-  .menu__line, .menu__sheet { animation: none; }
-  .menu, .menu[open] { filter: none; }
-  @starting-style { .menu[open] { opacity: 0; } }
-  .backdrop, .directory, .directory img, .job__row img, .card__media > *, .tile__media > *, .job__more { transition: none; }
-  .card:hover .card__media > *, .tile:hover .tile__media > *, .directory:active { transform: none; }
+  .mask, [data-fog="in"] { animation-name: fade; animation-delay: 0ms; animation-duration: var(--t-swap); mask: none; }
+  .directory, .directory img { transition: none; }
+  .directory:active { transform: none; }
 }

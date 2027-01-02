@@ -1,12 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useColumns } from '../../hooks/useColumns'
+import { useEffect, useRef, useState } from 'react'
 import { archives, type ArchiveItem as Item } from '../content'
-import { fog, useEntrance } from '../motion'
-import { Footer, LoopVideo, Reveal, sizeOf } from '../shared'
+import { sizeOf } from '../shared'
 
 // Videos up to this size loop inline; larger ones only play once opened.
 export const INLINE_VIDEO_MAX_BYTES = 2 * 1024 * 1024
-const COLUMNS = [{ maxWidth: 1199, columns: 2 }]
 
 export const isVideo = (f: string) => /\.mp4$/i.test(f)
 export const srcOf = (f: string) => `/archives/${encodeURI(f)}`
@@ -19,23 +16,6 @@ function shown(el: HTMLImageElement | HTMLVideoElement) {
     ? el.decode()
     : el.readyState >= 2 ? Promise.resolve() : new Promise(r => { el.onloadeddata = el.onerror = r })
   return Promise.race([ready.catch(() => {}), new Promise(r => setTimeout(r, 500))])
-}
-
-function Tile({ item, onOpen }: { item: Item; onOpen: () => void }) {
-  const src = srcOf(item.filename)
-  const { width, height } = boxOf(item)
-  return (
-    <button type="button" className="tile" onClick={onOpen}>
-      <span className="tile__media" ref={fog} data-fog="" style={width ? { aspectRatio: `${width} / ${height}` } : undefined}>
-        {!isVideo(item.filename)
-          ? <img src={src} alt="" width={width} height={height} loading="lazy" decoding="async" />
-          : item.size <= INLINE_VIDEO_MAX_BYTES
-            ? <LoopVideo src={src} />
-            : <video src={src} muted playsInline preload="metadata" />}
-      </span>
-      <span className="tile__name">{nameOf(item.filename)}</span>
-    </button>
-  )
 }
 
 /** The full-size viewer: `open(i)` shows a piece, `viewer` goes at the end of the page. */
@@ -122,49 +102,4 @@ export function useArchives() {
   const [items, setItems] = useState(() => archives.peek() ?? [])
   useEffect(() => { archives.load().then(setItems).catch(() => {}) }, [])
   return items
-}
-
-export default function Archives() {
-  const items = useArchives()
-  const { open, viewer } = useViewer(items)
-  const entrance = useEntrance()
-  const cols = useColumns(COLUMNS, 3)
-
-  const years = useMemo(() => {
-    const map = new Map<string, { item: Item; index: number }[]>()
-    items.forEach((item, index) => {
-      const year = item.date.slice(-4)
-      map.set(year, [...(map.get(year) ?? []), { item, index }])
-    })
-    return [...map]
-  }, [items])
-
-  return (
-    <main className="page archives" data-enter={entrance}>
-      <header className="grid">
-        <Reveal as="h1" className="display at-main">Archives</Reveal>
-        <Reveal as="p" className="copy at-copy page-copy" delay={80}>20 years of ideas, snippets, and small projects that left a trail of my work.</Reveal>
-      </header>
-
-      <div className="enter">
-        {years.map(([year, entries]) => (
-          <section key={year} className="grid year">
-            <h2 className="label year__label">{year}</h2>
-            <div className="at-main year__cols">
-              {Array.from({ length: cols }, (_, c) => (
-                <div key={c}>
-                  {entries.filter((_, i) => i % cols === c).map(({ item, index }) => (
-                    <Tile key={item.filename} item={item} onOpen={() => open(index)} />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
-      {items.length > 0 && <Footer />}
-
-      {viewer}
-    </main>
-  )
 }

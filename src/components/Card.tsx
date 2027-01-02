@@ -39,7 +39,7 @@ export default function Card({ title, name, type, dateRange, thumb, cardType = '
     <div className={thumbClass}>
       <video
         src={thumb}
-        poster={thumb.replace(/\.(mp4|webm|mov)$/i, '.jpg')}
+        poster={slug && `/ui/posters/${encodeURIComponent(slug)}-thumb.webp`}
         autoPlay muted loop playsInline
       />
     </div>

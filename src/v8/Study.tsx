@@ -24,7 +24,7 @@ export default function Study({ cards }: { cards: WorkCard[] }) {
   const entrance = useEntrance()
   const study = useStudy(slug)
   const title = study?.meta.title
-  useEffect(() => { if (title) document.title = `${title} — Eric Sin` }, [title])
+  useEffect(() => { if (title || study === null) document.title = `${title ?? 'Not Found'} — Eric Sin` }, [title, study])
 
   if (study === null) return <main className="study"><p>Not found. <Go to="/work" className="link">Back to the work</Go></p></main>
   const n = cards.findIndex(c => c.slug === slug)

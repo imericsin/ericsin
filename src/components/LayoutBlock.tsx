@@ -1,5 +1,4 @@
 import ReactMarkdown from 'react-markdown'
-import remarkBreaks from 'remark-breaks'
 import { BeforeAfter } from 'react-simple-before-after'
 import MediaAsset from './MediaAsset'
 import type { LayoutBlock as LayoutBlockType } from '../types/work'
