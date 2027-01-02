@@ -4,15 +4,19 @@ import { BeforeAfter } from 'react-simple-before-after'
 import type { AssetFile, LayoutBlock } from '../../types/work'
 import { heroStill } from '../content'
 import { fog } from '../motion'
-import { LoopVideo, sizeOf } from '../shared'
+import { copiesOf, copyOf, LoopVideo, sizeOf } from '../shared'
 
-function Media({ asset, eager }: { asset: AssetFile; eager?: boolean }) {
+/** How wide an image is shown: seven of the ten columns from 1024px, and half of that in a pair. */
+const FULL = '(min-width: 2560px) 1792px, (min-width: 1024px) 70vw, 100vw'
+const HALF = '(min-width: 2560px) 896px, (min-width: 1024px) 35vw, (min-width: 600px) 50vw, 100vw'
+
+function Media({ asset, eager, sizes = FULL }: { asset: AssetFile; eager?: boolean; sizes?: string }) {
   return asset.kind === 'Video'
     ? <LoopVideo className="media" src={asset.src} poster={asset.fallback} />
-    : <img className="media" src={asset.src} {...sizeOf(asset.src)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    : <img className="media" sizes={sizes} srcSet={copiesOf(asset.src)} src={asset.src} {...sizeOf(asset.src)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
 }
 
-const Figure = ({ asset }: { asset: AssetFile }) => <div ref={fog} data-fog=""><Media asset={asset} /></div>
+const Figure = ({ asset, sizes }: { asset: AssetFile; sizes?: string }) => <div ref={fog} data-fog=""><Media asset={asset} sizes={sizes} /></div>
 
 /** The opening image, over a small still that is there before it. */
 function Hero({ slug, asset }: { slug: string; asset: AssetFile }) {
@@ -97,9 +101,9 @@ export function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
       const caption = <Caption text={text} />
       return (
         <section className="study__pair">
-          <div>{first && <Figure asset={first} />}</div>
+          <div>{first && <Figure asset={first} sizes={HALF} />}</div>
           <div>
-            {rest.map(a => <Figure key={a.src} asset={a} />)}
+            {rest.map(a => <Figure key={a.src} asset={a} sizes={HALF} />)}
             {!isFigure(text) && caption}
           </div>
           {isFigure(text) && caption}
@@ -113,7 +117,7 @@ export function Block({ block, hero }: { block: LayoutBlock; hero?: string }) {
       return (
         <section className="study__comp">
           <div ref={fog} data-fog="" style={width ? { aspectRatio: `${width} / ${height}` } : undefined}>
-            <BeforeAfter beforeImage={before.src} afterImage={after.src} style={{ width: '100%' }} />
+            <BeforeAfter beforeImage={copyOf(before.src)} afterImage={copyOf(after.src)} style={{ width: '100%' }} />
           </div>
           <Caption text={text} />
         </section>

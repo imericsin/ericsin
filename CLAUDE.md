@@ -41,6 +41,10 @@ that shape (e.g. `thumbnail.*`) is ignored for block placement.
 Images and videos have square corners (Eric's ask). 48 exports had rounded ones baked in and were
 trimmed by 3 to 16px a side; check new exports for it.
 
+**After adding, replacing or removing a case study image**, run `npm run copies` and commit `public/ui/work` and
+`src/v7/copies.json`. Pages load those webps (1400, 2400 and 3600px) and not the originals, which are up to 8 MB and stay untouched.
+An image with no copies loads the original, but a replaced one shows its old copy until this is run.
+
 Block type in `layout.md` must match its assets — a `::03_2COL` with a single
 asset renders half-width against an empty text column.
 
