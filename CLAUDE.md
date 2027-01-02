@@ -41,6 +41,10 @@ that shape (e.g. `thumbnail.*`) is ignored for block placement.
 Images and videos have square corners (Eric's ask). 48 exports had rounded ones baked in and were
 trimmed by 3 to 16px a side; check new exports for it.
 
+**After adding, replacing or removing a case study image**, run `npm run copies` and commit `public/ui/work` and
+`src/v7/copies.json`. Pages load those webps (1400, 2400 and 3600px) and not the originals, which are up to 8 MB and stay untouched.
+An image with no copies loads the original, but a replaced one shows its old copy until this is run.
+
 Block type in `layout.md` must match its assets — a `::03_2COL` with a single
 asset renders half-width against an empty text column.
 
@@ -105,6 +109,9 @@ and `vite preview` doesn't show it). The project list is `public/work/projects.j
 - Work and Archives cards zoom 3% inside their frame on hover and give 1.5% under a press (Eric's ask: they must read as clickable), by the `emil-design-eng` rules: transforms only, hover only for a mouse, none with reduced motion.
 - The labels over Work and Archives have no background (Eric's ask); `useInk` turns each black or white to suit the image behind it, splitting a word where an image's edge crosses it. `mix-blend-mode: difference` was tried: it tints them on coloured images. Below 1024px they keep a white background, under the top bar.
 - Pages change by `turn.ts` (View Transitions; Eric asked for "something a bit more interesting" than the fog; "i mostly like it"): Index, Work and Archives lie side by side and slide the way the dot moves; a Work card grows into its case study's first image and back. The two pictures swap out of focus, because the artwork rarely matches.
+  So a slow connection doesn't break it: Work fetches every project's small still ahead (`prepareAll`), the hero and name render before the layout file
+  has loaded (`heroOf`), over a 24px blur that is in the bundle (`tiny.json`), and the large image waits for the change to finish (`settled`). The stills and
+  blurs come from `npm run media`, so run it when a hero changes.
   Browsers without it get the fog dissolve, and reduced motion a fade. Browser back/forward and ⌘K are instant. Esc goes one step up (Eric's ask), a project to Work and Work or Archives to Index, moving as the links do; an open archive piece or ⌘K takes the first press. Undo it by removing `setTurn` from `turn.ts`.
 - Images load over a flat `--hold` (#f7f8f9) placeholder in their own shape, which fades off once they are ready: no fog on images here,
   nothing moves (Eric: "something subtler"). Any `data-fog` box needs its size before the image loads. Fog is still how pages leave where `turn.ts` can't run.

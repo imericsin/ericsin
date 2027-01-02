@@ -10,6 +10,7 @@
     "sync:archives": "node scripts/sync-archive-dates.mjs",
     "thumbs": "node scripts/archive-thumbs.mjs",
     "generate:seo": "node scripts/generate-seo.mjs",
+    "copies": "node scripts/work-copies.mjs",
     "media": "node scripts/media-info.mjs"
   },
   "keywords": [],
